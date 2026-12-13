@@ -1,8 +1,7 @@
-"""The frontend kind and the enums only frontends use."""
+"""The frontend kind."""
 
 from __future__ import annotations
 
-from enum import StrEnum
 from typing import TYPE_CHECKING, ClassVar
 
 from fai_core.capability import Capability
@@ -11,29 +10,7 @@ from fai_core.definition import Definition
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-
-class ConditionKind(StrEnum):
-    """A condition a frontend can load a definition under."""
-
-    PATH = "path"
-    SESSION = "session"
-
-
-class InstallKind(StrEnum):
-    """A kind of content a frontend installs."""
-
-    RULES = "rules"
-    SKILLS = "skills"
-    AGENTS = "agents"
-    WORKFLOWS = "workflows"
-
-
-class FileFormat(StrEnum):
-    """A file format a frontend reads."""
-
-    MARKDOWN = "markdown"
-    JSON = "json"
-    TOML = "toml"
+    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
 
 
 class Frontend(Definition):

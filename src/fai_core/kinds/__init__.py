@@ -9,7 +9,7 @@ from fai_core.kinds.frontend import ConditionKind, FileFormat, Frontend, Install
 from fai_core.kinds.host.operating_system import OperatingSystem
 from fai_core.kinds.host.terminal import Terminal
 from fai_core.kinds.llm.model import Model
-from fai_core.kinds.llm.provider import Provider
+from fai_core.kinds.llm.model_provider import ModelProvider
 from fai_core.kinds.signal.notifier import Notifier
 from fai_core.kinds.signal.telemetry_backend import TelemetryBackend
 
@@ -23,9 +23,9 @@ __all__ = [
     "InstallKind",
     "IssueTracker",
     "Model",
+    "ModelProvider",
     "Notifier",
     "OperatingSystem",
-    "Provider",
     "ReleaseTarget",
     "TelemetryBackend",
     "Terminal",

@@ -1,24 +1,24 @@
 import pytest
 
-from fai_core import Provider, UnknownDefinitionError, discover, get
+from fai_core import ModelProvider, UnknownDefinitionError, discover, get
 from fai_core.definitions.providers import anthropic
 
 SHIPPED = ["amazon-bedrock", "anthropic", "google", "openai"]
 
 
 def test_discover_returns_every_shipped_provider() -> None:
-    assert sorted(d.name for d in discover() if issubclass(d, Provider)) == SHIPPED
+    assert sorted(d.name for d in discover() if issubclass(d, ModelProvider)) == SHIPPED
 
 
 def test_get_returns_the_named_provider() -> None:
-    assert get(Provider, "anthropic") is anthropic.Anthropic
+    assert get(ModelProvider, "anthropic") is anthropic.Anthropic
 
 
 def test_get_reports_an_unknown_name() -> None:
-    with pytest.raises(UnknownDefinitionError, match="no provider named 'nope'"):
-        get(Provider, "nope")
+    with pytest.raises(UnknownDefinitionError, match="no modelprovider named 'nope'"):
+        get(ModelProvider, "nope")
 
 
 def test_get_filters_by_kind() -> None:
     with pytest.raises(UnknownDefinitionError):
-        get(Provider, "pi")
+        get(ModelProvider, "pi")
