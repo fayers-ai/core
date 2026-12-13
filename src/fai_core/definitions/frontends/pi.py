@@ -15,7 +15,7 @@ class Pi(Frontend):
 
     name = "pi"
 
-    capabilities = frozenset({Capability.SUBAGENTS})
+    capabilities = frozenset({Capability.SUBAGENTS, Capability.ROLE_BUNDLES})
 
     install_paths: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: ".pi/agent",
