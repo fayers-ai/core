@@ -20,6 +20,8 @@
 | src/fai\_core/definitions/model\_providers/anthropic.py       |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/google.py          |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/openai.py          |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/notifiers/\_\_init\_\_.py           |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/notifiers/herdr.py                  |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/operating\_systems/\_\_init\_\_.py  |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/operating\_systems/linux.py         |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/operating\_systems/mac.py           |        3 |        0 |    100% |           |
@@ -44,9 +46,10 @@
 | src/fai\_core/kinds/llm/model.py                              |        4 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model\_provider.py                    |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
-| src/fai\_core/kinds/signal/notifier.py                        |        2 |        0 |    100% |           |
+| src/fai\_core/kinds/signal/notifier.py                        |        6 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/telemetry\_backend.py              |        7 |        0 |    100% |           |
 | src/fai\_core/tool\_paths.py                                  |       26 |        0 |    100% |           |
+| tests/notifiers/test\_herdr.py                                |       10 |        0 |    100% |           |
 | tests/os/test\_operating\_systems.py                          |       27 |        0 |    100% |           |
 | tests/telemetry/test\_backends.py                             |       19 |        0 |    100% |           |
 | tests/test\_capabilities.py                                   |       39 |        1 |     97% |        62 |
@@ -56,7 +59,7 @@
 | tests/test\_kinds.py                                          |       17 |        0 |    100% |           |
 | tests/test\_model\_providers.py                               |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                            |       66 |        0 |    100% |           |
-| **TOTAL**                                                     |  **541** |    **3** | **99%** |           |
+| **TOTAL**                                                     |  **557** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
