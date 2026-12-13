@@ -20,12 +20,15 @@ class ConditionKind(StrEnum):
 
 
 class InstallKind(StrEnum):
-    """A kind of content a frontend installs."""
+    """A kind of content a frontend installs.
+
+    `WORKFLOWS` is deprecated. Skills replace it. It will be removed in 0.3.0.
+    """
 
     RULES = "rules"
     SKILLS = "skills"
     AGENTS = "agents"
-    WORKFLOWS = "workflows"
+    WORKFLOWS = "workflows"  # Deprecated: use SKILLS. To be removed in 0.3.0.
 
 
 class FileFormat(StrEnum):
