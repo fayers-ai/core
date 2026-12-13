@@ -14,9 +14,23 @@ class Model(Definition):
 
     provider: ClassVar[type[ModelProvider]]
     """The provider that serves the model. Discovery checks it is registered."""
+    family: ClassVar[str]
+    """The model family, such as claude. It prefixes the derived id."""
+    tier: ClassVar[str]
+    """The family tier, such as opus. Engines pick a model by tier."""
+    version: ClassVar[str]
+    id: ClassVar[str]
+    """The id the provider serves the model under. Defaults to family, tier and version, such as claude-opus-5-5."""
+    long_context_id: ClassVar[str | None] = None
+    """The id of the long-context variant, where the model has one."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
+        if "version" in cls.__dict__:
+            if "name" not in cls.__dict__:
+                cls.name = cls.__name__.lower()
+            if "id" not in cls.__dict__:
+                cls.id = f"{cls.family}-{cls.tier}-{cls.version.replace('.', '-')}"
         provider = getattr(cls, "provider", None)
         if provider is not None and not (isinstance(provider, type) and issubclass(provider, ModelProvider)):
             msg = f"{cls.__name__} provider must be a ModelProvider class, got {provider!r}"
