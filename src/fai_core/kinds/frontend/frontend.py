@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core.capability import Capability
+from fai_core.capability import CommonCapability
 from fai_core.definition import Definition
 
 if TYPE_CHECKING:
@@ -44,9 +44,9 @@ class Frontend(Definition):
         super().__init_subclass__()
         derived = set()
         if cls.parse_event is not Frontend.parse_event:
-            derived.add(Capability.HOOKS)
+            derived.add(CommonCapability.HOOKS)
         if cls.condition_kinds:
-            derived.add(Capability.CONDITIONAL_LOADING)
+            derived.add(CommonCapability.CONDITIONAL_LOADING)
         cls.capabilities |= derived
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}

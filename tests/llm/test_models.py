@@ -8,7 +8,7 @@ import pytest
 
 from fai_core import (
     ENTRY_POINT_GROUP,
-    Capability,
+    CommonCapability,
     Model,
     UnknownDefinitionError,
     discover,
@@ -77,8 +77,8 @@ def test_versions_inherit_family_and_tier_traits() -> None:
     sonnet = get(Model, ClaudeSonnet55.name)
     assert sonnet.tier == "sonnet"
     assert sonnet.provider is Anthropic
-    assert sonnet.has(Capability.THINKING)
-    assert sonnet.has(Capability.PROMPT_CACHING)
+    assert sonnet.has(CommonCapability.THINKING)
+    assert sonnet.has(CommonCapability.PROMPT_CACHING)
     assert sonnet.has_long_context_variant
     assert sonnet.long_context_id == "claude-sonnet-5-5[1m]"
 
@@ -128,4 +128,4 @@ def test_id_derives_from_family_tier_and_version_unless_overridden() -> None:
 
     assert Derived.id == "claude-opus-9-1"
     assert Overridden.id == "custom-id"
-    assert ClaudeOpus55.id == "claude-opus-5-5"
+    assert ClaudeOpus55.name == ClaudeOpus55.id

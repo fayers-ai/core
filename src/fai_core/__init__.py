@@ -1,6 +1,6 @@
 """Shared base classes and definitions for the fai tools."""
 
-from fai_core.capability import Capability
+from fai_core.capability import Capability, Capable, CommonCapability
 from fai_core.definition import Definition
 from fai_core.discovery import ENTRY_POINT_GROUP, UnknownDefinitionError, discover, get
 from fai_core.kinds import (
@@ -27,8 +27,10 @@ __all__ = [
     "CI",
     "ENTRY_POINT_GROUP",
     "Capability",
+    "Capable",
     "CodeHost",
     "CodeReview",
+    "CommonCapability",
     "Condition",
     "ConditionKind",
     "Definition",
