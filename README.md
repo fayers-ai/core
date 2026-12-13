@@ -9,12 +9,12 @@
 | src/fai\_core/definition.py                                   |       15 |        0 |    100% |           |
 | src/fai\_core/definitions/\_\_init\_\_.py                     |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py           |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/antigravity.py            |        7 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/claude\_code.py           |        9 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/codex.py                  |        7 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/kiro.py                   |        8 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/opencode.py               |        8 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/pi.py                     |        9 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/antigravity.py            |        8 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/claude\_code.py           |       11 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/codex.py                  |        9 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/kiro.py                   |       10 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/opencode.py               |       17 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/pi.py                     |       11 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/\_\_init\_\_.py    |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/amazon\_bedrock.py |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/anthropic.py       |        3 |        0 |    100% |           |
@@ -39,7 +39,7 @@
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                  |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                    |       31 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/enums.py                         |       20 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/frontend.py                      |       20 |        1 |     95% |        39 |
+| src/fai\_core/kinds/frontend/frontend.py                      |       43 |        1 |     98% |        85 |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                 |        8 |        0 |    100% |           |
 | src/fai\_core/kinds/host/terminal.py                          |        2 |        0 |    100% |           |
@@ -56,12 +56,12 @@
 | tests/telemetry/test\_backends.py                             |       19 |        0 |    100% |           |
 | tests/test\_capabilities.py                                   |       39 |        1 |     97% |        62 |
 | tests/test\_discovery.py                                      |       76 |        0 |    100% |           |
-| tests/test\_frontends.py                                      |        6 |        0 |    100% |           |
+| tests/test\_frontends.py                                      |       66 |        0 |    100% |           |
 | tests/test\_import.py                                         |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                          |       17 |        0 |    100% |           |
 | tests/test\_model\_providers.py                               |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                            |       66 |        0 |    100% |           |
-| **TOTAL**                                                     |  **611** |    **3** | **99%** |           |
+| **TOTAL**                                                     |  **712** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
