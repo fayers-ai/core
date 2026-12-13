@@ -2,11 +2,11 @@
 
 from typing import ClassVar
 
-from fai_core.definition import Definition
+from fai_core.definition import Definition, DerivedName
 from fai_core.kinds.llm.model_provider import ModelProvider
 
 
-class Model(Definition):
+class Model(DerivedName, Definition):
     """The model itself, such as a specific LLM. A `ModelProvider` serves it.
 
     A model class inherits capabilities and traits from its parent model class.
@@ -26,13 +26,18 @@ class Model(Definition):
     long_context_id: ClassVar[str | None] = None
     """The id of the long-context variant. Set it to override the derived id."""
 
+    @classmethod
+    def _derives_name(cls) -> bool:
+        return "version" in cls.__dict__
+
+    @classmethod
+    def _derived_name(cls) -> str:
+        return cls.id
+
     def __init_subclass__(cls) -> None:
+        if "version" in cls.__dict__ and "id" not in cls.__dict__:
+            cls.id = f"{cls.family}-{cls.tier}-{cls.version.replace('.', '-')}"
         super().__init_subclass__()
-        if "version" in cls.__dict__:
-            if "name" not in cls.__dict__:
-                cls.name = cls.__name__.lower()
-            if "id" not in cls.__dict__:
-                cls.id = f"{cls.family}-{cls.tier}-{cls.version.replace('.', '-')}"
         if "long_context_id" not in cls.__dict__ and cls.has_long_context_variant:
             cls.long_context_id = f"{cls.id}[1m]"
         provider = getattr(cls, "provider", None)

@@ -1,26 +1,37 @@
 """Base class every definition kind inherits."""
 
+import re
 from typing import ClassVar
 
-from fai_core.capability import Capability
+from fai_core.capability import Capable
 
 
-class Definition:
+class Definition(Capable):
     """A named definition with typed, inheritable attributes."""
 
     name: ClassVar[str]
-    capabilities: ClassVar[frozenset[Capability]] = frozenset()
+
+
+class DerivedName:
+    """Mixin for kinds whose definitions take their name from the class name.
+
+    A class without its own `name` gets its class name in kebab case, so `HerdrApp` is `herdr-app`.
+    List it before `Definition` in the bases of a kind.
+    """
+
+    name: ClassVar[str]
+
+    @classmethod
+    def _derives_name(cls) -> bool:
+        """Return whether this class gets a derived name. A kind overrides it to skip abstract classes."""
+        return True
+
+    @classmethod
+    def _derived_name(cls) -> str:
+        """Return the name a class without its own `name` gets. A kind overrides it for another source."""
+        return re.sub(r"(?<!^)(?=[A-Z])", "-", cls.__name__).lower()
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        free_text = sorted(repr(item) for item in cls.capabilities if not isinstance(item, Capability))
-        if free_text:
-            msg = f"{cls.__name__} capabilities must be Capability members: "
-            raise TypeError(msg + ", ".join(free_text))
-        inherited = (base.capabilities for base in cls.__bases__ if issubclass(base, Definition))
-        cls.capabilities = cls.capabilities.union(*inherited)
-
-    @classmethod
-    def has(cls, capability: Capability) -> bool:
-        """Return whether this definition supports `capability`."""
-        return capability in cls.capabilities
+        if "name" not in cls.__dict__ and cls._derives_name():
+            cls.name = cls._derived_name()

@@ -2,10 +2,10 @@
 
 from typing import ClassVar
 
-from fai_core.definition import Definition
+from fai_core.definition import Definition, DerivedName
 
 
-class OperatingSystem(Definition):
+class OperatingSystem(DerivedName, Definition):
     """An operating system that fai runs on.
 
     Attributes:
@@ -13,8 +13,3 @@ class OperatingSystem(Definition):
     """
 
     supported: ClassVar[bool] = True
-
-    def __init_subclass__(cls) -> None:
-        super().__init_subclass__()
-        if "name" not in cls.__dict__:
-            cls.name = cls.__name__.lower()

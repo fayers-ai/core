@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core import Capability, ConditionKind, FileFormat, Frontend, InstallKind
+from fai_core import CommonCapability, ConditionKind, FileFormat, Frontend, InstallKind
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -15,7 +15,7 @@ class ClaudeCode(Frontend):
 
     name = "claude-code"
 
-    capabilities = frozenset({Capability.SUBAGENTS, Capability.ROLE_BUNDLES})
+    capabilities = frozenset({CommonCapability.SUBAGENTS, CommonCapability.ROLE_BUNDLES})
 
     condition_kinds = frozenset({ConditionKind.PATH})
 
