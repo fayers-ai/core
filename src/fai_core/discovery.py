@@ -87,3 +87,20 @@ def discover(
             )
         result[name] = cls
     return tuple(result[name] for name in sorted(result))
+
+
+class UnknownDefinitionError(LookupError):
+    """No definition of the requested kind has the requested name."""
+
+
+def get[T: Definition](kind: type[T], name: str) -> type[T]:
+    """Return the definition of `kind` called `name`.
+
+    Raises:
+        UnknownDefinitionError: No such definition is registered.
+    """
+    for definition in discover():
+        if issubclass(definition, kind) and definition.name == name:
+            return definition
+    msg = f"no {kind.__name__.lower()} named {name!r}"
+    raise UnknownDefinitionError(msg)
