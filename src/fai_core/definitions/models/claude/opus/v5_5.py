@@ -7,4 +7,4 @@ class ClaudeOpus55(ClaudeOpus):
     """The claude opus 5.5 model."""
 
     version = "5.5"
-    long_context_id = "claude-opus-5-5[1m]"
+    has_long_context_variant = True

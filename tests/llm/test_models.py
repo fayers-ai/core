@@ -70,7 +70,7 @@ def test_claude_hierarchy_is_family_then_tier_then_version() -> None:
     assert "provider" in vars(Claude)
     assert "tier" in vars(ClaudeOpus)
     assert "tier" not in vars(opus)
-    assert {"version", "id", "long_context_id"} <= vars(opus).keys()
+    assert {"version", "id", "has_long_context_variant", "long_context_id"} <= vars(opus).keys()
 
 
 def test_versions_inherit_family_and_tier_traits() -> None:
@@ -79,7 +79,30 @@ def test_versions_inherit_family_and_tier_traits() -> None:
     assert sonnet.provider is Anthropic
     assert sonnet.has(Capability.THINKING)
     assert sonnet.has(Capability.PROMPT_CACHING)
-    assert sonnet.long_context_id is not None
+    assert sonnet.has_long_context_variant
+    assert sonnet.long_context_id == "claude-sonnet-5-5[1m]"
+
+
+def test_long_context_id_is_none_without_the_flag() -> None:
+    class Plain(Model):
+        provider = Anthropic
+        family = "x"
+        tier = "y"
+        version = "1"
+
+    assert Plain.long_context_id is None
+
+
+def test_long_context_id_can_be_overridden() -> None:
+    class Custom(Model):
+        provider = Anthropic
+        family = "x"
+        tier = "y"
+        version = "1"
+        has_long_context_variant = True
+        long_context_id = "x-y-1-long"
+
+    assert Custom.long_context_id == "x-y-1-long"
 
 
 def test_each_tier_sits_at_its_level() -> None:
