@@ -4,14 +4,16 @@
 
 | Name                          |    Stmts |     Miss |   Cover |   Missing |
 |------------------------------ | -------: | -------: | ------: | --------: |
-| src/fai\_core/\_\_init\_\_.py |        4 |        0 |    100% |           |
+| src/fai\_core/\_\_init\_\_.py |        5 |        0 |    100% |           |
 | src/fai\_core/capability.py   |        8 |        0 |    100% |           |
 | src/fai\_core/definition.py   |       15 |        0 |    100% |           |
+| src/fai\_core/discovery.py    |       43 |        1 |     98% |        41 |
 | src/fai\_core/kinds.py        |       28 |        1 |     96% |        33 |
 | tests/test\_capabilities.py   |       39 |        1 |     97% |        62 |
+| tests/test\_discovery.py      |       76 |        0 |    100% |           |
 | tests/test\_import.py         |        7 |        0 |    100% |           |
 | tests/test\_kinds.py          |       17 |        0 |    100% |           |
-| **TOTAL**                     |  **118** |    **2** | **98%** |           |
+| **TOTAL**                     |  **238** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
