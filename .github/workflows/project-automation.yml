@@ -1,0 +1,43 @@
+name: Project automation
+
+on:
+  push:
+    branches: [main]
+  # keep
+  issue_comment:
+    types: [created, edited, deleted]
+  # keep
+  pull_request_review:
+    types: [submitted, dismissed]
+  issues:
+    types: [opened, closed, reopened, transferred, status_changed]
+  workflow_run:
+    workflows: [PR event]
+    types: [completed]
+    branches-ignore: ['gh-readonly-queue/**']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  repository_dispatch:
+    types: [rebase-queue, dependencies-recheck]
+  merge_group:
+    types: [checks_requested]
+
+concurrency:
+  group: project-automation-${{ github.event.action == 'dependencies-recheck' && format('dependencies-recheck-{0}', github.run_id) || github.event.action == 'status_changed' && format('issue-status-{0}', github.event.issue.number) || github.event.workflow_run.path == '.github/workflows/pr-event.yml' && github.event.workflow_run.head_repository.full_name == github.repository && !startsWith(github.event.workflow_run.display_title, 'review-requested-') && !startsWith(github.event.workflow_run.display_title, 'dequeued-') && github.event.workflow_run.display_title || github.event.workflow_run.path == '.github/workflows/pr-event.yml' && format('pr-event-{0}-{1}', github.event.workflow_run.head_repository.full_name, github.event.workflow_run.display_title) || github.event_name == 'workflow_run' && format('run-{0}-{1}', github.event.workflow_run.name, github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_sha) || github.event.pull_request.number || github.event.issue.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'workflow_run' && github.event.workflow_run.path != '.github/workflows/pr-event.yml' || (github.event.workflow_run.path == '.github/workflows/pr-event.yml' && startsWith(github.event.workflow_run.display_title, 'review-requested-')) }}
+
+jobs:
+  automate:
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      issues: read
+      pull-requests: write
+      statuses: write
+    uses: fayers-ai/ci/.github/workflows/pr-automation.yml@main
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+      CI_BOT_CLIENT_ID: ${{ secrets.CI_BOT_CLIENT_ID }}
+      CI_BOT_PRIVATE_KEY: ${{ secrets.CI_BOT_PRIVATE_KEY }}
