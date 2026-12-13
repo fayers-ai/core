@@ -4,8 +4,9 @@ import sys
 LOADED_MODULES = """
 import sys
 import fai_core
+allowed = {*sys.stdlib_module_names, "__main__", "sitecustomize", "usercustomize"}
 for name in sorted(sys.modules):
-    if name.partition(".")[0] not in {*sys.stdlib_module_names, "__main__"}:
+    if name.partition(".")[0] not in allowed:
         print(name)
 """
 
