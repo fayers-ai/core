@@ -5,7 +5,16 @@ from typing import TYPE_CHECKING
 import pytest
 
 import fai_core
-from fai_core import CommonCapability, Definition, Model, ModelProvider, Notifier, OperatingSystem, Terminal
+from fai_core import (
+    Definition,
+    FrontendCapability,
+    Model,
+    ModelCapability,
+    ModelProvider,
+    Notifier,
+    OperatingSystem,
+    Terminal,
+)
 
 if TYPE_CHECKING:
     from fai_core.definition import DerivedName
@@ -36,7 +45,7 @@ class ExampleProvider(ModelProvider):
 
 
 class Frontier(Model):
-    capabilities = frozenset({CommonCapability.SUBAGENTS})
+    capabilities = frozenset({ModelCapability.THINKING})
 
 
 class Large(Frontier):
@@ -48,7 +57,7 @@ class LargeNext(Large):
 
 
 def test_model_inherits_capabilities_and_provider_from_its_parent() -> None:
-    assert LargeNext.has(CommonCapability.SUBAGENTS)
+    assert LargeNext.has(ModelCapability.THINKING)
     assert LargeNext.provider is ExampleProvider
 
 
@@ -57,3 +66,8 @@ def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[DerivedNam
     multi_word: type[DerivedName] = type("MultiWordExample", (kind,), {})
 
     assert multi_word.name == "multi-word-example"
+
+
+def test_a_kind_without_its_own_capability_enum_rejects_any_capability() -> None:
+    with pytest.raises(TypeError):
+        type("Hooked", (Notifier,), {"capabilities": frozenset({FrontendCapability.HOOKS})})

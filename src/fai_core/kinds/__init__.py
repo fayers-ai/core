@@ -5,10 +5,10 @@ from fai_core.kinds.dev.code_host import CodeHost
 from fai_core.kinds.dev.code_review import CodeReview
 from fai_core.kinds.dev.issue_tracker import IssueTracker
 from fai_core.kinds.dev.release_target import ReleaseTarget
-from fai_core.kinds.frontend import ConditionKind, FileFormat, Frontend, InstallKind
+from fai_core.kinds.frontend import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind
 from fai_core.kinds.host.operating_system import OperatingSystem
-from fai_core.kinds.host.terminal import Terminal
-from fai_core.kinds.llm.model import Model
+from fai_core.kinds.host.terminal import Terminal, TerminalCapability
+from fai_core.kinds.llm.model import Model, ModelCapability
 from fai_core.kinds.llm.model_provider import ModelProvider
 from fai_core.kinds.signal.notifier import Notifier
 from fai_core.kinds.signal.telemetry_backend import TelemetryAuth, TelemetryBackend
@@ -20,9 +20,11 @@ __all__ = [
     "ConditionKind",
     "FileFormat",
     "Frontend",
+    "FrontendCapability",
     "InstallKind",
     "IssueTracker",
     "Model",
+    "ModelCapability",
     "ModelProvider",
     "Notifier",
     "OperatingSystem",
@@ -30,4 +32,5 @@ __all__ = [
     "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
+    "TerminalCapability",
 ]

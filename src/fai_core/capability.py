@@ -1,4 +1,4 @@
-"""Capabilities a definition can declare, for kinds with no enum of their own."""
+"""Base capability enum and the `Capable` mixin that checks declared capabilities against a kind's enum."""
 
 from enum import StrEnum
 from typing import ClassVar
@@ -8,27 +8,18 @@ class Capability(StrEnum):
     """Base of every capability enum. It has no members, so each kind adds its own."""
 
 
-class CommonCapability(Capability):
-    """One user-visible behaviour a definition supports."""
-
-    HOOKS = "hooks"
-    SUBAGENTS = "subagents"
-    CONDITIONAL_LOADING = "conditional-loading"
-    ROLE_BUNDLES = "role-bundles"
-    """The frontend loads a separate rule bundle per agent role."""
-    THINKING = "thinking"
-    PROMPT_CACHING = "prompt-caching"
-
-
 class Capable:
     """Mixin for classes that declare typed capabilities, inherited from their bases."""
 
-    capability_type: ClassVar[type[Capability]] = CommonCapability
+    capability_type: ClassVar[type[Capability]] = Capability
     capabilities: ClassVar[frozenset[Capability]] = frozenset()
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        free_text = sorted(repr(item) for item in cls.capabilities if not isinstance(item, cls.capability_type))
+        base_only = cls.capability_type is Capability
+        free_text = sorted(
+            repr(item) for item in cls.capabilities if base_only or not isinstance(item, cls.capability_type)
+        )
         if free_text:
             msg = f"{cls.__name__} capabilities must be {cls.capability_type.__name__} members: "
             raise TypeError(msg + ", ".join(free_text))

@@ -2,6 +2,8 @@
 
 from enum import StrEnum
 
+from fai_core.capability import Capability
+
 
 class ConditionKind(StrEnum):
     """A condition a frontend can load a definition under."""
@@ -34,3 +36,13 @@ class FileFormat(StrEnum):
     MARKDOWN = "markdown"
     JSON = "json"
     TOML = "toml"
+
+
+class FrontendCapability(Capability):
+    """One user-visible behaviour a frontend supports."""
+
+    HOOKS = "hooks"
+    SUBAGENTS = "subagents"
+    CONDITIONAL_LOADING = "conditional-loading"
+    ROLE_BUNDLES = "role-bundles"
+    """The frontend loads a separate rule bundle per agent role."""

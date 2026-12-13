@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core import CommonCapability, FileFormat, Frontend, InstallKind
+from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind
 from fai_core.kinds.frontend.frontend import expand_home
 
 if TYPE_CHECKING:
@@ -17,7 +17,7 @@ class Opencode(Frontend):
 
     name = "opencode"
 
-    capabilities = frozenset({CommonCapability.SUBAGENTS})
+    capabilities = frozenset({FrontendCapability.SUBAGENTS})
 
     base_path = ".config/opencode"
 

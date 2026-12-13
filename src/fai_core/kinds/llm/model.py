@@ -2,8 +2,16 @@
 
 from typing import ClassVar
 
+from fai_core.capability import Capability
 from fai_core.definition import Definition, DerivedName
 from fai_core.kinds.llm.model_provider import ModelProvider
+
+
+class ModelCapability(Capability):
+    """One user-visible behaviour a model supports."""
+
+    THINKING = "thinking"
+    PROMPT_CACHING = "prompt-caching"
 
 
 class Model(DerivedName, Definition):
@@ -12,6 +20,7 @@ class Model(DerivedName, Definition):
     A model class inherits capabilities and traits from its parent model class.
     """
 
+    capability_type = ModelCapability
     provider: ClassVar[type[ModelProvider]]
     """The provider that serves the model. Discovery checks it is registered."""
     family: ClassVar[str]

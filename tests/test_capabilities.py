@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import mypy.api
 import pytest
 
-from fai_core import CommonCapability, ConditionKind, Frontend, Terminal
+from fai_core import ConditionKind, Frontend, FrontendCapability, ModelCapability, Terminal
 from fai_core.capability import Capability
 from fai_core.kinds.host.terminal import TerminalCapability
 
@@ -15,22 +15,22 @@ if TYPE_CHECKING:
 
 class Declared(Frontend):
     name = "declared"
-    capabilities = frozenset({CommonCapability.SUBAGENTS})
+    capabilities = frozenset({FrontendCapability.SUBAGENTS})
 
 
 def test_definition_has_its_declared_capabilities() -> None:
-    assert Declared.has(CommonCapability.SUBAGENTS)
-    assert not Declared.has(CommonCapability.HOOKS)
+    assert Declared.has(FrontendCapability.SUBAGENTS)
+    assert not Declared.has(FrontendCapability.HOOKS)
 
 
 class Extended(Declared):
     name = "extended"
-    capabilities = frozenset({CommonCapability.HOOKS})
+    capabilities = frozenset({FrontendCapability.HOOKS})
 
 
 def test_definition_keeps_its_parents_capabilities() -> None:
-    assert Extended.has(CommonCapability.HOOKS)
-    assert Extended.has(CommonCapability.SUBAGENTS)
+    assert Extended.has(FrontendCapability.HOOKS)
+    assert Extended.has(FrontendCapability.SUBAGENTS)
 
 
 FREE_TEXT_CAPABILITY = """
@@ -65,7 +65,7 @@ class WithHooks(Frontend):
 
 
 def test_frontend_that_parses_events_has_hooks() -> None:
-    assert WithHooks.has(CommonCapability.HOOKS)
+    assert WithHooks.has(FrontendCapability.HOOKS)
 
 
 class PathScoped(Frontend):
@@ -74,8 +74,8 @@ class PathScoped(Frontend):
 
 
 def test_frontend_with_condition_kinds_has_conditional_loading() -> None:
-    assert PathScoped.has(CommonCapability.CONDITIONAL_LOADING)
-    assert not Declared.has(CommonCapability.CONDITIONAL_LOADING)
+    assert PathScoped.has(FrontendCapability.CONDITIONAL_LOADING)
+    assert not Declared.has(FrontendCapability.CONDITIONAL_LOADING)
 
 
 def test_capability_of_another_kind_is_rejected() -> None:
@@ -88,9 +88,10 @@ def test_capability_of_another_kind_is_rejected() -> None:
     with pytest.raises(TypeError, match="hooks"):
 
         class WrongTerminal(Terminal):
-            capabilities = frozenset({CommonCapability.HOOKS})
+            capabilities = frozenset({FrontendCapability.HOOKS})
 
 
 def test_capability_enums_share_a_base() -> None:
-    assert issubclass(CommonCapability, Capability)
+    assert issubclass(FrontendCapability, Capability)
+    assert issubclass(ModelCapability, Capability)
     assert issubclass(TerminalCapability, Capability)
