@@ -20,13 +20,15 @@
 | src/fai\_core/definitions/pi.py              |        8 |        0 |    100% |           |
 | src/fai\_core/discovery.py                   |       50 |        1 |     98% |        41 |
 | src/fai\_core/kinds.py                       |       32 |        1 |     97% |        37 |
+| src/fai\_core/tool\_paths.py                 |       26 |        0 |    100% |           |
 | tests/test\_capabilities.py                  |       39 |        1 |     97% |        62 |
 | tests/test\_discovery.py                     |       76 |        0 |    100% |           |
 | tests/test\_frontends.py                     |       12 |        0 |    100% |           |
 | tests/test\_import.py                        |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                         |       17 |        0 |    100% |           |
 | tests/test\_providers.py                     |       14 |        0 |    100% |           |
-| **TOTAL**                                    |  **343** |    **3** | **99%** |           |
+| tests/test\_shared\_tool\_paths.py           |       66 |        0 |    100% |           |
+| **TOTAL**                                    |  **435** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
