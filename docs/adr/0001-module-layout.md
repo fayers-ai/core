@@ -24,16 +24,25 @@ Three layouts were compared:
 
 ## Decision
 
-Use layout B:
+Use layout B. These principles are the decision. The tree below only shows the layout when this ADR was written, and it will change as kinds are added.
+
+- Bases and definitions live in separate trees: `kinds/` for bases and `definitions/` for concrete definitions.
+- Each kind has one module in `kinds/`, named after its base class in snake case. Modules sit in a folder for their area, such as `kinds/dev/code_host.py`. A new kind joins the area folder that fits.
+- Keep folders small. The convention is fewer than 8 files per folder, and `__init__.py` counts. It is soft. The author's repo guard enforces it, but nothing in this repository does. A folder that reaches the limit splits again.
+- A type that only one kind uses lives in that kind's module, or in a package for that kind when it has several such types.
+- A type that more than one kind uses stays at the top level, as `Capability`, `Definition` and the shared condition types do.
+- Concrete definitions go in `definitions/`, in a folder named after the kind's module in plural. A kind with no definitions has no folder.
+- `fai_core` keeps exporting the same names. `kinds/__init__.py` re-exports every base. Moving a type out of a module such as `fai_core.capability` breaks imports from that module. Callers use `fai_core`, so there is no compatibility re-export.
 
 ```text
 src/fai_core/
   capability.py      Capability only
+  conditions.py      shared condition types
   definition.py      Definition
   discovery.py
   kinds/
     __init__.py      re-exports every base
-    frontend/        frontend.py (Frontend), enums.py (ConditionKind, InstallKind, FileFormat)
+    frontend/        frontend.py, enums.py
     llm/             model_provider.py, model.py
     dev/             code_host.py, ci.py, code_review.py, issue_tracker.py, release_target.py
     host/            terminal.py, operating_system.py
@@ -42,15 +51,8 @@ src/fai_core/
     frontends/       claude_code.py, pi.py, ...
     model_providers/ anthropic.py, openai.py, ...
     models/          from PR #11
+    notifiers/       herdr.py, slack.py, ...
 ```
-
-The convention is fewer than 8 files per folder. It is soft and `__init__.py` counts. The author's repo guard enforces it, but nothing in this repository does. One module per kind in a flat `kinds/` would hold 13, so the modules sit in area folders. `frontend/` is a package because it also holds the frontend-only enums.
-
-- Each kind has one module in `kinds/`, named after its base class in snake case, in the folder for its area, such as `kinds/dev/code_host.py`. A new kind joins the area folder that fits. A folder that reaches 8 files splits again.
-- A type that only one kind uses lives in that kind's module. `Condition` from PR #6 goes in `kinds/frontend/frontend.py`, and `TelemetryAuth` from PR #7 goes in `kinds/signal/telemetry_backend.py`.
-- A type that more than one kind uses stays at the top level, as `Capability` and `Definition` do.
-- Concrete definitions go in `definitions/`, in a folder named after the kind's module in plural, such as `definitions/frontends/`. A kind with no definitions has no folder.
-- `fai_core` keeps exporting the same names. `from fai_core.kinds import Frontend` keeps working through the re-export in `kinds/__init__.py`. `ConditionKind`, `InstallKind` and `FileFormat` no longer live in `fai_core.capability`. This breaks imports from that module and there is no compatibility re-export. Nothing in core imports them from there, and callers use `fai_core`.
 
 ## Consequences
 
