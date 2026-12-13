@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core.capability import Capability, ConditionKind
+from fai_core.capability import Capability, ConditionKind, FileFormat, InstallKind
 from fai_core.definition import Definition
 
 if TYPE_CHECKING:
@@ -15,6 +15,10 @@ class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
     condition_kinds: ClassVar[frozenset[ConditionKind]] = frozenset()
+    install_paths: ClassVar[Mapping[InstallKind, str]] = {}
+    """Default install directory per content kind, relative to the home directory."""
+    formats: ClassVar[frozenset[FileFormat]] = frozenset()
+    """File formats the frontend reads."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
