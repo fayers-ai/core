@@ -96,5 +96,5 @@ def test_a_frontend_with_only_install_paths_resolves_its_install_dirs() -> None:
 
 
 def test_only_pi_declares_role_bundles() -> None:
-    declaring = [name for name, f in _frontends().items() if FrontendCapability.ROLE_BUNDLES in f.capabilities]
-    assert declaring == ["pi"]
+    declaring = [f for f in _frontends().values() if FrontendCapability.ROLE_BUNDLES in f.capabilities]
+    assert declaring == [Pi]
