@@ -3,12 +3,8 @@ name: Project automation
 on:
   push:
     branches: [main]
-  # keep
   issue_comment:
     types: [created, edited, deleted]
-  # keep
-  pull_request_review:
-    types: [submitted, dismissed]
   issues:
     types: [opened, closed, reopened, transferred, status_changed]
   workflow_run:
