@@ -46,10 +46,7 @@ def _core_definitions(package: str) -> dict[str, type[Definition]]:
 def _load_overlay(entry_point: EntryPoint) -> type[Definition]:
     loaded = entry_point.load()
     if not _is_definition(loaded):
-        raise TypeError(
-            f"entry point {entry_point.name!r} must be a Definition class with a "
-            f"name, got {loaded!r}"
-        )
+        raise TypeError(f"entry point {entry_point.name!r} must be a Definition class with a name, got {loaded!r}")
     return loaded
 
 
@@ -82,8 +79,7 @@ def discover(
         core = result.get(name)
         if core is not None and not issubclass(cls, core):
             raise ValueError(
-                f"overlay {cls.__name__} registers {name!r} but does not subclass "
-                f"the core definition {core.__name__}"
+                f"overlay {cls.__name__} registers {name!r} but does not subclass the core definition {core.__name__}"
             )
         result[name] = cls
     return tuple(result[name] for name in sorted(result))

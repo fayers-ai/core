@@ -16,7 +16,6 @@ packages = ["src/fai_core"]
 
 [tool.ruff]
 extend = ".venv/.fayers-configs/ruff/pyproject.toml"
-line-length = 88
 
 [tool.mypy]
 strict = true
