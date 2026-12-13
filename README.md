@@ -20,6 +20,10 @@
 | src/fai\_core/definitions/model\_providers/anthropic.py       |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/google.py          |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/openai.py          |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/operating\_systems/\_\_init\_\_.py  |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/operating\_systems/linux.py         |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/operating\_systems/mac.py           |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/operating\_systems/windows.py       |        4 |        0 |    100% |           |
 | src/fai\_core/definitions/telemetry\_backends/\_\_init\_\_.py |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/telemetry\_backends/posthog.py      |        7 |        0 |    100% |           |
 | src/fai\_core/discovery.py                                    |       50 |        1 |     98% |        41 |
@@ -34,7 +38,7 @@
 | src/fai\_core/kinds/frontend/enums.py                         |       13 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/frontend.py                      |       20 |        1 |     95% |        39 |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
-| src/fai\_core/kinds/host/operating\_system.py                 |        2 |        0 |    100% |           |
+| src/fai\_core/kinds/host/operating\_system.py                 |        8 |        0 |    100% |           |
 | src/fai\_core/kinds/host/terminal.py                          |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model.py                              |        4 |        0 |    100% |           |
@@ -43,6 +47,7 @@
 | src/fai\_core/kinds/signal/notifier.py                        |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/telemetry\_backend.py              |        7 |        0 |    100% |           |
 | src/fai\_core/tool\_paths.py                                  |       26 |        0 |    100% |           |
+| tests/os/test\_operating\_systems.py                          |       27 |        0 |    100% |           |
 | tests/telemetry/test\_backends.py                             |       19 |        0 |    100% |           |
 | tests/test\_capabilities.py                                   |       39 |        1 |     97% |        62 |
 | tests/test\_discovery.py                                      |       76 |        0 |    100% |           |
@@ -51,7 +56,7 @@
 | tests/test\_kinds.py                                          |       17 |        0 |    100% |           |
 | tests/test\_model\_providers.py                               |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                            |       66 |        0 |    100% |           |
-| **TOTAL**                                                     |  **498** |    **3** | **99%** |           |
+| **TOTAL**                                                     |  **541** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
