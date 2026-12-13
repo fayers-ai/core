@@ -8,6 +8,15 @@ class ConditionKind(StrEnum):
 
     PATH = "path"
     SESSION = "session"
+    ENV = "env"
+    TOOL = "tool"
+    CWD = "cwd"
+    UI_NONE = "ui:none"
+
+    @property
+    def valueless(self) -> bool:
+        """Whether the condition carries no value."""
+        return self is ConditionKind.UI_NONE
 
 
 class InstallKind(StrEnum):

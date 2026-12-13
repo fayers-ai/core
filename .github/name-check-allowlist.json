@@ -11,6 +11,6 @@
   "src/fai_core/definitions/model_providers/openai.py": 1,
   "src/fai_core/definitions/telemetry_backends/posthog.py": 1,
   "tests/telemetry/test_backends.py": 1,
-  "tests/test_frontends.py": 10,
+  "tests/test_frontends.py": 6,
   "tests/test_model_providers.py": 6
 }
