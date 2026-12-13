@@ -9,6 +9,7 @@ import pkgutil
 from typing import TYPE_CHECKING, TypeGuard
 
 from fai_core.definition import Definition
+from fai_core.kinds import Model
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -82,7 +83,19 @@ def discover(
                 f"overlay {cls.__name__} registers {name!r} but does not subclass the core definition {core.__name__}"
             )
         result[name] = cls
+    _check_model_providers(result)
     return tuple(result[name] for name in sorted(result))
+
+
+def _check_model_providers(result: dict[str, type[Definition]]) -> None:
+    for cls in result.values():
+        if not issubclass(cls, Model):
+            continue
+        provider = getattr(cls, "provider", None)
+        if provider is None:
+            raise ValueError(f"{cls.__name__} declares no provider")
+        if result.get(provider.name) is not provider:
+            raise ValueError(f"{cls.__name__} provider {provider.name!r} is not registered")
 
 
 class UnknownDefinitionError(LookupError):
