@@ -5,7 +5,7 @@
 | Name                                                          |    Stmts |     Miss |   Cover |   Missing |
 |-------------------------------------------------------------- | -------: | -------: | ------: | --------: |
 | src/fai\_core/\_\_init\_\_.py                                 |        5 |        0 |    100% |           |
-| src/fai\_core/capability.py                                   |        5 |        0 |    100% |           |
+| src/fai\_core/capability.py                                   |        7 |        0 |    100% |           |
 | src/fai\_core/definition.py                                   |       15 |        0 |    100% |           |
 | src/fai\_core/definitions/\_\_init\_\_.py                     |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py           |        0 |        0 |    100% |           |
@@ -54,12 +54,12 @@
 | tests/telemetry/test\_backends.py                             |       19 |        0 |    100% |           |
 | tests/test\_capabilities.py                                   |       39 |        1 |     97% |        62 |
 | tests/test\_discovery.py                                      |       76 |        0 |    100% |           |
-| tests/test\_frontends.py                                      |       12 |        0 |    100% |           |
+| tests/test\_frontends.py                                      |        6 |        0 |    100% |           |
 | tests/test\_import.py                                         |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                          |       17 |        0 |    100% |           |
 | tests/test\_model\_providers.py                               |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                            |       66 |        0 |    100% |           |
-| **TOTAL**                                                     |  **557** |    **3** | **99%** |           |
+| **TOTAL**                                                     |  **553** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
