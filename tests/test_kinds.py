@@ -9,6 +9,7 @@ from fai_core import (
     Definition,
     FrontendCapability,
     Model,
+    ModelAuthor,
     ModelCapability,
     ModelProvider,
     Notifier,
@@ -49,16 +50,18 @@ class Frontier(Model):
 
 
 class Large(Frontier):
-    provider = ExampleProvider
+    author = ModelAuthor.OPENAI
+    providers = frozenset({ExampleProvider})
 
 
 class LargeNext(Large):
     name = "large-next"
 
 
-def test_model_inherits_capabilities_and_provider_from_its_parent() -> None:
+def test_model_inherits_capabilities_author_and_providers_from_its_parent() -> None:
     assert LargeNext.has(ModelCapability.THINKING)
-    assert LargeNext.provider is ExampleProvider
+    assert LargeNext.author is ModelAuthor.OPENAI
+    assert LargeNext.providers == {ExampleProvider}
 
 
 @pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem])

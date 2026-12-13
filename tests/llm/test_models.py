@@ -9,11 +9,13 @@ import pytest
 from fai_core import (
     ENTRY_POINT_GROUP,
     Model,
+    ModelAuthor,
     ModelCapability,
     UnknownDefinitionError,
     discover,
     get,
 )
+from fai_core.definitions.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.model_providers.anthropic import Anthropic
 from fai_core.definitions.models.claude.claude import Claude
 from fai_core.definitions.models.claude.haiku.v5_5 import ClaudeHaiku55
@@ -26,19 +28,49 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_model_provider_must_be_a_provider_class() -> None:
-    with pytest.raises(TypeError, match="provider must be a ModelProvider"):
+def test_model_providers_must_be_provider_classes() -> None:
+    with pytest.raises(TypeError, match="providers must be a frozenset of ModelProvider"):
 
         class Bad(Model):
             name = "bad"
-            provider = str  # type: ignore[assignment]
+            providers = frozenset({str})  # type: ignore[arg-type]
+
+
+def test_model_author_must_be_a_model_author() -> None:
+    with pytest.raises(TypeError, match="author must be a ModelAuthor"):
+
+        class Bad(Model):
+            name = "bad"
+            author = "acme"  # type: ignore[assignment]
+
+
+def test_model_without_an_author_fails_discovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "noauthor.py").write_text("from fai_core import Model\nclass Anon(Model):\n    name = 'anon'\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.delitem(sys.modules, "noauthor", raising=False)
+    entry = EntryPoint("anon", "noauthor:Anon", ENTRY_POINT_GROUP)
+    with pytest.raises(ValueError, match="declares no author"):
+        discover(entry_points=[entry])
+
+
+def test_model_with_an_author_but_no_providers_fails_discovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "noprov.py").write_text(
+        "from fai_core import Model, ModelAuthor\n"
+        "class Bare(Model):\n    name = 'bare'\n    author = ModelAuthor.ANTHROPIC\n"
+    )
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.delitem(sys.modules, "noprov", raising=False)
+    entry = EntryPoint("bare", "noprov:Bare", ENTRY_POINT_GROUP)
+    with pytest.raises(ValueError, match="no providers"):
+        discover(entry_points=[entry])
 
 
 def test_model_of_an_unregistered_provider_fails_discovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (tmp_path / "stray.py").write_text(
-        "from fai_core import Model, ModelProvider\n"
+        "from fai_core import Model, ModelAuthor, ModelProvider\n"
         "class Stray(ModelProvider):\n    name = 'stray'\n"
-        "class Lost(Model):\n    name = 'lost'\n    provider = Stray\n"
+        "class Lost(Model):\n    name = 'lost'\n    author = ModelAuthor.ANTHROPIC\n"
+        "    providers = frozenset({Stray})\n"
     )
     monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.delitem(sys.modules, "stray", raising=False)
@@ -67,7 +99,7 @@ def test_claude_hierarchy_is_family_then_tier_then_version() -> None:
         "Frontier",
         "Model",
     ]
-    assert "provider" in vars(Claude)
+    assert {"author", "providers"} <= vars(Claude).keys()
     assert "tier" in vars(ClaudeOpus)
     assert "tier" not in vars(opus)
     assert {"version", "id", "has_long_context_variant", "long_context_id"} <= vars(opus).keys()
@@ -76,7 +108,8 @@ def test_claude_hierarchy_is_family_then_tier_then_version() -> None:
 def test_versions_inherit_family_and_tier_traits() -> None:
     sonnet = get(Model, ClaudeSonnet55.name)
     assert sonnet.tier == "sonnet"
-    assert sonnet.provider is Anthropic
+    assert sonnet.author is ModelAuthor.ANTHROPIC
+    assert sonnet.providers == {Anthropic, AmazonBedrock}
     assert sonnet.has(ModelCapability.THINKING)
     assert sonnet.has(ModelCapability.PROMPT_CACHING)
     assert sonnet.has_long_context_variant
@@ -85,7 +118,8 @@ def test_versions_inherit_family_and_tier_traits() -> None:
 
 def test_long_context_id_is_none_without_the_flag() -> None:
     class Plain(Model):
-        provider = Anthropic
+        author = ModelAuthor.ANTHROPIC
+        providers = frozenset({Anthropic})
         family = "x"
         tier = "y"
         version = "1"
@@ -95,7 +129,8 @@ def test_long_context_id_is_none_without_the_flag() -> None:
 
 def test_long_context_id_can_be_overridden() -> None:
     class Custom(Model):
-        provider = Anthropic
+        author = ModelAuthor.ANTHROPIC
+        providers = frozenset({Anthropic})
         family = "x"
         tier = "y"
         version = "1"

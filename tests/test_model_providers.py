@@ -27,4 +27,4 @@ def test_get_filters_by_kind() -> None:
 
 
 def test_model_annotations_resolve() -> None:
-    assert get_type_hints(Model)["provider"] == ClassVar[type[ModelProvider]]
+    assert get_type_hints(Model)["providers"] == ClassVar[frozenset[type[ModelProvider]]]

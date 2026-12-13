@@ -101,11 +101,14 @@ def _check_model_providers(result: dict[_Key, type[Definition]]) -> None:
     for cls in result.values():
         if not issubclass(cls, Model):
             continue
-        provider = getattr(cls, "provider", None)
-        if provider is None:
-            raise ValueError(f"{cls.__name__} declares no provider")
-        if result.get(_key(provider)) is not provider:
-            raise ValueError(f"{cls.__name__} provider {provider.name!r} is not registered")
+        if getattr(cls, "author", None) is None:
+            raise ValueError(f"{cls.__name__} declares no author")
+        providers = getattr(cls, "providers", None)
+        if not providers:
+            raise ValueError(f"{cls.__name__} declares no providers")
+        for provider in sorted(providers, key=lambda p: p.name):
+            if result.get(_key(provider)) is not provider:
+                raise ValueError(f"{cls.__name__} provider {provider.name!r} is not registered")
 
 
 class UnknownDefinitionError(LookupError):
