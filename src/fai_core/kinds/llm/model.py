@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class Model(Definition):
-    """A model, served by one provider.
+    """The model itself, such as a specific LLM. A `ModelProvider` serves it.
 
     A model class inherits capabilities and traits from its parent model class.
     """
