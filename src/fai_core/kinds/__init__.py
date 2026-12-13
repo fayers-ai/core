@@ -11,7 +11,7 @@ from fai_core.kinds.host.terminal import Terminal
 from fai_core.kinds.llm.model import Model
 from fai_core.kinds.llm.model_provider import ModelProvider
 from fai_core.kinds.signal.notifier import Notifier
-from fai_core.kinds.signal.telemetry_backend import TelemetryBackend
+from fai_core.kinds.signal.telemetry_backend import TelemetryAuth, TelemetryBackend
 
 __all__ = [
     "CI",
@@ -27,6 +27,7 @@ __all__ = [
     "Notifier",
     "OperatingSystem",
     "ReleaseTarget",
+    "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
 ]

@@ -17,6 +17,7 @@ from fai_core.kinds import (
     Notifier,
     OperatingSystem,
     ReleaseTarget,
+    TelemetryAuth,
     TelemetryBackend,
     Terminal,
 )
@@ -38,6 +39,7 @@ __all__ = [
     "Notifier",
     "OperatingSystem",
     "ReleaseTarget",
+    "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
     "UnknownDefinitionError",
