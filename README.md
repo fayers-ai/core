@@ -2,26 +2,31 @@
 
 [Full report](https://htmlpreview.github.io/?https://github.com/fayers-ai/core/blob/python-coverage-comment-action-data/htmlcov/index.html)
 
-| Name                                      |    Stmts |     Miss |   Cover |   Missing |
-|------------------------------------------ | -------: | -------: | ------: | --------: |
-| src/fai\_core/\_\_init\_\_.py             |        5 |        0 |    100% |           |
-| src/fai\_core/capability.py               |       17 |        0 |    100% |           |
-| src/fai\_core/definition.py               |       15 |        0 |    100% |           |
-| src/fai\_core/definitions/\_\_init\_\_.py |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/antigravity.py  |        7 |        0 |    100% |           |
-| src/fai\_core/definitions/claude\_code.py |        9 |        0 |    100% |           |
-| src/fai\_core/definitions/codex.py        |        7 |        0 |    100% |           |
-| src/fai\_core/definitions/kiro.py         |        8 |        0 |    100% |           |
-| src/fai\_core/definitions/opencode.py     |        8 |        0 |    100% |           |
-| src/fai\_core/definitions/pi.py           |        8 |        0 |    100% |           |
-| src/fai\_core/discovery.py                |       43 |        1 |     98% |        41 |
-| src/fai\_core/kinds.py                    |       32 |        1 |     97% |        37 |
-| tests/test\_capabilities.py               |       39 |        1 |     97% |        62 |
-| tests/test\_discovery.py                  |       76 |        0 |    100% |           |
-| tests/test\_frontends.py                  |       12 |        0 |    100% |           |
-| tests/test\_import.py                     |        7 |        0 |    100% |           |
-| tests/test\_kinds.py                      |       17 |        0 |    100% |           |
-| **TOTAL**                                 |  **310** |    **3** | **99%** |           |
+| Name                                         |    Stmts |     Miss |   Cover |   Missing |
+|--------------------------------------------- | -------: | -------: | ------: | --------: |
+| src/fai\_core/\_\_init\_\_.py                |        5 |        0 |    100% |           |
+| src/fai\_core/capability.py                  |       17 |        0 |    100% |           |
+| src/fai\_core/definition.py                  |       15 |        0 |    100% |           |
+| src/fai\_core/definitions/\_\_init\_\_.py    |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/amazon\_bedrock.py |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/anthropic.py       |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/antigravity.py     |        7 |        0 |    100% |           |
+| src/fai\_core/definitions/claude\_code.py    |        9 |        0 |    100% |           |
+| src/fai\_core/definitions/codex.py           |        7 |        0 |    100% |           |
+| src/fai\_core/definitions/google.py          |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/kiro.py            |        8 |        0 |    100% |           |
+| src/fai\_core/definitions/openai.py          |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/opencode.py        |        8 |        0 |    100% |           |
+| src/fai\_core/definitions/pi.py              |        8 |        0 |    100% |           |
+| src/fai\_core/discovery.py                   |       50 |        1 |     98% |        41 |
+| src/fai\_core/kinds.py                       |       32 |        1 |     97% |        37 |
+| tests/test\_capabilities.py                  |       39 |        1 |     97% |        62 |
+| tests/test\_discovery.py                     |       76 |        0 |    100% |           |
+| tests/test\_frontends.py                     |       12 |        0 |    100% |           |
+| tests/test\_import.py                        |        7 |        0 |    100% |           |
+| tests/test\_kinds.py                         |       17 |        0 |    100% |           |
+| tests/test\_providers.py                     |       14 |        0 |    100% |           |
+| **TOTAL**                                    |  **343** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
