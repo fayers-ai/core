@@ -60,12 +60,12 @@
             <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">4<span class="text"> excluded</span></button>
         </h2>
         <p class="text">
-            <a id="prevFileLink" class="nav" href="z_6ba18aead1de4daa_pi_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a id="prevFileLink" class="nav" href="z_093537dcf532a738_openai_py.html">&#xab; prev</a> &nbsp; &nbsp;
             <a id="indexLink" class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
-            <a id="nextFileLink" class="nav" href="z_b1ec5eca224c9987_kinds_py.html">&#xbb; next</a>
+            <a id="nextFileLink" class="nav" href="z_f3574a3550310144___init___py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-12-13 18:00 +0000
+            created at 2026-12-13 18:43 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -115,8 +115,8 @@
     <p class="run"><span class="n"><a id="t33" href="#t33">33</a></span><span class="t"><span class="key">def</span> <span class="nam">_core_definitions</span><span class="op">(</span><span class="nam">package</span><span class="op">:</span> <span class="nam">str</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="nam">dict</span><span class="op">[</span><span class="nam">str</span><span class="op">,</span> <span class="nam">type</span><span class="op">[</span><span class="nam">Definition</span><span class="op">]</span><span class="op">]</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t34" href="#t34">34</a></span><span class="t">    <span class="nam">root</span> <span class="op">=</span> <span class="nam">importlib</span><span class="op">.</span><span class="nam">import_module</span><span class="op">(</span><span class="nam">package</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t35" href="#t35">35</a></span><span class="t">    <span class="nam">found</span><span class="op">:</span> <span class="nam">dict</span><span class="op">[</span><span class="nam">str</span><span class="op">,</span> <span class="nam">type</span><span class="op">[</span><span class="nam">Definition</span><span class="op">]</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="op">}</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">    <span class="key">for</span> <span class="nam">info</span> <span class="key">in</span> <span class="nam">pkgutil</span><span class="op">.</span><span class="nam">iter_modules</span><span class="op">(</span><span class="nam">root</span><span class="op">.</span><span class="nam">__path__</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t">        <span class="nam">module</span> <span class="op">=</span> <span class="nam">importlib</span><span class="op">.</span><span class="nam">import_module</span><span class="op">(</span><span class="fst">f&quot;</span><span class="op">{</span><span class="nam">package</span><span class="op">}</span><span class="fst">.</span><span class="op">{</span><span class="nam">info</span><span class="op">.</span><span class="nam">name</span><span class="op">}</span><span class="fst">&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">    <span class="key">for</span> <span class="nam">info</span> <span class="key">in</span> <span class="nam">pkgutil</span><span class="op">.</span><span class="nam">walk_packages</span><span class="op">(</span><span class="nam">root</span><span class="op">.</span><span class="nam">__path__</span><span class="op">,</span> <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">package</span><span class="op">}</span><span class="fst">.</span><span class="fst">&quot;</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t">        <span class="nam">module</span> <span class="op">=</span> <span class="nam">importlib</span><span class="op">.</span><span class="nam">import_module</span><span class="op">(</span><span class="nam">info</span><span class="op">.</span><span class="nam">name</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t">        <span class="key">for</span> <span class="nam">_</span><span class="op">,</span> <span class="nam">cls</span> <span class="key">in</span> <span class="nam">inspect</span><span class="op">.</span><span class="nam">getmembers</span><span class="op">(</span><span class="nam">module</span><span class="op">,</span> <span class="nam">inspect</span><span class="op">.</span><span class="nam">isclass</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t39" href="#t39">39</a></span><span class="t">            <span class="key">if</span> <span class="nam">_is_definition</span><span class="op">(</span><span class="nam">cls</span><span class="op">)</span> <span class="key">and</span> <span class="nam">cls</span><span class="op">.</span><span class="nam">__module__</span> <span class="op">==</span> <span class="nam">module</span><span class="op">.</span><span class="nam">__name__</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t40" href="#t40">40</a></span><span class="t">                <span class="key">if</span> <span class="nam">cls</span><span class="op">.</span><span class="nam">name</span> <span class="key">in</span> <span class="nam">found</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
@@ -186,12 +186,12 @@
 <footer>
     <div class="content">
         <p>
-            <a class="nav" href="z_6ba18aead1de4daa_pi_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a class="nav" href="z_093537dcf532a738_openai_py.html">&#xab; prev</a> &nbsp; &nbsp;
             <a class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
-            <a class="nav" href="z_b1ec5eca224c9987_kinds_py.html">&#xbb; next</a>
+            <a class="nav" href="z_f3574a3550310144___init___py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-12-13 18:00 +0000
+            created at 2026-12-13 18:43 +0000
         </p>
     </div>
 </footer>
