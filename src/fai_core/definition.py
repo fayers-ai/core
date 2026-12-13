@@ -13,15 +13,11 @@ class Definition:
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        free_text = sorted(
-            repr(item) for item in cls.capabilities if not isinstance(item, Capability)
-        )
+        free_text = sorted(repr(item) for item in cls.capabilities if not isinstance(item, Capability))
         if free_text:
             msg = f"{cls.__name__} capabilities must be Capability members: "
             raise TypeError(msg + ", ".join(free_text))
-        inherited = (
-            base.capabilities for base in cls.__bases__ if issubclass(base, Definition)
-        )
+        inherited = (base.capabilities for base in cls.__bases__ if issubclass(base, Definition))
         cls.capabilities = cls.capabilities.union(*inherited)
 
     @classmethod

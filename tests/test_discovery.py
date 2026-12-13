@@ -46,9 +46,7 @@ def test_group_name() -> None:
 
 def test_importing_fai_core_does_not_discover() -> None:
     code = (
-        "import sys, fai_core\n"
-        "assert callable(fai_core.discover)\n"
-        "assert 'fai_core.definitions' not in sys.modules\n"
+        "import sys, fai_core\nassert callable(fai_core.discover)\nassert 'fai_core.definitions' not in sys.modules\n"
     )
     subprocess.run([sys.executable, "-c", code], check=True)
 
@@ -61,29 +59,21 @@ def test_added_core_file_is_found_with_no_other_change(core_pkg: str) -> None:
     assert issubclass(found[0], CodeHost)
 
 
-def test_overlay_adds_new_definition(
-    core_pkg: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
+def test_overlay_adds_new_definition(core_pkg: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     _add(core_pkg, "github.py", CORE_FILE)
     (tmp_path / "overlay_a.py").write_text(
-        "from fai_core import CodeHost\n"
-        "class Private(CodeHost):\n    name = 'private'\n"
+        "from fai_core import CodeHost\nclass Private(CodeHost):\n    name = 'private'\n"
     )
-    found = discover(
-        core_package=core_pkg, entry_points=[_ep("private", "overlay_a:Private")]
-    )
+    found = discover(core_package=core_pkg, entry_points=[_ep("private", "overlay_a:Private")])
     assert sorted(c.name for c in found) == ["github", "private"]
 
 
 def test_overlay_subclass_wins_and_inherits(core_pkg: str, tmp_path: Path) -> None:
     _add(core_pkg, "github.py", CORE_FILE)
     (tmp_path / "overlay_b.py").write_text(
-        "from fake_core_defs.github import Github\n"
-        "class MyGithub(Github):\n    name = 'github'\n    label = 'mine'\n"
+        "from fake_core_defs.github import Github\nclass MyGithub(Github):\n    name = 'github'\n    label = 'mine'\n"
     )
-    found = discover(
-        core_package=core_pkg, entry_points=[_ep("github", "overlay_b:MyGithub")]
-    )
+    found = discover(core_package=core_pkg, entry_points=[_ep("github", "overlay_b:MyGithub")])
     assert len(found) == 1
     assert found[0].label == "mine"  # type: ignore[attr-defined]
     assert found[0].extra == "kept"  # type: ignore[attr-defined]
@@ -100,9 +90,7 @@ def test_overlay_same_name_must_subclass_core(core_pkg: str, tmp_path: Path) -> 
 
 def test_two_overlays_same_name_fail(core_pkg: str, tmp_path: Path) -> None:
     (tmp_path / "overlay_d.py").write_text(
-        "from fai_core import CodeHost\n"
-        "class A(CodeHost):\n    name = 'x'\n"
-        "class B(CodeHost):\n    name = 'x'\n"
+        "from fai_core import CodeHost\nclass A(CodeHost):\n    name = 'x'\nclass B(CodeHost):\n    name = 'x'\n"
     )
     with pytest.raises(ValueError, match="x"):
         discover(
@@ -118,9 +106,7 @@ def test_entry_point_must_be_a_named_definition(core_pkg: str, tmp_path: Path) -
 
 
 def test_same_class_listed_twice_is_not_a_clash(core_pkg: str, tmp_path: Path) -> None:
-    (tmp_path / "overlay_f.py").write_text(
-        "from fai_core import CodeHost\nclass A(CodeHost):\n    name = 'x'\n"
-    )
+    (tmp_path / "overlay_f.py").write_text("from fai_core import CodeHost\nclass A(CodeHost):\n    name = 'x'\n")
     found = discover(
         core_package=core_pkg,
         entry_points=[_ep("a", "overlay_f:A"), _ep("b", "overlay_f:A")],
@@ -130,9 +116,7 @@ def test_same_class_listed_twice_is_not_a_clash(core_pkg: str, tmp_path: Path) -
 
 def test_overlay_must_declare_its_own_name(core_pkg: str, tmp_path: Path) -> None:
     (tmp_path / "overlay_g.py").write_text(
-        "from fai_core import CodeHost\n"
-        "class A(CodeHost):\n    name = 'x'\n"
-        "class B(A):\n    pass\n"
+        "from fai_core import CodeHost\nclass A(CodeHost):\n    name = 'x'\nclass B(A):\n    pass\n"
     )
     with pytest.raises(TypeError, match="B"):
         discover(core_package=core_pkg, entry_points=[_ep("b", "overlay_g:B")])
@@ -141,9 +125,7 @@ def test_overlay_must_declare_its_own_name(core_pkg: str, tmp_path: Path) -> Non
 def test_default_discovery_reads_installed_entry_points(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, core_pkg: str
 ) -> None:
-    (tmp_path / "overlay_h.py").write_text(
-        "from fai_core import CodeHost\nclass H(CodeHost):\n    name = 'h'\n"
-    )
+    (tmp_path / "overlay_h.py").write_text("from fai_core import CodeHost\nclass H(CodeHost):\n    name = 'h'\n")
     seen: list[str] = []
 
     def fake(*, group: str) -> list[EntryPoint]:
