@@ -2,6 +2,7 @@
 
 from fai_core.capability import Capability, ConditionKind
 from fai_core.definition import Definition
+from fai_core.discovery import ENTRY_POINT_GROUP, discover
 from fai_core.kinds import (
     CI,
     CodeHost,
@@ -19,6 +20,7 @@ from fai_core.kinds import (
 
 __all__ = [
     "CI",
+    "ENTRY_POINT_GROUP",
     "Capability",
     "CodeHost",
     "CodeReview",
@@ -33,4 +35,5 @@ __all__ = [
     "ReleaseTarget",
     "TelemetryBackend",
     "Terminal",
+    "discover",
 ]
