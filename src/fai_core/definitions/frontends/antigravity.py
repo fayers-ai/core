@@ -15,9 +15,11 @@ class Antigravity(Frontend):
 
     name = "antigravity"
 
-    install_paths: ClassVar[Mapping[InstallKind, str]] = {
-        InstallKind.RULES: ".gemini/config",
-        InstallKind.SKILLS: ".gemini/config/skills",
+    base_path = ".gemini/config"
+
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
+        InstallKind.RULES: "",
+        InstallKind.SKILLS: "skills",
     }
 
     formats = frozenset({FileFormat.MARKDOWN})

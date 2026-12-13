@@ -19,10 +19,13 @@ class ClaudeCode(Frontend):
 
     condition_kinds = frozenset({ConditionKind.PATH})
 
-    install_paths: ClassVar[Mapping[InstallKind, str]] = {
-        InstallKind.RULES: ".claude/rules",
-        InstallKind.AGENTS: ".claude/agents",
-        InstallKind.SKILLS: ".claude/skills",
+    base_path = ".claude"
+    base_dir_env = "CLAUDE_CONFIG_DIR"
+
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
+        InstallKind.RULES: "rules",
+        InstallKind.AGENTS: "agents",
+        InstallKind.SKILLS: "skills",
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})

@@ -1,4 +1,17 @@
-from fai_core import Frontend, discover
+from pathlib import Path
+from typing import ClassVar
+
+from fai_core import (
+    Frontend,
+    InstallKind,
+    discover,
+)
+from fai_core.definitions.frontends.antigravity import Antigravity
+from fai_core.definitions.frontends.claude_code import ClaudeCode
+from fai_core.definitions.frontends.codex import Codex
+from fai_core.definitions.frontends.kiro import Kiro
+from fai_core.definitions.frontends.opencode import Opencode
+from fai_core.definitions.frontends.pi import Pi
 
 SHIPPED = ["antigravity", "claude-code", "codex", "kiro", "opencode", "pi"]
 
@@ -9,3 +22,72 @@ def _frontends() -> dict[str, type[Frontend]]:
 
 def test_discover_returns_every_shipped_frontend() -> None:
     assert sorted(_frontends()) == SHIPPED
+
+
+def test_pi_install_dirs_follow_the_agent_dir_override() -> None:
+    pi = Pi
+
+    home = Path("/home/u")
+    assert pi.install_dirs(home, {})[InstallKind.SKILLS] == home / ".pi/agent/skills"
+    env = {"PI_CODING_AGENT_DIR": "/data/pi"}
+    dirs = pi.install_dirs(home, env)
+    assert dirs[InstallKind.RULES] == Path("/data/pi")
+    assert dirs[InstallKind.WORKFLOWS] == Path("/data/pi/prompts")
+    assert pi.install_dirs(home, {"PI_CODING_AGENT_DIR": "~/x"})[InstallKind.RULES] == home / "x"
+    assert pi.install_dirs(home, {"PI_CODING_AGENT_DIR": ""})[InstallKind.RULES] == home / ".pi/agent"
+
+
+def test_opencode_install_dirs_follow_the_config_dir_overrides() -> None:
+    opencode = Opencode
+
+    home = Path("/home/u")
+    assert opencode.install_dirs(home, {})[InstallKind.RULES] == home / ".config/opencode"
+    xdg = {"XDG_CONFIG_HOME": "/xdg"}
+    assert opencode.install_dirs(home, xdg)[InstallKind.SKILLS] == Path("/xdg/opencode/skills")
+    both = {**xdg, "OPENCODE_CONFIG_DIR": "~/oc"}
+    assert opencode.install_dirs(home, both)[InstallKind.RULES] == home / "oc"
+
+
+def test_claude_code_install_dirs_follow_the_config_dir_override() -> None:
+    claude = ClaudeCode
+    home = Path("/home/u")
+    assert claude.install_dirs(home, {})[InstallKind.AGENTS] == home / ".claude/agents"
+    dirs = claude.install_dirs(home, {"CLAUDE_CONFIG_DIR": "/data/c"})
+    assert dirs[InstallKind.RULES] == Path("/data/c/rules")
+    assert dirs[InstallKind.AGENTS] == Path("/data/c/agents")
+    assert dirs[InstallKind.SKILLS] == Path("/data/c/skills")
+
+
+def test_codex_install_dirs_follow_the_home_override() -> None:
+    codex = Codex
+    home = Path("/home/u")
+    dirs = codex.install_dirs(home, {"CODEX_HOME": "~/cx"})
+    assert dirs[InstallKind.RULES] == home / "cx"
+    assert dirs[InstallKind.SKILLS] == home / "cx/skills"
+
+
+def test_kiro_install_dirs_follow_the_home_override() -> None:
+    kiro = Kiro
+    dirs = kiro.install_dirs(Path("/home/u"), {"KIRO_HOME": "/data/k"})
+    assert dirs[InstallKind.RULES] == Path("/data/k/steering")
+    assert dirs[InstallKind.SKILLS] == Path("/data/k/skills")
+
+
+def test_antigravity_ignores_environment_overrides() -> None:
+    antigravity = Antigravity
+    home = Path("/home/u")
+    env = {"GEMINI_HOME": "/x", "XDG_CONFIG_HOME": "/y"}
+    assert antigravity.install_dirs(home, env) == antigravity.install_dirs(home, {})
+
+
+def test_install_paths_stay_relative_to_the_home_directory() -> None:
+    assert Pi.install_paths[InstallKind.SKILLS] == ".pi/agent/skills"
+    assert Opencode.install_paths[InstallKind.RULES] == ".config/opencode"
+
+
+def test_a_frontend_with_only_install_paths_resolves_its_install_dirs() -> None:
+    class Custom(Frontend):
+        name = "custom"
+        install_paths: ClassVar[dict[InstallKind, str]] = {InstallKind.SKILLS: ".custom/skills"}
+
+    assert Custom.install_dirs(Path("/home/u"), {}) == {InstallKind.SKILLS: Path("/home/u/.custom/skills")}
