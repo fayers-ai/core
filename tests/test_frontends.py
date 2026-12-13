@@ -4,6 +4,7 @@ from typing import ClassVar
 from fai_core import (
     FileFormat,
     Frontend,
+    FrontendCapability,
     InstallKind,
     discover,
 )
@@ -92,3 +93,8 @@ def test_a_frontend_with_only_install_paths_resolves_its_install_dirs() -> None:
         install_paths: ClassVar[dict[InstallKind, str]] = {InstallKind.SKILLS: ".custom/skills"}
 
     assert Custom.install_dirs(Path("/home/u"), {}) == {InstallKind.SKILLS: Path("/home/u/.custom/skills")}
+
+
+def test_only_pi_declares_role_bundles() -> None:
+    declaring = [name for name, f in _frontends().items() if FrontendCapability.ROLE_BUNDLES in f.capabilities]
+    assert declaring == ["pi"]
