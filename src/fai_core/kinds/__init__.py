@@ -1,7 +1,5 @@
 """Base classes for each definition kind, one module per kind."""
 
-from fai_core.kinds.ai.model import Model
-from fai_core.kinds.ai.provider import Provider
 from fai_core.kinds.dev.ci import CI
 from fai_core.kinds.dev.code_host import CodeHost
 from fai_core.kinds.dev.code_review import CodeReview
@@ -10,6 +8,8 @@ from fai_core.kinds.dev.release_target import ReleaseTarget
 from fai_core.kinds.frontend import ConditionKind, FileFormat, Frontend, InstallKind
 from fai_core.kinds.host.operating_system import OperatingSystem
 from fai_core.kinds.host.terminal import Terminal
+from fai_core.kinds.llm.model import Model
+from fai_core.kinds.llm.provider import Provider
 from fai_core.kinds.signal.notifier import Notifier
 from fai_core.kinds.signal.telemetry_backend import TelemetryBackend
 

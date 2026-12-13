@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, ClassVar
 from fai_core.definition import Definition
 
 if TYPE_CHECKING:
-    from fai_core.kinds.ai.provider import Provider
+    from fai_core.kinds.llm.provider import Provider
 
 
 class Model(Definition):
