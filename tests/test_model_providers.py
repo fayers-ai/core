@@ -1,6 +1,8 @@
+from typing import ClassVar, get_type_hints
+
 import pytest
 
-from fai_core import ModelProvider, UnknownDefinitionError, discover, get
+from fai_core import Model, ModelProvider, UnknownDefinitionError, discover, get
 from fai_core.definitions.model_providers import anthropic
 
 SHIPPED = ["amazon-bedrock", "anthropic", "google", "openai"]
@@ -22,3 +24,7 @@ def test_get_reports_an_unknown_name() -> None:
 def test_get_filters_by_kind() -> None:
     with pytest.raises(UnknownDefinitionError):
         get(ModelProvider, "pi")
+
+
+def test_model_annotations_resolve() -> None:
+    assert get_type_hints(Model)["provider"] == ClassVar[type[ModelProvider]]

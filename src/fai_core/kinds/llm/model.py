@@ -1,13 +1,9 @@
 """The model kind."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
 from fai_core.definition import Definition
-
-if TYPE_CHECKING:
-    from fai_core.kinds.llm.model_provider import ModelProvider
+from fai_core.kinds.llm.model_provider import ModelProvider  # ruff: ignore[typing-only-first-party-import]
 
 
 class Model(Definition):
