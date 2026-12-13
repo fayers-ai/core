@@ -1,1 +1,1 @@
-"""One file per concrete core definition. Discovery finds each file by itself."""
+"""Concrete core definitions, grouped by kind. Discovery walks every subpackage."""

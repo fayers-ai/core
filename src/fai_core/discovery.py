@@ -33,8 +33,8 @@ def _is_definition(cls: object) -> TypeGuard[type[Definition]]:
 def _core_definitions(package: str) -> dict[str, type[Definition]]:
     root = importlib.import_module(package)
     found: dict[str, type[Definition]] = {}
-    for info in pkgutil.iter_modules(root.__path__):
-        module = importlib.import_module(f"{package}.{info.name}")
+    for info in pkgutil.walk_packages(root.__path__, f"{package}."):
+        module = importlib.import_module(info.name)
         for _, cls in inspect.getmembers(module, inspect.isclass):
             if _is_definition(cls) and cls.__module__ == module.__name__:
                 if cls.name in found:

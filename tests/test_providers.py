@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import Provider, UnknownDefinitionError, discover, get
-from fai_core.definitions import anthropic
+from fai_core.definitions.providers import anthropic
 
 SHIPPED = ["amazon-bedrock", "anthropic", "google", "openai"]
 

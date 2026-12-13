@@ -1,13 +1,16 @@
 """Shared base classes and definitions for the fai tools."""
 
-from fai_core.capability import Capability, ConditionKind, FileFormat, InstallKind
+from fai_core.capability import Capability
 from fai_core.definition import Definition
 from fai_core.discovery import ENTRY_POINT_GROUP, UnknownDefinitionError, discover, get
 from fai_core.kinds import (
     CI,
     CodeHost,
     CodeReview,
+    ConditionKind,
+    FileFormat,
     Frontend,
+    InstallKind,
     IssueTracker,
     Model,
     Notifier,
