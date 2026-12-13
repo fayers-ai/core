@@ -34,20 +34,23 @@ src/fai_core/
   kinds/
     __init__.py      re-exports every base
     frontend.py      Frontend, ConditionKind, InstallKind, FileFormat
-    provider.py      Provider
-    model.py         Model
-    ...              one module per kind in fai ADR 0004
+    ai/              provider.py, model.py
+    dev/             code_host.py, ci.py, code_review.py, issue_tracker.py, release_target.py
+    host/            terminal.py, operating_system.py
+    signal/          telemetry_backend.py, notifier.py
   definitions/
     frontends/       claude_code.py, pi.py, ...
     providers/       anthropic.py, openai.py, ...
     models/          from PR #11
 ```
 
-- Each kind has one module in `kinds/`, named after its base class in snake case, such as `kinds/code_host.py`.
-- A type that only one kind uses lives in that kind's module. `Condition` from PR #6 goes in `kinds/frontend.py`, and `TelemetryAuth` from PR #7 goes in `kinds/telemetry_backend.py`.
+Core's folder size guard blocks a folder with 8 or more files. One module per kind in a flat `kinds/` would hold 13, so the modules sit in area folders. `frontend.py` stays at the top level because it also holds the frontend-only enums.
+
+- Each kind has one module in `kinds/`, named after its base class in snake case, in the folder for its area, such as `kinds/dev/code_host.py`. A new kind joins the area folder that fits. A folder that reaches 8 files splits again.
+- A type that only one kind uses lives in that kind's module. `Condition` from PR #6 goes in `kinds/frontend.py`, and `TelemetryAuth` from PR #7 goes in `kinds/signal/telemetry_backend.py`.
 - A type that more than one kind uses stays at the top level, as `Capability` and `Definition` do.
 - Concrete definitions go in `definitions/`, in a folder named after the kind's module in plural, such as `definitions/frontends/`. A kind with no definitions has no folder.
-- `fai_core` keeps exporting the same names. `from fai_core.kinds import Frontend` keeps working through the re-export.
+- `fai_core` keeps exporting the same names. `from fai_core.kinds import Frontend` keeps working through the re-export in `kinds/__init__.py`.
 
 ## Consequences
 
@@ -55,4 +58,4 @@ Each base is one file whose name says the kind. A reader finds a kind's base in 
 
 Discovery keeps one root. It walks `fai_core.definitions` with `pkgutil.walk_packages`, as PR #11 does. Overlay entry points name classes, so the layout does not change them.
 
-The move lands as one refactor PR after PRs #6, #7, #10 and #11 merge, so none of them needs a rebase. A kind PR opened after that uses this layout.
+The move lands as one refactor PR, [#19](https://github.com/fayers-ai/core/pull/19), before the open kind PRs. Each of them rebases onto it and adds its files in the new folders.
