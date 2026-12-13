@@ -1,9 +1,9 @@
 """The google provider."""
 
-from fai_core import Provider
+from fai_core import ModelProvider
 
 
-class Google(Provider):
+class Google(ModelProvider):
     """The google provider."""
 
     name = "google"

@@ -1,9 +1,9 @@
 import fai_core
-from fai_core import Capability, Definition, Model, Provider
+from fai_core import Capability, Definition, Model, ModelProvider
 
 KINDS = [
     "Frontend",
-    "Provider",
+    "ModelProvider",
     "Model",
     "CodeHost",
     "CI",
@@ -22,7 +22,7 @@ def test_every_definition_kind_has_a_base_class() -> None:
         assert issubclass(getattr(fai_core, kind), Definition), kind
 
 
-class ExampleProvider(Provider):
+class ExampleProvider(ModelProvider):
     name = "example"
 
 

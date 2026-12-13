@@ -1,9 +1,9 @@
 """The amazon-bedrock provider."""
 
-from fai_core import Provider
+from fai_core import ModelProvider
 
 
-class AmazonBedrock(Provider):
+class AmazonBedrock(ModelProvider):
     """The amazon-bedrock provider."""
 
     name = "amazon-bedrock"

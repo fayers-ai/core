@@ -1,9 +1,9 @@
 """The openai provider."""
 
-from fai_core import Provider
+from fai_core import ModelProvider
 
 
-class OpenAI(Provider):
+class OpenAI(ModelProvider):
     """The openai provider."""
 
     name = "openai"
