@@ -21,6 +21,7 @@ from fai_core.kinds import (
     TelemetryBackend,
     Terminal,
 )
+from fai_core.kinds.frontend.conditions import Condition
 
 __all__ = [
     "CI",
@@ -28,6 +29,7 @@ __all__ = [
     "Capability",
     "CodeHost",
     "CodeReview",
+    "Condition",
     "ConditionKind",
     "Definition",
     "FileFormat",
