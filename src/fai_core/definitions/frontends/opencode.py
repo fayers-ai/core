@@ -26,7 +26,7 @@ class Opencode(Frontend):
         InstallKind.SKILLS: "skills",
     }
 
-    formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+    formats = frozenset({FileFormat.MARKDOWN})
 
     @classmethod
     def base_dir_override(cls, home: Path, env: Mapping[str, str]) -> Path | None:
@@ -34,5 +34,5 @@ class Opencode(Frontend):
         if value := env.get("OPENCODE_CONFIG_DIR", ""):
             return expand_home(home, value)
         if value := env.get("XDG_CONFIG_HOME", ""):
-            return expand_home(home, value) / "opencode"
+            return expand_home(home, value) / cls.name
         return None

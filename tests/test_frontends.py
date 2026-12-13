@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import ClassVar
 
 from fai_core import (
+    FileFormat,
     Frontend,
     InstallKind,
     discover,
@@ -26,7 +27,7 @@ def test_discover_returns_every_shipped_frontend() -> None:
 
 def test_pi_install_dirs_follow_the_agent_dir_override() -> None:
     pi = Pi
-
+    assert pi.formats == {FileFormat.MARKDOWN, FileFormat.JSON}
     home = Path("/home/u")
     assert pi.install_dirs(home, {})[InstallKind.SKILLS] == home / ".pi/agent/skills"
     env = {"PI_CODING_AGENT_DIR": "/data/pi"}
@@ -39,7 +40,7 @@ def test_pi_install_dirs_follow_the_agent_dir_override() -> None:
 
 def test_opencode_install_dirs_follow_the_config_dir_overrides() -> None:
     opencode = Opencode
-
+    assert opencode.formats == {FileFormat.MARKDOWN}
     home = Path("/home/u")
     assert opencode.install_dirs(home, {})[InstallKind.RULES] == home / ".config/opencode"
     xdg = {"XDG_CONFIG_HOME": "/xdg"}
