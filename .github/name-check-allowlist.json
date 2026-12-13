@@ -1,0 +1,16 @@
+{
+  "src/fai_core/definitions/frontends/antigravity.py": 1,
+  "src/fai_core/definitions/frontends/claude_code.py": 1,
+  "src/fai_core/definitions/frontends/codex.py": 1,
+  "src/fai_core/definitions/frontends/kiro.py": 1,
+  "src/fai_core/definitions/frontends/opencode.py": 1,
+  "src/fai_core/definitions/frontends/pi.py": 1,
+  "src/fai_core/definitions/model_providers/amazon_bedrock.py": 1,
+  "src/fai_core/definitions/model_providers/anthropic.py": 1,
+  "src/fai_core/definitions/model_providers/google.py": 1,
+  "src/fai_core/definitions/model_providers/openai.py": 1,
+  "src/fai_core/definitions/telemetry_backends/posthog.py": 1,
+  "tests/telemetry/test_backends.py": 1,
+  "tests/test_frontends.py": 10,
+  "tests/test_model_providers.py": 6
+}
