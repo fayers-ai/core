@@ -15,7 +15,7 @@ class ClaudeCode(Frontend):
 
     name = "claude-code"
 
-    capabilities = frozenset({Capability.SUBAGENTS})
+    capabilities = frozenset({Capability.SUBAGENTS, Capability.ROLE_BUNDLES})
 
     condition_kinds = frozenset({ConditionKind.PATH})
 

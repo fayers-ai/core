@@ -9,3 +9,5 @@ class Capability(StrEnum):
     HOOKS = "hooks"
     SUBAGENTS = "subagents"
     CONDITIONAL_LOADING = "conditional-loading"
+    ROLE_BUNDLES = "role-bundles"
+    """The frontend loads a separate rule bundle per agent role."""
