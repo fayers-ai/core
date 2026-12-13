@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
 from fai_core.capability import Capability
@@ -13,12 +14,29 @@ if TYPE_CHECKING:
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
 
 
+def expand_home(home: Path, value: str) -> Path:
+    """Resolve a leading `~` in `value` against `home`.
+
+    Returns:
+        The expanded path.
+    """
+    if value == "~" or value.startswith("~/"):
+        return home / value[2:]
+    return Path(value)
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
     condition_kinds: ClassVar[frozenset[ConditionKind]] = frozenset()
+    base_path: ClassVar[str]
+    """The root install directory, relative to the home directory."""
+    base_dir_env: ClassVar[str | None] = None
+    """The environment variable that replaces the base directory."""
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {}
+    """Install directory per content kind, relative to the base directory. Empty means the base itself."""
     install_paths: ClassVar[Mapping[InstallKind, str]] = {}
-    """Default install directory per content kind, relative to the home directory."""
+    """Install directory per content kind, relative to the home directory. Derived from `base_path`."""
     formats: ClassVar[frozenset[FileFormat]] = frozenset()
     """File formats the frontend reads."""
 
@@ -30,6 +48,34 @@ class Frontend(Definition):
         if cls.condition_kinds:
             derived.add(Capability.CONDITIONAL_LOADING)
         cls.capabilities |= derived
+        if "install_subdirs" in cls.__dict__:
+            cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
+
+    @classmethod
+    def base_dir_override(cls, home: Path, env: Mapping[str, str]) -> Path | None:
+        """Return the base directory an environment variable sets, or None.
+
+        Must be pure. A leading `~` stands for `home`.
+        The caller decides when an override applies. A rooted install must pass
+        an empty `env`. The caller also treats an override equal to the account
+        default as unset.
+        """
+        value = env.get(cls.base_dir_env, "") if cls.base_dir_env else ""
+        return expand_home(home, value) if value else None
+
+    @classmethod
+    def install_dirs(cls, home: Path, env: Mapping[str, str]) -> Mapping[InstallKind, Path]:
+        """Return the install directory per content kind. Must be pure.
+
+        The caller passes the home directory and the environment.
+        A rooted install must pass an empty `env`, because overrides apply only
+        to account installs. The caller handles the rooted check and the check
+        for an override equal to the account default.
+        """
+        if not cls.install_subdirs or not hasattr(cls, "base_path"):
+            return {kind: home / path for kind, path in cls.install_paths.items()}
+        base = cls.base_dir_override(home, env) or home / cls.base_path
+        return {kind: base / sub for kind, sub in cls.install_subdirs.items()}
 
     def parse_event(self, payload: Mapping[str, object]) -> Mapping[str, object]:
         """Turn one raw hook payload into an event. Must be pure.

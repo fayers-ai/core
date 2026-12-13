@@ -17,9 +17,12 @@ class Kiro(Frontend):
 
     condition_kinds = frozenset({ConditionKind.PATH})
 
-    install_paths: ClassVar[Mapping[InstallKind, str]] = {
-        InstallKind.RULES: ".kiro/steering",
-        InstallKind.SKILLS: ".kiro/skills",
+    base_path = ".kiro"
+    base_dir_env = "KIRO_HOME"
+
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
+        InstallKind.RULES: "steering",
+        InstallKind.SKILLS: "skills",
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})

@@ -25,11 +25,14 @@ class Pi(Frontend):
         ConditionKind.UI_NONE,
     })
 
-    install_paths: ClassVar[Mapping[InstallKind, str]] = {
-        InstallKind.RULES: ".pi/agent",
-        InstallKind.SKILLS: ".pi/agent/skills",
-        InstallKind.AGENTS: ".pi/agent/agents",
-        InstallKind.WORKFLOWS: ".pi/agent/prompts",
+    base_path = ".pi/agent"
+    base_dir_env = "PI_CODING_AGENT_DIR"
+
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
+        InstallKind.RULES: "",
+        InstallKind.SKILLS: "skills",
+        InstallKind.AGENTS: "agents",
+        InstallKind.WORKFLOWS: "prompts",
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})

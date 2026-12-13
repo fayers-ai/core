@@ -15,9 +15,12 @@ class Codex(Frontend):
 
     name = "codex"
 
-    install_paths: ClassVar[Mapping[InstallKind, str]] = {
-        InstallKind.RULES: ".codex",
-        InstallKind.SKILLS: ".codex/skills",
+    base_path = ".codex"
+    base_dir_env = "CODEX_HOME"
+
+    install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
+        InstallKind.RULES: "",
+        InstallKind.SKILLS: "skills",
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.TOML})
