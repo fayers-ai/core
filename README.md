@@ -9,13 +9,13 @@
 | src/fai\_core/definition.py                                    |       15 |        0 |    100% |           |
 | src/fai\_core/definitions/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ci/\_\_init\_\_.py                   |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/ci/github\_actions.py                |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/ci/github\_actions.py                |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/code\_hosts/\_\_init\_\_.py          |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/code\_hosts/bitbucket.py             |        3 |        0 |    100% |           |
-| src/fai\_core/definitions/code\_hosts/github.py                |        3 |        0 |    100% |           |
-| src/fai\_core/definitions/code\_hosts/gitlab.py                |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/bitbucket.py             |        2 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/github.py                |        2 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/gitlab.py                |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/code\_reviews/\_\_init\_\_.py        |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/code\_reviews/github.py              |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_reviews/github.py              |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py            |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/antigravity.py             |        8 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/claude\_code.py            |       11 |        0 |    100% |           |
@@ -24,7 +24,7 @@
 | src/fai\_core/definitions/frontends/opencode.py                |       17 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/pi.py                      |       11 |        0 |    100% |           |
 | src/fai\_core/definitions/issue\_trackers/\_\_init\_\_.py      |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/issue\_trackers/github\_issues.py    |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/issue\_trackers/github\_issues.py    |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/\_\_init\_\_.py     |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/amazon\_bedrock.py  |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/anthropic.py        |        3 |        0 |    100% |           |
@@ -78,6 +78,8 @@
 | src/fai\_core/kinds/signal/\_\_init\_\_.py                     |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/notifier.py                         |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/telemetry\_backend.py               |        7 |        0 |    100% |           |
+| src/fai\_core/text/\_\_init\_\_.py                             |        0 |        0 |    100% |           |
+| src/fai\_core/text/kebab.py                                    |        3 |        0 |    100% |           |
 | src/fai\_core/tool\_paths.py                                   |       26 |        0 |    100% |           |
 | tests/ci/test\_ci.py                                           |        5 |        0 |    100% |           |
 | tests/code\_hosts/test\_code\_hosts.py                         |       12 |        0 |    100% |           |
@@ -91,13 +93,14 @@
 | tests/telemetry/test\_backends.py                              |       19 |        0 |    100% |           |
 | tests/terminals/test\_terminals.py                             |       10 |        0 |    100% |           |
 | tests/test\_capabilities.py                                    |       51 |        1 |     98% |        63 |
-| tests/test\_discovery.py                                       |       76 |        0 |    100% |           |
+| tests/test\_discovery.py                                       |       74 |        0 |    100% |           |
 | tests/test\_frontends.py                                       |       73 |        0 |    100% |           |
 | tests/test\_import.py                                          |        7 |        0 |    100% |           |
-| tests/test\_kinds.py                                           |       29 |        0 |    100% |           |
+| tests/test\_kinds.py                                           |       40 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
-| **TOTAL**                                                      | **1045** |    **3** | **99%** |           |
+| tests/text/test\_kebab.py                                      |        5 |        0 |    100% |           |
+| **TOTAL**                                                      | **1056** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
