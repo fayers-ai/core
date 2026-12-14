@@ -1,9 +1,9 @@
 """Base class every definition kind inherits."""
 
-import re
 from typing import ClassVar
 
 from fai_core.capability import Capable
+from fai_core.text.kebab import kebab_name
 
 
 class Definition(Capable):
@@ -29,7 +29,7 @@ class DerivedName:
     @classmethod
     def _derived_name(cls) -> str:
         """Return the name a class without its own `name` gets. A kind overrides it for another source."""
-        return re.sub(r"(?<!^)(?=[A-Z])", "-", cls.__name__).lower()
+        return kebab_name(cls)
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -46,4 +46,4 @@ class BrandedName(DerivedName):
     @classmethod
     def _derived_name(cls) -> str:
         """Return the class name in kebab case, keeping a brand's inner capitals in one word."""
-        return re.sub(r"(?<=[a-z])(?=[A-Z][a-z]{3})", "-", cls.__name__).lower()
+        return kebab_name(cls, brand=True)
