@@ -9,7 +9,7 @@ def test_discover_returns_every_shipped_code_review() -> None:
 
 
 def test_get_returns_the_named_code_review() -> None:
-    assert get(CodeReview, "github-pull-requests") is GitHubPullRequests
+    assert get(CodeReview, GitHubPullRequests.name) is GitHubPullRequests
 
 
 def test_get_reports_an_unknown_name() -> None:

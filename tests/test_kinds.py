@@ -6,8 +6,12 @@ import pytest
 
 import fai_core
 from fai_core import (
+    CI,
+    CodeHost,
+    CodeReview,
     Definition,
     FrontendCapability,
+    IssueTracker,
     Model,
     ModelAuthor,
     ModelCapability,
@@ -75,3 +79,19 @@ def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[DerivedNam
 def test_a_kind_without_its_own_capability_enum_rejects_any_capability() -> None:
     with pytest.raises(TypeError):
         type("Hooked", (Notifier,), {"capabilities": frozenset({FrontendCapability.HOOKS})})
+
+
+@pytest.mark.parametrize("kind", [CodeHost, CI, CodeReview, IssueTracker])
+@pytest.mark.parametrize(
+    ("class_name", "name"),
+    [
+        ("AcmeHub", "acmehub"),
+        ("AcmeLab", "acmelab"),
+        ("AcmeHubPullRequests", "acmehub-pull-requests"),
+        ("Widget", "widget"),
+    ],
+)
+def test_a_dev_kind_keeps_a_brand_name_in_one_word(kind: type[Definition], class_name: str, name: str) -> None:
+    branded: type[Definition] = type(class_name, (kind,), {})
+
+    assert branded.name == name

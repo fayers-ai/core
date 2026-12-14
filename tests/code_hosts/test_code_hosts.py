@@ -11,7 +11,7 @@ def test_discover_returns_every_shipped_code_host() -> None:
 
 
 def test_get_returns_the_named_code_host() -> None:
-    assert get(CodeHost, "github") is Github
+    assert get(CodeHost, Github.name) is Github
 
 
 def test_get_reports_an_unknown_name() -> None:

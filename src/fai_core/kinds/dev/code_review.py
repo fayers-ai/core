@@ -1,7 +1,7 @@
 """The code review kind."""
 
-from fai_core.definition import Definition
+from fai_core.definition import BrandedName, Definition
 
 
-class CodeReview(Definition):
+class CodeReview(BrandedName, Definition):
     """A code review system."""
