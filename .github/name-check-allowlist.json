@@ -1,4 +1,6 @@
 {
+  "src/fai_core/definitions/code_hosts/github.py": 1,
+  "src/fai_core/definitions/code_hosts/gitlab.py": 1,
   "src/fai_core/definitions/frontends/antigravity.py": 1,
   "src/fai_core/definitions/frontends/claude_code.py": 1,
   "src/fai_core/definitions/frontends/codex.py": 1,
