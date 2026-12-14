@@ -23,8 +23,8 @@ class DerivedName:
 
     @classmethod
     def _derives_name(cls) -> bool:
-        """Return whether this class gets a derived name. A kind overrides it to skip abstract classes."""
-        return True
+        """Return whether this class is a concrete definition. The mixin and a direct `Definition` kind stay unnamed."""
+        return issubclass(cls, Definition) and Definition not in cls.__bases__
 
     @classmethod
     def _derived_name(cls) -> str:
@@ -42,11 +42,6 @@ class BrandedName(DerivedName):
 
     A capital starts a new word only when at least three lowercase letters follow it.
     """
-
-    @classmethod
-    def _derives_name(cls) -> bool:
-        """Return whether this class is a concrete definition. The mixin and a direct `Definition` kind stay unnamed."""
-        return issubclass(cls, Definition) and Definition not in cls.__bases__
 
     @classmethod
     def _derived_name(cls) -> str:

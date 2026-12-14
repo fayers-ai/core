@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import pytest
 
 import fai_core
@@ -20,9 +18,7 @@ from fai_core import (
     OperatingSystem,
     Terminal,
 )
-
-if TYPE_CHECKING:
-    from fai_core.definition import DerivedName
+from fai_core.definition import DerivedName
 
 KINDS = [
     "Frontend",
@@ -74,6 +70,17 @@ def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[DerivedNam
     multi_word: type[DerivedName] = type("MultiWordExample", (kind,), {})
 
     assert multi_word.name == "multi-word-example"
+
+
+def test_a_kind_base_using_plain_derived_name_stays_unnamed_while_its_definitions_are_named() -> None:
+    class Widget(DerivedName, Definition):
+        pass
+
+    class BlueWidget(Widget):
+        pass
+
+    assert not hasattr(Widget, "name")
+    assert BlueWidget.name == "blue-widget"
 
 
 def test_a_kind_without_its_own_capability_enum_rejects_any_capability() -> None:
