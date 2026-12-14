@@ -26,6 +26,7 @@ from fai_core.definitions.models.claude.opus.v4_8 import ClaudeOpus48
 from fai_core.definitions.models.claude.opus.v5_5 import ClaudeOpus55
 from fai_core.definitions.models.claude.sonnet.v5_5 import ClaudeSonnet55
 from fai_core.definitions.models.levels import Frontier, Low, Mid
+from fai_core.definitions.models.openai.astra.astra import OpenAIAstra
 from fai_core.definitions.models.openai.astra.v6_2 import OpenAIAstra62
 
 if TYPE_CHECKING:
@@ -116,26 +117,25 @@ def test_versions_inherit_family_and_tier_traits() -> None:
     assert sonnet.providers == {Anthropic, AmazonBedrock}
     assert sonnet.has(ModelCapability.THINKING)
     assert sonnet.has(ModelCapability.PROMPT_CACHING)
-    assert sonnet.has_long_context_variant
+    assert ClaudeSonnet55.has_long_context_variant
     assert sonnet.long_context_id == "claude-sonnet-5-5[1m]"
 
 
-def test_long_context_id_is_none_without_the_flag() -> None:
+def test_base_model_has_no_long_context_default() -> None:
     class Plain(Model):
         author = ModelAuthor.ANTHROPIC
         providers = frozenset({Anthropic})
         family = "x"
         tier = "y"
         version = "1"
+        id = "x-y-1"
+        has_long_context_variant = True
 
     assert Plain.long_context_id is None
 
 
 def test_long_context_id_can_be_overridden() -> None:
-    class Custom(Model):
-        author = ModelAuthor.ANTHROPIC
-        providers = frozenset({Anthropic})
-        family = "x"
+    class Custom(Claude):
         tier = "y"
         version = "1"
         has_long_context_variant = True
@@ -205,3 +205,18 @@ def test_every_shipped_model_has_exactly_one_level() -> None:
     assert models
     for model in models:
         assert sum(issubclass(model, level) for level in (Low, Mid, Frontier)) == 1, model.__name__
+
+
+def test_base_model_does_not_derive_an_id() -> None:
+    with pytest.raises(TypeError, match="must set id"):
+
+        class Plain(Model):
+            version = "1"
+
+
+def test_openai_id_is_derived_from_family_tier_and_version() -> None:
+    class Derived(OpenAIAstra):
+        version = "9.1"
+
+    assert OpenAIAstra62.id == f"{OpenAI.name}.gpt-6.2-astra"
+    assert Derived.id == "openai.gpt-9.1-astra"

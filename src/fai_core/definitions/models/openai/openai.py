@@ -8,3 +8,7 @@ class OpenAIModel(Model):
     author = ModelAuthor.OPENAI
     providers = frozenset({OpenAI})
     family = OpenAI.name
+
+    @classmethod
+    def _derived_id(cls) -> str:
+        return f"{cls.family}.gpt-{cls.version}-{cls.tier}"
