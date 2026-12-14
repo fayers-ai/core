@@ -32,7 +32,7 @@
 | src/fai\_core/definitions/model\_providers/openai.py           |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/models/\_\_init\_\_.py               |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/models/claude/\_\_init\_\_.py        |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/models/claude/claude.py              |        8 |        0 |    100% |           |
+| src/fai\_core/definitions/models/claude/claude.py              |       18 |        0 |    100% |           |
 | src/fai\_core/definitions/models/claude/haiku/\_\_init\_\_.py  |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/models/claude/haiku/haiku.py         |        4 |        0 |    100% |           |
 | src/fai\_core/definitions/models/claude/haiku/v5\_5.py         |        5 |        0 |    100% |           |
@@ -47,8 +47,8 @@
 | src/fai\_core/definitions/models/openai/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/models/openai/astra/\_\_init\_\_.py  |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/models/openai/astra/astra.py         |        4 |        0 |    100% |           |
-| src/fai\_core/definitions/models/openai/astra/v6\_2.py         |        7 |        0 |    100% |           |
-| src/fai\_core/definitions/models/openai/openai.py              |        6 |        0 |    100% |           |
+| src/fai\_core/definitions/models/openai/astra/v6\_2.py         |        5 |        0 |    100% |           |
+| src/fai\_core/definitions/models/openai/openai.py              |        9 |        0 |    100% |           |
 | src/fai\_core/definitions/multiplexers/\_\_init\_\_.py         |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/multiplexers/herdr.py                |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/notifiers/\_\_init\_\_.py            |        0 |        0 |    100% |           |
@@ -78,7 +78,7 @@
 | src/fai\_core/kinds/host/operating\_system.py                  |        4 |        0 |    100% |           |
 | src/fai\_core/kinds/host/terminal.py                           |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
-| src/fai\_core/kinds/llm/model.py                               |       63 |        2 |     97% |     77-78 |
+| src/fai\_core/kinds/llm/model.py                               |       63 |        2 |     97% |     85-86 |
 | src/fai\_core/kinds/llm/model\_author.py                       |        5 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model\_provider.py                     |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/\_\_init\_\_.py                     |        0 |        0 |    100% |           |
@@ -92,7 +92,7 @@
 | tests/code\_review/test\_code\_reviews.py                      |       10 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                             |       18 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                 |       10 |        0 |    100% |           |
-| tests/llm/test\_models.py                                      |      134 |        0 |    100% |           |
+| tests/llm/test\_models.py                                      |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                       |       10 |        0 |    100% |           |
 | tests/notifiers/test\_herdr.py                                 |       10 |        0 |    100% |           |
 | tests/os/test\_operating\_systems.py                           |       27 |        0 |    100% |           |
@@ -106,7 +106,7 @@
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                      |        5 |        0 |    100% |           |
-| **TOTAL**                                                      | **1136** |    **5** | **99%** |           |
+| **TOTAL**                                                      | **1156** |    **5** | **99%** |           |
 
 
 ## Setup coverage badge
