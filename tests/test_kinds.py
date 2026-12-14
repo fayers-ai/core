@@ -1,13 +1,15 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import pytest
 
 import fai_core
 from fai_core import (
+    CI,
+    CodeHost,
+    CodeReview,
     Definition,
     FrontendCapability,
+    IssueTracker,
     Model,
     ModelAuthor,
     ModelCapability,
@@ -16,9 +18,7 @@ from fai_core import (
     OperatingSystem,
     Terminal,
 )
-
-if TYPE_CHECKING:
-    from fai_core.definition import DerivedName
+from fai_core.definition import KebabName
 
 KINDS = [
     "Frontend",
@@ -65,13 +65,30 @@ def test_model_inherits_capabilities_author_and_providers_from_its_parent() -> N
     assert LargeNext.providers == {ExampleProvider}
 
 
-@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem])
-def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[DerivedName]) -> None:
-    multi_word: type[DerivedName] = type("MultiWordExample", (kind,), {})
+@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem, CodeHost, CI, CodeReview, IssueTracker])
+def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[KebabName]) -> None:
+    multi_word: type[KebabName] = type("MultiWordExample", (kind,), {})
 
     assert multi_word.name == "multi-word-example"
+
+
+def test_a_kind_base_using_kebab_name_stays_unnamed_while_its_definitions_are_named() -> None:
+    class Widget(KebabName, Definition):
+        pass
+
+    class BlueWidget(Widget):
+        pass
+
+    assert not hasattr(Widget, "name")
+    assert BlueWidget.name == "blue-widget"
 
 
 def test_a_kind_without_its_own_capability_enum_rejects_any_capability() -> None:
     with pytest.raises(TypeError):
         type("Hooked", (Notifier,), {"capabilities": frozenset({FrontendCapability.HOOKS})})
+
+
+@pytest.mark.parametrize("kind", [CodeHost, CI, CodeReview, IssueTracker])
+def test_a_dev_kind_base_class_has_no_name_of_its_own(kind: type[Definition]) -> None:
+    assert "name" not in kind.__dict__
+    assert not hasattr(kind, "name")

@@ -1,9 +1,9 @@
 """Base class every definition kind inherits."""
 
-import re
 from typing import ClassVar
 
 from fai_core.capability import Capable
+from fai_core.text.kebab import kebab_name
 
 
 class Definition(Capable):
@@ -12,7 +12,7 @@ class Definition(Capable):
     name: ClassVar[str]
 
 
-class DerivedName:
+class KebabName:
     """Mixin for kinds whose definitions take their name from the class name.
 
     A class without its own `name` gets its class name in kebab case, so `HerdrApp` is `herdr-app`.
@@ -23,13 +23,13 @@ class DerivedName:
 
     @classmethod
     def _derives_name(cls) -> bool:
-        """Return whether this class gets a derived name. A kind overrides it to skip abstract classes."""
-        return True
+        """Return whether this class is a concrete definition. The mixin and a direct `Definition` kind stay unnamed."""
+        return issubclass(cls, Definition) and Definition not in cls.__bases__
 
     @classmethod
     def _derived_name(cls) -> str:
         """Return the name a class without its own `name` gets. A kind overrides it for another source."""
-        return re.sub(r"(?<!^)(?=[A-Z])", "-", cls.__name__).lower()
+        return kebab_name(cls)
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()

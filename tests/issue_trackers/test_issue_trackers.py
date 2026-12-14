@@ -9,7 +9,7 @@ def test_discover_returns_every_shipped_issue_tracker() -> None:
 
 
 def test_get_returns_the_named_issue_tracker() -> None:
-    assert get(IssueTracker, "github-issues") is GitHubIssues
+    assert get(IssueTracker, GitHubIssues.name) is GitHubIssues
 
 
 def test_get_reports_an_unknown_name() -> None:

@@ -1,7 +1,7 @@
 """The code host kind."""
 
-from fai_core.definition import Definition
+from fai_core.definition import Definition, KebabName
 
 
-class CodeHost(Definition):
+class CodeHost(KebabName, Definition):
     """A host for code repositories."""
