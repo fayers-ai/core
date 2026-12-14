@@ -4,8 +4,10 @@ from typing import ClassVar
 from fai_core import (
     FileFormat,
     Frontend,
+    FrontendCapability,
     InstallKind,
     discover,
+    supporting,
 )
 from fai_core.definitions.frontends.antigravity import Antigravity
 from fai_core.definitions.frontends.claude_code import ClaudeCode
@@ -92,3 +94,14 @@ def test_a_frontend_with_only_install_paths_resolves_its_install_dirs() -> None:
         install_paths: ClassVar[dict[InstallKind, str]] = {InstallKind.SKILLS: ".custom/skills"}
 
     assert Custom.install_dirs(Path("/home/u"), {}) == {InstallKind.SKILLS: Path("/home/u/.custom/skills")}
+
+
+def test_a_frontend_supports_a_capability_or_an_install_kind() -> None:
+    assert Pi.supports(FrontendCapability.ROLE_BUNDLES)
+    assert Pi.supports(InstallKind.AGENTS)
+    assert not Opencode.supports(FrontendCapability.ROLE_BUNDLES)
+    assert not Opencode.supports(InstallKind.AGENTS)
+
+
+def test_supporting_keeps_the_frontends_that_support_a_feature() -> None:
+    assert supporting([Opencode, Pi, Codex], FrontendCapability.ROLE_BUNDLES) == (Pi,)

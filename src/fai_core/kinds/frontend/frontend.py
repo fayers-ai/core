@@ -9,7 +9,7 @@ from fai_core.definition import Definition
 from fai_core.kinds.frontend.enums import FrontendCapability
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterable, Mapping
 
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
 
@@ -53,6 +53,13 @@ class Frontend(Definition):
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
 
     @classmethod
+    def supports(cls, feature: FrontendCapability | InstallKind) -> bool:
+        """Return whether this frontend has the capability or installs the content kind."""
+        if isinstance(feature, FrontendCapability):
+            return cls.has(feature)
+        return feature in cls.install_paths
+
+    @classmethod
     def base_dir_override(cls, home: Path, env: Mapping[str, str]) -> Path | None:
         """Return the base directory an environment variable sets, or None.
 
@@ -84,3 +91,8 @@ class Frontend(Definition):
         A frontend supports hooks when it overrides this method.
         """
         raise NotImplementedError(f"{type(self).__name__} does not support hooks")
+
+
+def supporting[F: type[Frontend]](frontends: Iterable[F], feature: FrontendCapability | InstallKind) -> tuple[F, ...]:
+    """Return the frontends that support `feature`, in order."""
+    return tuple(frontend for frontend in frontends if frontend.supports(feature))

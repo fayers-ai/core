@@ -24,6 +24,7 @@ from fai_core.kinds import (
     TelemetryAuth,
     TelemetryBackend,
     Terminal,
+    supporting,
 )
 from fai_core.kinds.frontend.conditions import Condition
 
@@ -56,4 +57,5 @@ __all__ = [
     "UnknownDefinitionError",
     "discover",
     "get",
+    "supporting",
 ]
