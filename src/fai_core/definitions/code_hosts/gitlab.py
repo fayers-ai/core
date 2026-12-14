@@ -3,5 +3,5 @@
 from fai_core import CodeHost
 
 
-class Gitlab(CodeHost):
+class GitLab(CodeHost):
     """The GitLab code host."""
