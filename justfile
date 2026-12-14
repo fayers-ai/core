@@ -29,8 +29,12 @@ test-cov: _uv
 ascii-code:
     git grep -nP '[^\x00-\x7f]' -- '*.py'; test $? -eq 1
 
+# Fail on duplicated code
+dup-code: _uv
+    uv run pylint --disable=all --enable=duplicate-code src/ tests/
+
 [parallel]
-_checks: type-check ascii-code
+_checks: type-check ascii-code dup-code
 
 [parallel]
 _local: _checks test

@@ -28,6 +28,7 @@ from fai_core.kinds import (
 )
 from fai_core.kinds.frontend.conditions import Condition
 
+# pylint: disable=duplicate-code
 __all__ = [
     "CI",
     "ENTRY_POINT_GROUP",
@@ -59,3 +60,4 @@ __all__ = [
     "get",
     "supporting",
 ]
+# pylint: enable=duplicate-code
