@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_91550c516ef834de_test_models_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 09:38 +0000
+            created at 2026-12-14 09:39 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -82,7 +82,7 @@
 <main id="source">
     <p class="run"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="key">import</span> <span class="nam">pytest</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="key">from</span> <span class="nam">fai_core</span> <span class="key">import</span> <span class="nam">CommonCapability</span><span class="op">,</span> <span class="nam">Condition</span><span class="op">,</span> <span class="nam">ConditionKind</span><span class="op">,</span> <span class="nam">Frontend</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="key">from</span> <span class="nam">fai_core</span> <span class="key">import</span> <span class="nam">Condition</span><span class="op">,</span> <span class="nam">ConditionKind</span><span class="op">,</span> <span class="nam">Frontend</span><span class="op">,</span> <span class="nam">FrontendCapability</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t5" href="#t5">5</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t6" href="#t6">6</a></span><span class="t"><span class="op">@</span><span class="nam">pytest</span><span class="op">.</span><span class="nam">mark</span><span class="op">.</span><span class="nam">parametrize</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
@@ -115,7 +115,7 @@
     <p class="run"><span class="n"><a id="t33" href="#t33">33</a></span><span class="t">        <span class="nam">name</span> <span class="op">=</span> <span class="str">&quot;fresh&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t34" href="#t34">34</a></span><span class="t">        <span class="nam">condition_kinds</span> <span class="op">=</span> <span class="nam">frozenset</span><span class="op">(</span><span class="op">{</span><span class="nam">ConditionKind</span><span class="op">.</span><span class="nam">ENV</span><span class="op">,</span> <span class="nam">ConditionKind</span><span class="op">.</span><span class="nam">UI_NONE</span><span class="op">}</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t35" href="#t35">35</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">    <span class="key">assert</span> <span class="nam">Fresh</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">CommonCapability</span><span class="op">.</span><span class="nam">CONDITIONAL_LOADING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">    <span class="key">assert</span> <span class="nam">Fresh</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">FrontendCapability</span><span class="op">.</span><span class="nam">CONDITIONAL_LOADING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t">    <span class="nam">parsed</span> <span class="op">=</span> <span class="op">[</span><span class="nam">Condition</span><span class="op">.</span><span class="nam">parse</span><span class="op">(</span><span class="nam">t</span><span class="op">)</span> <span class="key">for</span> <span class="nam">t</span> <span class="key">in</span> <span class="op">(</span><span class="str">&quot;env:X&quot;</span><span class="op">,</span> <span class="str">&quot;ui:none&quot;</span><span class="op">)</span><span class="op">]</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t">    <span class="key">assert</span> <span class="op">{</span><span class="nam">c</span><span class="op">.</span><span class="nam">kind</span> <span class="key">for</span> <span class="nam">c</span> <span class="key">in</span> <span class="nam">parsed</span><span class="op">}</span> <span class="op">==</span> <span class="nam">Fresh</span><span class="op">.</span><span class="nam">condition_kinds</span>&nbsp;</span><span class="r"></span></p>
 </main>
@@ -127,7 +127,7 @@
             <a class="nav" href="z_91550c516ef834de_test_models_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 09:38 +0000
+            created at 2026-12-14 09:39 +0000
         </p>
     </div>
 </footer>

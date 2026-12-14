@@ -5,7 +5,7 @@
 | Name                                                           |    Stmts |     Miss |   Cover |   Missing |
 |--------------------------------------------------------------- | -------: | -------: | ------: | --------: |
 | src/fai\_core/\_\_init\_\_.py                                  |        6 |        0 |    100% |           |
-| src/fai\_core/capability.py                                    |       25 |        0 |    100% |           |
+| src/fai\_core/capability.py                                    |       18 |        0 |    100% |           |
 | src/fai\_core/definition.py                                    |       15 |        0 |    100% |           |
 | src/fai\_core/definitions/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py            |        0 |        0 |    100% |           |
@@ -53,13 +53,13 @@
 | src/fai\_core/kinds/dev/release\_target.py                     |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                   |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                     |       31 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/enums.py                          |       20 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/frontend.py                       |       43 |        1 |     98% |        85 |
+| src/fai\_core/kinds/frontend/enums.py                          |       27 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/frontend.py                       |       44 |        1 |     98% |        86 |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                  |        4 |        0 |    100% |           |
 | src/fai\_core/kinds/host/terminal.py                           |        6 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
-| src/fai\_core/kinds/llm/model.py                               |       28 |        0 |    100% |           |
+| src/fai\_core/kinds/llm/model.py                               |       33 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model\_provider.py                     |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/\_\_init\_\_.py                     |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/signal/notifier.py                         |        2 |        0 |    100% |           |
@@ -71,14 +71,14 @@
 | tests/os/test\_operating\_systems.py                           |       27 |        0 |    100% |           |
 | tests/telemetry/test\_backends.py                              |       19 |        0 |    100% |           |
 | tests/terminals/test\_terminals.py                             |       10 |        0 |    100% |           |
-| tests/test\_capabilities.py                                    |       52 |        1 |     98% |        64 |
+| tests/test\_capabilities.py                                    |       53 |        1 |     98% |        64 |
 | tests/test\_discovery.py                                       |       76 |        0 |    100% |           |
 | tests/test\_frontends.py                                       |       66 |        0 |    100% |           |
 | tests/test\_import.py                                          |        7 |        0 |    100% |           |
-| tests/test\_kinds.py                                           |       24 |        0 |    100% |           |
+| tests/test\_kinds.py                                           |       27 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
-| **TOTAL**                                                      |  **918** |    **4** | **99%** |           |
+| **TOTAL**                                                      |  **928** |    **4** | **99%** |           |
 
 
 ## Setup coverage badge

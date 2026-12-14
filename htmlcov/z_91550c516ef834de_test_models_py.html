@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_cea3ec880d60e72a_test_herdr_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 09:38 +0000
+            created at 2026-12-14 09:39 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -90,8 +90,8 @@
     <p class="pln"><span class="n"><a id="t8" href="#t8">8</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t9" href="#t9">9</a></span><span class="t"><span class="key">from</span> <span class="nam">fai_core</span> <span class="key">import</span> <span class="op">(</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t10" href="#t10">10</a></span><span class="t">    <span class="nam">ENTRY_POINT_GROUP</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t11" href="#t11">11</a></span><span class="t">    <span class="nam">CommonCapability</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t12" href="#t12">12</a></span><span class="t">    <span class="nam">Model</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t11" href="#t11">11</a></span><span class="t">    <span class="nam">Model</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t12" href="#t12">12</a></span><span class="t">    <span class="nam">ModelCapability</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t13" href="#t13">13</a></span><span class="t">    <span class="nam">UnknownDefinitionError</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t14" href="#t14">14</a></span><span class="t">    <span class="nam">discover</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t15" href="#t15">15</a></span><span class="t">    <span class="nam">get</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
@@ -159,8 +159,8 @@
     <p class="run"><span class="n"><a id="t77" href="#t77">77</a></span><span class="t">    <span class="nam">sonnet</span> <span class="op">=</span> <span class="nam">get</span><span class="op">(</span><span class="nam">Model</span><span class="op">,</span> <span class="nam">ClaudeSonnet55</span><span class="op">.</span><span class="nam">name</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t78" href="#t78">78</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">tier</span> <span class="op">==</span> <span class="str">&quot;sonnet&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t79" href="#t79">79</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">provider</span> <span class="key">is</span> <span class="nam">Anthropic</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t80" href="#t80">80</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">CommonCapability</span><span class="op">.</span><span class="nam">THINKING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t81" href="#t81">81</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">CommonCapability</span><span class="op">.</span><span class="nam">PROMPT_CACHING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t80" href="#t80">80</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">ModelCapability</span><span class="op">.</span><span class="nam">THINKING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t81" href="#t81">81</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">has</span><span class="op">(</span><span class="nam">ModelCapability</span><span class="op">.</span><span class="nam">PROMPT_CACHING</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t82" href="#t82">82</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">has_long_context_variant</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t83" href="#t83">83</a></span><span class="t">    <span class="key">assert</span> <span class="nam">sonnet</span><span class="op">.</span><span class="nam">long_context_id</span> <span class="op">==</span> <span class="str">&quot;claude-sonnet-5-5[1m]&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t84" href="#t84">84</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
@@ -220,7 +220,7 @@
             <a class="nav" href="z_cea3ec880d60e72a_test_herdr_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 09:38 +0000
+            created at 2026-12-14 09:39 +0000
         </p>
     </div>
 </footer>
