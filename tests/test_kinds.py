@@ -100,3 +100,4 @@ def test_a_dev_kind_keeps_a_brand_name_in_one_word(kind: type[Definition], class
 @pytest.mark.parametrize("kind", [CodeHost, CI, CodeReview, IssueTracker])
 def test_a_dev_kind_base_class_has_no_name_of_its_own(kind: type[Definition]) -> None:
     assert "name" not in kind.__dict__
+    assert not hasattr(kind, "name")

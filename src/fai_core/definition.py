@@ -45,8 +45,8 @@ class BrandedName(DerivedName):
 
     @classmethod
     def _derives_name(cls) -> bool:
-        """Return whether this class is concrete. A kind that subclasses `Definition` directly stays unnamed."""
-        return Definition not in cls.__bases__
+        """Return whether this class is a concrete definition. The mixin and a direct `Definition` kind stay unnamed."""
+        return issubclass(cls, Definition) and Definition not in cls.__bases__
 
     @classmethod
     def _derived_name(cls) -> str:
