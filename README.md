@@ -10,6 +10,10 @@
 | src/fai\_core/definitions/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ci/\_\_init\_\_.py                   |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ci/github\_actions.py                |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/\_\_init\_\_.py          |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/bitbucket.py             |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/github.py                |        3 |        0 |    100% |           |
+| src/fai\_core/definitions/code\_hosts/gitlab.py                |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/code\_reviews/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/code\_reviews/github.py              |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py            |        0 |        0 |    100% |           |
@@ -76,6 +80,7 @@
 | src/fai\_core/kinds/signal/telemetry\_backend.py               |        7 |        0 |    100% |           |
 | src/fai\_core/tool\_paths.py                                   |       26 |        0 |    100% |           |
 | tests/ci/test\_ci.py                                           |        5 |        0 |    100% |           |
+| tests/code\_hosts/test\_code\_hosts.py                         |       12 |        0 |    100% |           |
 | tests/code\_review/test\_code\_reviews.py                      |       10 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                             |       18 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                 |       10 |        0 |    100% |           |
@@ -92,7 +97,7 @@
 | tests/test\_kinds.py                                           |       29 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
-| **TOTAL**                                                      | **1024** |    **3** | **99%** |           |
+| **TOTAL**                                                      | **1045** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
