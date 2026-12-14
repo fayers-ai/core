@@ -12,4 +12,4 @@ Rules for changing this repo. The README is for users.
 - Core holds data and declarations only. Definition methods MUST be pure: no I/O and no side effects. The discovery module is the only place that may read installed metadata and import modules. Importing `fai_core` never calls it.
 - Importing `fai_core` MUST NOT run install, render or hook dispatch code.
 - Core MUST NOT depend on hooks, memory or prompts. It has no runtime dependencies.
-- Capabilities MUST use an enum, never free-text names. A kind sets `capability_type` to its own `StrEnum`, such as `TerminalCapability`. A kind without one uses the shared `Capability` enum.
+- Capabilities MUST use an enum, never free-text names. A kind sets `capability_type` to its own `StrEnum`, such as `TerminalCapability`. A kind without its own enum declares no capabilities.

@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core import CommonCapability, Condition, ConditionKind, Frontend
+from fai_core import Condition, ConditionKind, Frontend, FrontendCapability
 
 
 @pytest.mark.parametrize(
@@ -33,6 +33,6 @@ def test_new_frontend_needs_no_edit_to_conditions() -> None:
         name = "fresh"
         condition_kinds = frozenset({ConditionKind.ENV, ConditionKind.UI_NONE})
 
-    assert Fresh.has(CommonCapability.CONDITIONAL_LOADING)
+    assert Fresh.has(FrontendCapability.CONDITIONAL_LOADING)
     parsed = [Condition.parse(t) for t in ("env:X", "ui:none")]
     assert {c.kind for c in parsed} == Fresh.condition_kinds

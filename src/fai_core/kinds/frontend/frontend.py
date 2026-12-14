@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core.capability import CommonCapability
 from fai_core.definition import Definition
+from fai_core.kinds.frontend.enums import FrontendCapability
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -28,6 +28,7 @@ def expand_home(home: Path, value: str) -> Path:
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
+    capability_type = FrontendCapability
     condition_kinds: ClassVar[frozenset[ConditionKind]] = frozenset()
     base_path: ClassVar[str]
     """The root install directory, relative to the home directory."""
@@ -44,9 +45,9 @@ class Frontend(Definition):
         super().__init_subclass__()
         derived = set()
         if cls.parse_event is not Frontend.parse_event:
-            derived.add(CommonCapability.HOOKS)
+            derived.add(FrontendCapability.HOOKS)
         if cls.condition_kinds:
-            derived.add(CommonCapability.CONDITIONAL_LOADING)
+            derived.add(FrontendCapability.CONDITIONAL_LOADING)
         cls.capabilities |= derived
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}

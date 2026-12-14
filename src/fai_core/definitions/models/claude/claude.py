@@ -1,6 +1,6 @@
 """The traits every claude model shares."""
 
-from fai_core import CommonCapability, Model
+from fai_core import Model, ModelCapability
 from fai_core.definitions.model_providers.anthropic import Anthropic
 
 
@@ -9,4 +9,4 @@ class Claude(Model):
 
     provider = Anthropic
     family = "claude"
-    capabilities = frozenset({CommonCapability.THINKING, CommonCapability.PROMPT_CACHING})
+    capabilities = frozenset({ModelCapability.THINKING, ModelCapability.PROMPT_CACHING})

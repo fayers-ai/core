@@ -1,6 +1,6 @@
 """Shared base classes and definitions for the fai tools."""
 
-from fai_core.capability import Capability, Capable, CommonCapability
+from fai_core.capability import Capability, Capable
 from fai_core.definition import Definition
 from fai_core.discovery import ENTRY_POINT_GROUP, UnknownDefinitionError, discover, get
 from fai_core.kinds import (
@@ -10,9 +10,11 @@ from fai_core.kinds import (
     ConditionKind,
     FileFormat,
     Frontend,
+    FrontendCapability,
     InstallKind,
     IssueTracker,
     Model,
+    ModelCapability,
     ModelProvider,
     Notifier,
     OperatingSystem,
@@ -20,6 +22,7 @@ from fai_core.kinds import (
     TelemetryAuth,
     TelemetryBackend,
     Terminal,
+    TerminalCapability,
 )
 from fai_core.kinds.frontend.conditions import Condition
 
@@ -30,15 +33,16 @@ __all__ = [
     "Capable",
     "CodeHost",
     "CodeReview",
-    "CommonCapability",
     "Condition",
     "ConditionKind",
     "Definition",
     "FileFormat",
     "Frontend",
+    "FrontendCapability",
     "InstallKind",
     "IssueTracker",
     "Model",
+    "ModelCapability",
     "ModelProvider",
     "Notifier",
     "OperatingSystem",
@@ -46,6 +50,7 @@ __all__ = [
     "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
+    "TerminalCapability",
     "UnknownDefinitionError",
     "discover",
     "get",

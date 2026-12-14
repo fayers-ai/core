@@ -9,7 +9,7 @@ Proposed
 [fai ADR 0004](https://github.com/fayers-ai/prompts/blob/main/docs/design/fai/adr/0004-core-and-definition-kinds.md) makes core hold base classes and one file per concrete definition. Today the layout makes base definitions hard to find:
 
 - `kinds.py` holds the base class of every kind. Open PRs #7, #10 and #11 each grow it.
-- `capability.py` holds the cross-kind `Capability` enum next to `ConditionKind`, `InstallKind` and `FileFormat`, which only frontends use. PRs #6 and #7 add more such enums.
+- `capability.py` holds the `Capability` base enum next to `ConditionKind`, `InstallKind` and `FileFormat`, which only frontends use. PRs #6 and #7 add more such enums.
 - `definitions/` mixes frontends and providers in one flat folder. PR #11 adds `definitions/models/` and makes discovery walk subfolders.
 
 Concrete definitions and tests import bases from `fai_core`, not from `fai_core.kinds`. Moving a base therefore changes only core's own modules.
