@@ -1,5 +1,6 @@
 """The model kind."""
 
+from enum import StrEnum
 from typing import ClassVar
 
 from fai_core.capability import Capability
@@ -15,6 +16,21 @@ class ModelCapability(Capability):
     PROMPT_CACHING = "prompt-caching"
 
 
+class ModelTrait(StrEnum):
+    """One way a model stands out. Engines pick a model by trait."""
+
+    INSTRUCTION_FOLLOWING = "instruction-following"
+    """Follows long, detailed instructions closely."""
+    CODING = "coding"
+    """Strong at writing and editing code."""
+    FAST = "fast"
+    """Responds quickly."""
+    YAPPY = "yappy"
+    """Produces long output."""
+    PROSE = "prose"
+    """Strong at natural-language writing."""
+
+
 class Model(KebabName, Definition):
     """The model itself, such as a specific LLM. One `ModelAuthor` released it. Any number of `ModelProvider`s serve it.
 
@@ -22,6 +38,8 @@ class Model(KebabName, Definition):
     """
 
     capability_type = ModelCapability
+    traits: ClassVar[frozenset[ModelTrait]] = frozenset()
+    """The traits the model has. A child class adds to its parents' traits."""
     author: ClassVar[ModelAuthor]
     """Who released the model. Engines use it to pick a reviewer from a different author."""
     providers: ClassVar[frozenset[type[ModelProvider]]]
@@ -50,6 +68,16 @@ class Model(KebabName, Definition):
         if "version" in cls.__dict__ and "id" not in cls.__dict__:
             cls.id = f"{cls.family}-{cls.tier}-{cls.version.replace('.', '-')}"
         super().__init_subclass__()
+        bad = sorted(repr(t) for t in cls.traits if not isinstance(t, ModelTrait))
+        if bad:
+            msg = f"{cls.__name__} traits must be ModelTrait members: " + ", ".join(bad)
+            raise TypeError(msg)
+        overlap = sorted(t for t in cls.traits if t in {c.value for c in ModelCapability})
+        if overlap:
+            msg = f"{cls.__name__} traits overlap capabilities: " + ", ".join(overlap)
+            raise TypeError(msg)
+        inherited = (base.traits for base in cls.__bases__ if issubclass(base, Model))
+        cls.traits = cls.traits.union(*inherited)
         if "long_context_id" not in cls.__dict__ and cls.has_long_context_variant:
             cls.long_context_id = f"{cls.id}[1m]"
         author = getattr(cls, "author", None)

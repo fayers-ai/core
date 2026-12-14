@@ -11,18 +11,22 @@ from fai_core import (
     Model,
     ModelAuthor,
     ModelCapability,
+    ModelTrait,
     UnknownDefinitionError,
     discover,
     get,
 )
 from fai_core.definitions.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.model_providers.anthropic import Anthropic
+from fai_core.definitions.model_providers.openai import OpenAI
 from fai_core.definitions.models.claude.claude import Claude
 from fai_core.definitions.models.claude.haiku.v5_5 import ClaudeHaiku55
 from fai_core.definitions.models.claude.opus.opus import ClaudeOpus
+from fai_core.definitions.models.claude.opus.v4_8 import ClaudeOpus48
 from fai_core.definitions.models.claude.opus.v5_5 import ClaudeOpus55
 from fai_core.definitions.models.claude.sonnet.v5_5 import ClaudeSonnet55
 from fai_core.definitions.models.levels import Frontier, Low, Mid
+from fai_core.definitions.models.openai.astra.v6_2 import OpenAIAstra62
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -164,3 +168,40 @@ def test_id_derives_from_family_tier_and_version_unless_overridden() -> None:
     assert Derived.id == "claude-opus-9-1"
     assert Overridden.id == "custom-id"
     assert ClaudeOpus55.name == ClaudeOpus55.id
+
+
+def test_traits_are_declared_per_model() -> None:
+    assert ClaudeOpus55.traits == {ModelTrait.INSTRUCTION_FOLLOWING}
+    assert ClaudeSonnet55.traits == {ModelTrait.CODING}
+    assert ClaudeHaiku55.traits == {ModelTrait.FAST}
+    assert ClaudeOpus48.traits == {ModelTrait.YAPPY}
+    assert OpenAIAstra62.traits == {ModelTrait.PROSE}
+    assert OpenAIAstra62.id == f"{OpenAI.name}.gpt-6.2-astra"
+
+
+def test_child_inherits_parent_traits() -> None:
+    class Child(ClaudeOpus55):
+        version = "9.9"
+        traits = frozenset({ModelTrait.CODING})
+
+    assert Child.traits == {ModelTrait.INSTRUCTION_FOLLOWING, ModelTrait.CODING}
+    assert ClaudeOpus55.traits == {ModelTrait.INSTRUCTION_FOLLOWING}
+
+
+def test_traits_must_be_trait_members() -> None:
+    with pytest.raises(TypeError, match="traits must be ModelTrait members"):
+
+        class Bad(Model):
+            name = "bad"
+            traits = frozenset({"fast"})  # type: ignore[arg-type]
+
+
+def test_trait_values_must_not_overlap_capability_values() -> None:
+    assert not {t.value for t in ModelTrait} & {c.value for c in ModelCapability}
+
+
+def test_every_shipped_model_has_exactly_one_level() -> None:
+    models = [d for d in discover() if issubclass(d, Model)]
+    assert models
+    for model in models:
+        assert sum(issubclass(model, level) for level in (Low, Mid, Frontier)) == 1, model.__name__
