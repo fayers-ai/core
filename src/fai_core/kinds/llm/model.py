@@ -3,7 +3,7 @@
 from typing import ClassVar
 
 from fai_core.capability import Capability
-from fai_core.definition import Definition, DerivedName
+from fai_core.definition import Definition, KebabName
 from fai_core.kinds.llm.model_author import ModelAuthor
 from fai_core.kinds.llm.model_provider import ModelProvider
 
@@ -15,7 +15,7 @@ class ModelCapability(Capability):
     PROMPT_CACHING = "prompt-caching"
 
 
-class Model(DerivedName, Definition):
+class Model(KebabName, Definition):
     """The model itself, such as a specific LLM. One `ModelAuthor` released it. Any number of `ModelProvider`s serve it.
 
     A model class inherits capabilities and traits from its parent model class.

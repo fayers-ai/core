@@ -12,7 +12,7 @@ class Definition(Capable):
     name: ClassVar[str]
 
 
-class DerivedName:
+class KebabName:
     """Mixin for kinds whose definitions take their name from the class name.
 
     A class without its own `name` gets its class name in kebab case, so `HerdrApp` is `herdr-app`.
@@ -35,15 +35,3 @@ class DerivedName:
         super().__init_subclass__()
         if "name" not in cls.__dict__ and cls._derives_name():
             cls.name = cls._derived_name()
-
-
-class BrandedName(DerivedName):
-    """Mixin for kinds whose definitions are brand names, so `GitHubIssues` is `github-issues`.
-
-    A capital starts a new word only when at least three lowercase letters follow it.
-    """
-
-    @classmethod
-    def _derived_name(cls) -> str:
-        """Return the class name in kebab case, keeping a brand's inner capitals in one word."""
-        return kebab_name(cls, brand=True)

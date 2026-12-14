@@ -1,7 +1,7 @@
 """The ci kind."""
 
-from fai_core.definition import BrandedName, Definition
+from fai_core.definition import Definition, KebabName
 
 
-class CI(BrandedName, Definition):
+class CI(KebabName, Definition):
     """A continuous integration system."""

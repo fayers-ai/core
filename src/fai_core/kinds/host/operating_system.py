@@ -2,10 +2,10 @@
 
 from typing import ClassVar
 
-from fai_core.definition import Definition, DerivedName
+from fai_core.definition import Definition, KebabName
 
 
-class OperatingSystem(DerivedName, Definition):
+class OperatingSystem(KebabName, Definition):
     """An operating system that fai runs on.
 
     Attributes:

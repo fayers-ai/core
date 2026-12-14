@@ -1,7 +1,7 @@
 """The issue tracker kind."""
 
-from fai_core.definition import BrandedName, Definition
+from fai_core.definition import Definition, KebabName
 
 
-class IssueTracker(BrandedName, Definition):
+class IssueTracker(KebabName, Definition):
     """An issue tracker."""

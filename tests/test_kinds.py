@@ -18,7 +18,7 @@ from fai_core import (
     OperatingSystem,
     Terminal,
 )
-from fai_core.definition import DerivedName
+from fai_core.definition import KebabName
 
 KINDS = [
     "Frontend",
@@ -65,15 +65,15 @@ def test_model_inherits_capabilities_author_and_providers_from_its_parent() -> N
     assert LargeNext.providers == {ExampleProvider}
 
 
-@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem])
-def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[DerivedName]) -> None:
-    multi_word: type[DerivedName] = type("MultiWordExample", (kind,), {})
+@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem, CodeHost, CI, CodeReview, IssueTracker])
+def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[KebabName]) -> None:
+    multi_word: type[KebabName] = type("MultiWordExample", (kind,), {})
 
     assert multi_word.name == "multi-word-example"
 
 
-def test_a_kind_base_using_plain_derived_name_stays_unnamed_while_its_definitions_are_named() -> None:
-    class Widget(DerivedName, Definition):
+def test_a_kind_base_using_kebab_name_stays_unnamed_while_its_definitions_are_named() -> None:
+    class Widget(KebabName, Definition):
         pass
 
     class BlueWidget(Widget):
@@ -86,22 +86,6 @@ def test_a_kind_base_using_plain_derived_name_stays_unnamed_while_its_definition
 def test_a_kind_without_its_own_capability_enum_rejects_any_capability() -> None:
     with pytest.raises(TypeError):
         type("Hooked", (Notifier,), {"capabilities": frozenset({FrontendCapability.HOOKS})})
-
-
-@pytest.mark.parametrize("kind", [CodeHost, CI, CodeReview, IssueTracker])
-@pytest.mark.parametrize(
-    ("class_name", "name"),
-    [
-        ("AcmeHub", "acmehub"),
-        ("AcmeLab", "acmelab"),
-        ("AcmeHubPullRequests", "acmehub-pull-requests"),
-        ("Widget", "widget"),
-    ],
-)
-def test_a_dev_kind_keeps_a_brand_name_in_one_word(kind: type[Definition], class_name: str, name: str) -> None:
-    branded: type[Definition] = type(class_name, (kind,), {})
-
-    assert branded.name == name
 
 
 @pytest.mark.parametrize("kind", [CodeHost, CI, CodeReview, IssueTracker])
