@@ -7,7 +7,6 @@ import pytest
 
 from fai_core import ConditionKind, Frontend, FrontendCapability, ModelCapability, Terminal
 from fai_core.capability import Capability
-from fai_core.kinds.host.terminal import TerminalCapability
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -79,11 +78,11 @@ def test_frontend_with_condition_kinds_has_conditional_loading() -> None:
 
 
 def test_capability_of_another_kind_is_rejected() -> None:
-    with pytest.raises(TypeError, match="multiplexer"):
+    with pytest.raises(TypeError, match="thinking"):
 
         class WrongKind(Frontend):
             name = "wrong-kind"
-            capabilities = frozenset({TerminalCapability.MULTIPLEXER})
+            capabilities = frozenset({ModelCapability.THINKING})
 
     with pytest.raises(TypeError, match="hooks"):
 
@@ -94,4 +93,3 @@ def test_capability_of_another_kind_is_rejected() -> None:
 def test_capability_enums_share_a_base() -> None:
     assert issubclass(FrontendCapability, Capability)
     assert issubclass(ModelCapability, Capability)
-    assert issubclass(TerminalCapability, Capability)

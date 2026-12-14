@@ -30,6 +30,7 @@ KINDS = [
     "ReleaseTarget",
     "TelemetryBackend",
     "Notifier",
+    "Multiplexer",
     "Terminal",
     "OperatingSystem",
 ]
