@@ -44,6 +44,11 @@ class BrandedName(DerivedName):
     """
 
     @classmethod
+    def _derives_name(cls) -> bool:
+        """Return whether this class is concrete. A kind that subclasses `Definition` directly stays unnamed."""
+        return Definition not in cls.__bases__
+
+    @classmethod
     def _derived_name(cls) -> str:
         """Return the class name in kebab case, keeping a brand's inner capitals in one word."""
         return re.sub(r"(?<=[a-z])(?=[A-Z][a-z]{3})", "-", cls.__name__).lower()
