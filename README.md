@@ -56,7 +56,7 @@
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                   |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                     |       31 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/enums.py                          |       27 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/frontend.py                       |       44 |        1 |     98% |        86 |
+| src/fai\_core/kinds/frontend/frontend.py                       |       51 |        1 |     98% |        93 |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/multiplexer.py                        |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                  |        4 |        0 |    100% |           |
@@ -78,12 +78,12 @@
 | tests/terminals/test\_terminals.py                             |       10 |        0 |    100% |           |
 | tests/test\_capabilities.py                                    |       51 |        1 |     98% |        63 |
 | tests/test\_discovery.py                                       |       76 |        0 |    100% |           |
-| tests/test\_frontends.py                                       |       66 |        0 |    100% |           |
+| tests/test\_frontends.py                                       |       73 |        0 |    100% |           |
 | tests/test\_import.py                                          |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                           |       29 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
-| **TOTAL**                                                      |  **976** |    **3** | **99%** |           |
+| **TOTAL**                                                      |  **990** |    **3** | **99%** |           |
 
 
 ## Setup coverage badge
