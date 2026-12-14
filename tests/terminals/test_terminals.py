@@ -1,15 +1,15 @@
 import pytest
 
 from fai_core import Terminal, UnknownDefinitionError, discover, get
-from fai_core.definitions.terminals.herdr import Herdr, HerdrApp
+from fai_core.definitions.terminals.herdr import HerdrApp
 
 
 def test_discover_returns_every_shipped_terminal() -> None:
-    assert {d for d in discover() if issubclass(d, Terminal)} == {Herdr, HerdrApp}
+    assert {d for d in discover() if issubclass(d, Terminal)} == {HerdrApp}
 
 
 def test_get_returns_the_named_terminal() -> None:
-    assert get(Terminal, Herdr.name) is Herdr
+    assert get(Terminal, HerdrApp.name) is HerdrApp
 
 
 def test_get_reports_an_unknown_name() -> None:
