@@ -33,6 +33,8 @@
 | src/fai\_core/definitions/models/claude/sonnet/sonnet.py       |        4 |        0 |    100% |           |
 | src/fai\_core/definitions/models/claude/sonnet/v5\_5.py        |        4 |        0 |    100% |           |
 | src/fai\_core/definitions/models/levels.py                     |        4 |        0 |    100% |           |
+| src/fai\_core/definitions/multiplexers/\_\_init\_\_.py         |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/multiplexers/herdr.py                |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/notifiers/\_\_init\_\_.py            |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/notifiers/herdr.py                   |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/operating\_systems/\_\_init\_\_.py   |        0 |        0 |    100% |           |
@@ -42,9 +44,9 @@
 | src/fai\_core/definitions/telemetry\_backends/\_\_init\_\_.py  |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/telemetry\_backends/posthog.py       |        7 |        0 |    100% |           |
 | src/fai\_core/definitions/terminals/\_\_init\_\_.py            |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/terminals/herdr.py                   |        6 |        0 |    100% |           |
+| src/fai\_core/definitions/terminals/herdr.py                   |        2 |        0 |    100% |           |
 | src/fai\_core/discovery.py                                     |       66 |        2 |     97% |   51, 106 |
-| src/fai\_core/kinds/\_\_init\_\_.py                            |       13 |        0 |    100% |           |
+| src/fai\_core/kinds/\_\_init\_\_.py                            |       14 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/ci.py                                  |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/code\_host.py                          |        2 |        0 |    100% |           |
@@ -56,8 +58,9 @@
 | src/fai\_core/kinds/frontend/enums.py                          |       27 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/frontend.py                       |       44 |        1 |     98% |        86 |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
+| src/fai\_core/kinds/host/multiplexer.py                        |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                  |        4 |        0 |    100% |           |
-| src/fai\_core/kinds/host/terminal.py                           |        6 |        0 |    100% |           |
+| src/fai\_core/kinds/host/terminal.py                           |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model.py                               |       33 |        0 |    100% |           |
 | src/fai\_core/kinds/llm/model\_provider.py                     |        2 |        0 |    100% |           |
@@ -67,18 +70,19 @@
 | src/fai\_core/tool\_paths.py                                   |       26 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                             |       18 |        0 |    100% |           |
 | tests/llm/test\_models.py                                      |       83 |        0 |    100% |           |
+| tests/multiplexers/test\_multiplexers.py                       |       10 |        0 |    100% |           |
 | tests/notifiers/test\_herdr.py                                 |       10 |        0 |    100% |           |
 | tests/os/test\_operating\_systems.py                           |       27 |        0 |    100% |           |
 | tests/telemetry/test\_backends.py                              |       19 |        0 |    100% |           |
 | tests/terminals/test\_terminals.py                             |       10 |        0 |    100% |           |
-| tests/test\_capabilities.py                                    |       53 |        1 |     98% |        64 |
+| tests/test\_capabilities.py                                    |       51 |        1 |     98% |        63 |
 | tests/test\_discovery.py                                       |       76 |        0 |    100% |           |
 | tests/test\_frontends.py                                       |       66 |        0 |    100% |           |
 | tests/test\_import.py                                          |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                           |       27 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
-| **TOTAL**                                                      |  **928** |    **4** | **99%** |           |
+| **TOTAL**                                                      |  **934** |    **4** | **99%** |           |
 
 
 ## Setup coverage badge
