@@ -4,6 +4,7 @@ from typing import ClassVar
 
 from fai_core.capability import Capability
 from fai_core.definition import Definition, DerivedName
+from fai_core.kinds.llm.model_author import ModelAuthor
 from fai_core.kinds.llm.model_provider import ModelProvider
 
 
@@ -15,14 +16,16 @@ class ModelCapability(Capability):
 
 
 class Model(DerivedName, Definition):
-    """The model itself, such as a specific LLM. A `ModelProvider` serves it.
+    """The model itself, such as a specific LLM. One `ModelAuthor` released it. Any number of `ModelProvider`s serve it.
 
     A model class inherits capabilities and traits from its parent model class.
     """
 
     capability_type = ModelCapability
-    provider: ClassVar[type[ModelProvider]]
-    """The provider that serves the model. Discovery checks it is registered."""
+    author: ClassVar[ModelAuthor]
+    """Who released the model. Engines use it to pick a reviewer from a different author."""
+    providers: ClassVar[frozenset[type[ModelProvider]]]
+    """The providers that serve the model. Discovery checks each is registered."""
     family: ClassVar[str]
     """The model family, such as claude. It prefixes the derived id."""
     tier: ClassVar[str]
@@ -49,7 +52,14 @@ class Model(DerivedName, Definition):
         super().__init_subclass__()
         if "long_context_id" not in cls.__dict__ and cls.has_long_context_variant:
             cls.long_context_id = f"{cls.id}[1m]"
-        provider = getattr(cls, "provider", None)
-        if provider is not None and not (isinstance(provider, type) and issubclass(provider, ModelProvider)):
-            msg = f"{cls.__name__} provider must be a ModelProvider class, got {provider!r}"
+        author = getattr(cls, "author", None)
+        if author is not None and not isinstance(author, ModelAuthor):
+            msg = f"{cls.__name__} author must be a ModelAuthor, got {author!r}"
+            raise TypeError(msg)
+        providers = getattr(cls, "providers", None)
+        if providers is not None and not (
+            isinstance(providers, frozenset)
+            and all(isinstance(p, type) and issubclass(p, ModelProvider) for p in providers)
+        ):
+            msg = f"{cls.__name__} providers must be a frozenset of ModelProvider classes, got {providers!r}"
             raise TypeError(msg)

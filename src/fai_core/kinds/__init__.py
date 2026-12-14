@@ -10,6 +10,7 @@ from fai_core.kinds.host.multiplexer import Multiplexer
 from fai_core.kinds.host.operating_system import OperatingSystem
 from fai_core.kinds.host.terminal import Terminal
 from fai_core.kinds.llm.model import Model, ModelCapability
+from fai_core.kinds.llm.model_author import ModelAuthor
 from fai_core.kinds.llm.model_provider import ModelProvider
 from fai_core.kinds.signal.notifier import Notifier
 from fai_core.kinds.signal.telemetry_backend import TelemetryAuth, TelemetryBackend
@@ -25,6 +26,7 @@ __all__ = [
     "InstallKind",
     "IssueTracker",
     "Model",
+    "ModelAuthor",
     "ModelCapability",
     "ModelProvider",
     "Multiplexer",
