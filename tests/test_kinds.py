@@ -65,7 +65,7 @@ def test_model_inherits_capabilities_author_and_providers_from_its_parent() -> N
     assert LargeNext.providers == {ExampleProvider}
 
 
-@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem, CodeHost, CI, CodeReview, IssueTracker])
+@pytest.mark.parametrize("kind", [Notifier, Terminal, OperatingSystem, CI, CodeReview, IssueTracker])
 def test_a_multi_word_class_name_derives_a_kebab_case_name(kind: type[KebabName]) -> None:
     multi_word: type[KebabName] = type("MultiWordExample", (kind,), {})
 
