@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.2.0](https://github.com/fayers-ai/core/compare/v0.1.0...v0.2.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* let a model list its providers and name its author ([#36](https://github.com/fayers-ai/core/issues/36))
+
+### Features
+
+* add a generic frontend feature query ([#41](https://github.com/fayers-ai/core/issues/41)) ([f06f30a](https://github.com/fayers-ai/core/commit/f06f30a62ec9da34eb8e2d048a181e6052c5250e))
+* add model traits and the opus 4.8 and astra 6.2 models ([#51](https://github.com/fayers-ai/core/issues/51)) ([c8307ea](https://github.com/fayers-ai/core/commit/c8307eafb9152999c1a69ab246de50fbe896d633))
+* add the CI definitions ([#46](https://github.com/fayers-ai/core/issues/46)) ([3b8f5df](https://github.com/fayers-ai/core/commit/3b8f5df6b7480ea4a17e9a4d136d0115ae0b964b))
+* add the claude model definitions ([#11](https://github.com/fayers-ai/core/issues/11)) ([255ed22](https://github.com/fayers-ai/core/commit/255ed225aa9a418f600093358b54ae6d8ba6d083))
+* add the code host definitions ([#48](https://github.com/fayers-ai/core/issues/48)) ([dbe601c](https://github.com/fayers-ai/core/commit/dbe601c1145f7b3d2e94653c3ef8553c19c97076))
+* add the code review definitions ([#47](https://github.com/fayers-ai/core/issues/47)) ([3f47125](https://github.com/fayers-ai/core/commit/3f471258cc578a9edded4080b4e63750ad9abe2d))
+* add the issue tracker definitions ([#45](https://github.com/fayers-ai/core/issues/45)) ([0db83b4](https://github.com/fayers-ai/core/commit/0db83b495a78742357002eee00075e3b89e30c51))
+* add the multiplexer kind ([#38](https://github.com/fayers-ai/core/issues/38)) ([4c04582](https://github.com/fayers-ai/core/commit/4c0458225989e902aa35a9318b358c3a0b2cba21))
+* add the terminal definitions ([#18](https://github.com/fayers-ai/core/issues/18)) ([5b91a77](https://github.com/fayers-ai/core/commit/5b91a7738e00a46d2f3e06d3c374d1cedfd5ac73))
+* let a model list its providers and name its author ([#36](https://github.com/fayers-ai/core/issues/36)) ([1815cef](https://github.com/fayers-ai/core/commit/1815cefef7dbeab6f162a453c919b011cfd93421))
+
+
+### Bug Fixes
+
+* derive definition names with KebabName so name-check passes ([#49](https://github.com/fayers-ai/core/issues/49)) ([3b1471d](https://github.com/fayers-ai/core/commit/3b1471d98e11464fc290dceb6e3717f9e1bf764e))
+* drop role bundles from claude-code ([#34](https://github.com/fayers-ai/core/issues/34)) ([e6815d8](https://github.com/fayers-ai/core/commit/e6815d8755930fb4a61be322e0103aa7d405ead3))
+
 ## 0.1.0 (2026-12-13)
 
 
