@@ -21,7 +21,7 @@ _HOOK_NAMES = {
     "SubagentStop": HookName.SUBAGENT_STOP,
     "SessionEnd": HookName.SESSION_END,
 }
-_TOOL_NAMES = {
+CLAUDE_TOOL_NAMES = {
     "Bash": "shell",
     "Read": "read",
     "Edit": "edit",
@@ -60,6 +60,47 @@ def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> di
     return tool_input
 
 
+def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[str, str]) -> HookEvent:
+    """Turn a hook payload in Claude Code's shape into an event.
+
+    Returns:
+        The event.
+
+    Raises:
+        ValueError: If the payload names a hook this frontend does not register.
+    """
+    native = str(payload.get("hook_event_name", ""))
+    hook = _HOOK_NAMES.get(native)
+    if hook is None:
+        raise ValueError(f"unsupported hook event {native!r}")
+    fields: dict[str, Any] = {}
+    raw_tool = payload.get("tool_name")
+    if hook in {HookName.PRE_TOOL_USE, HookName.POST_TOOL_USE} and isinstance(raw_tool, str) and raw_tool:
+        tool = MCP_TOOL if raw_tool.startswith(_MCP_PREFIX) else tool_names.get(raw_tool, raw_tool)
+        tool_input = as_dict(payload.get("tool_input"))
+        fields = {
+            "tool_name": tool,
+            "raw_tool_name": raw_tool,
+            "parameters": _tool_parameters(raw_tool, tool, tool_input),
+        }
+        if hook is HookName.POST_TOOL_USE:
+            response = as_dict(payload.get("tool_response"))
+            result = response.get("result", response.get("stdout"))
+            fields["success"] = bool(response.get("success", True))
+            fields["result"] = result if result is None or isinstance(result, str) else str(result)
+            fields["execution_time_ms"] = payload.get("duration_ms") or 0
+    elif hook is HookName.TASK_START:
+        fields = {"source": payload.get("source") or ""}
+    elif hook is HookName.USER_PROMPT_SUBMIT:
+        fields = {"user_message": payload.get("prompt") or ""}
+    elif hook in {HookName.STOP, HookName.SUBAGENT_STOP}:
+        fields = {
+            "stop_hook_active": bool(payload.get("stop_hook_active", False)),
+            "last_assistant_message": payload.get("last_assistant_message") or "",
+        }
+    return build_event(payload, hook, fields)
+
+
 class ClaudeCode(Frontend):
     """The claude-code frontend."""
 
@@ -89,33 +130,4 @@ class ClaudeCode(Frontend):
         Raises:
             ValueError: If the payload names a hook this frontend does not register.
         """
-        native = str(payload.get("hook_event_name", ""))
-        hook = _HOOK_NAMES.get(native)
-        if hook is None:
-            raise ValueError(f"unsupported hook event {native!r}")
-        fields: dict[str, Any] = {}
-        raw_tool = payload.get("tool_name")
-        if hook in {HookName.PRE_TOOL_USE, HookName.POST_TOOL_USE} and isinstance(raw_tool, str) and raw_tool:
-            tool = MCP_TOOL if raw_tool.startswith(_MCP_PREFIX) else _TOOL_NAMES.get(raw_tool, raw_tool)
-            tool_input = as_dict(payload.get("tool_input"))
-            fields = {
-                "tool_name": tool,
-                "raw_tool_name": raw_tool,
-                "parameters": _tool_parameters(raw_tool, tool, tool_input),
-            }
-            if hook is HookName.POST_TOOL_USE:
-                response = as_dict(payload.get("tool_response"))
-                result = response.get("result", response.get("stdout"))
-                fields["success"] = bool(response.get("success", True))
-                fields["result"] = result if result is None or isinstance(result, str) else str(result)
-                fields["execution_time_ms"] = payload.get("duration_ms") or 0
-        elif hook is HookName.TASK_START:
-            fields = {"source": payload.get("source") or ""}
-        elif hook is HookName.USER_PROMPT_SUBMIT:
-            fields = {"user_message": payload.get("prompt") or ""}
-        elif hook in {HookName.STOP, HookName.SUBAGENT_STOP}:
-            fields = {
-                "stop_hook_active": bool(payload.get("stop_hook_active", False)),
-                "last_assistant_message": payload.get("last_assistant_message") or "",
-            }
-        return build_event(payload, hook, fields)
+        return parse_claude_style_event(payload, CLAUDE_TOOL_NAMES)
