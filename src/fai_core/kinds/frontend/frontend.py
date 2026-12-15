@@ -11,6 +11,7 @@ from fai_core.kinds.frontend.enums import FrontendCapability
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
+    from fai_core.hooks.event import HookEvent
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
 
 
@@ -85,7 +86,7 @@ class Frontend(Definition):
         base = cls.base_dir_override(home, env) or home / cls.base_path
         return {kind: base / sub for kind, sub in cls.install_subdirs.items()}
 
-    def parse_event(self, payload: Mapping[str, object]) -> Mapping[str, object]:
+    def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn one raw hook payload into an event. Must be pure.
 
         A frontend supports hooks when it overrides this method.

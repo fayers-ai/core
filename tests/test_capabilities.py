@@ -5,7 +5,15 @@ from typing import TYPE_CHECKING
 import mypy.api
 import pytest
 
-from fai_core import ConditionKind, Frontend, FrontendCapability, ModelCapability, Terminal
+from fai_core import (
+    ConditionKind,
+    Frontend,
+    FrontendCapability,
+    HookEvent,
+    HookName,
+    ModelCapability,
+    Terminal,
+)
 from fai_core.capability import Capability
 
 if TYPE_CHECKING:
@@ -59,8 +67,8 @@ def test_free_text_capability_is_rejected() -> None:
 class WithHooks(Frontend):
     name = "with-hooks"
 
-    def parse_event(self, payload: Mapping[str, object]) -> Mapping[str, object]:
-        return payload
+    def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
+        return HookEvent(hook_name=HookName.STOP)
 
 
 def test_frontend_that_parses_events_has_hooks() -> None:
