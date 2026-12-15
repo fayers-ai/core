@@ -17,12 +17,12 @@
 | src/fai\_core/definitions/code\_reviews/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/code\_reviews/github.py              |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/\_\_init\_\_.py            |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/antigravity.py             |        8 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/antigravity.py             |       47 |        1 |     98% |        59 |
 | src/fai\_core/definitions/frontends/claude\_code.py            |       54 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/codex.py                   |       13 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/kiro.py                    |       51 |        1 |     98% |        48 |
 | src/fai\_core/definitions/frontends/opencode.py                |      104 |        7 |     93% |54, 58, 66-67, 71, 83, 111 |
-| src/fai\_core/definitions/frontends/pi.py                      |       11 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/pi.py                      |       61 |        0 |    100% |           |
 | src/fai\_core/definitions/issue\_trackers/\_\_init\_\_.py      |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/issue\_trackers/github\_issues.py    |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/model\_providers/\_\_init\_\_.py     |        0 |        0 |    100% |           |
@@ -64,7 +64,7 @@
 | src/fai\_core/discovery.py                                     |       69 |        1 |     99% |        51 |
 | src/fai\_core/hooks/\_\_init\_\_.py                            |        0 |        0 |    100% |           |
 | src/fai\_core/hooks/event.py                                   |       35 |        0 |    100% |           |
-| src/fai\_core/hooks/payload.py                                 |       45 |        8 |     82% |26-30, 54, 59, 70 |
+| src/fai\_core/hooks/payload.py                                 |       45 |        7 |     84% |26-30, 59, 70 |
 | src/fai\_core/kinds/\_\_init\_\_.py                            |       15 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/ci.py                                  |        2 |        0 |    100% |           |
@@ -94,11 +94,13 @@
 | tests/code\_hosts/test\_code\_hosts.py                         |       16 |        0 |    100% |           |
 | tests/code\_review/test\_code\_reviews.py                      |       10 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                             |       18 |        0 |    100% |           |
+| tests/hooks/test\_antigravity\_events.py                       |       42 |        0 |    100% |           |
 | tests/hooks/test\_claude\_code\_events.py                      |       43 |        0 |    100% |           |
 | tests/hooks/test\_codex\_events.py                             |       21 |        0 |    100% |           |
 | tests/hooks/test\_event.py                                     |       34 |        0 |    100% |           |
 | tests/hooks/test\_kiro\_events.py                              |       35 |        0 |    100% |           |
 | tests/hooks/test\_opencode\_events.py                          |       41 |        0 |    100% |           |
+| tests/hooks/test\_pi\_events.py                                |       39 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                 |       10 |        0 |    100% |           |
 | tests/llm/test\_models.py                                      |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                       |       10 |        0 |    100% |           |
@@ -114,7 +116,7 @@
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                      |        5 |        0 |    100% |           |
-| **TOTAL**                                                      | **1593** |   **20** | **99%** |           |
+| **TOTAL**                                                      | **1763** |   **20** | **99%** |           |
 
 
 ## Setup coverage badge
