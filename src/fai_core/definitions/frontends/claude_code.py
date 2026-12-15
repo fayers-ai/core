@@ -2,12 +2,62 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind
+from fai_core.hooks.event import HookEvent, HookName
+from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
+
+_HOOK_NAMES = {
+    "SessionStart": HookName.TASK_START,
+    "UserPromptSubmit": HookName.USER_PROMPT_SUBMIT,
+    "PreToolUse": HookName.PRE_TOOL_USE,
+    "PostToolUse": HookName.POST_TOOL_USE,
+    "Stop": HookName.STOP,
+    "SubagentStart": HookName.SUBAGENT_START,
+    "SubagentStop": HookName.SUBAGENT_STOP,
+    "SessionEnd": HookName.SESSION_END,
+}
+_TOOL_NAMES = {
+    "Bash": "shell",
+    "Read": "read",
+    "Edit": "edit",
+    "MultiEdit": "edit",
+    "NotebookEdit": "edit",
+    "Write": "write",
+    "Skill": "skill",
+    "Task": "spawn_agent",
+    "Agent": "spawn_agent",
+    "Workflow": "spawn_agent",
+    "ExitPlanMode": "exit_plan_mode",
+    "WebFetch": "web_fetch",
+    "WebSearch": "web_search",
+    "SendMessage": "send_message",
+    "TaskCreate": "bookkeeping",
+    "TaskUpdate": "bookkeeping",
+    "TaskList": "bookkeeping",
+    "TaskGet": "bookkeeping",
+    "ToolSearch": "bookkeeping",
+    "AskUserQuestion": "ask_followup_question",
+}
+_MCP_PREFIX = "mcp__"
+
+
+def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> dict[str, Any]:
+    if tool == MCP_TOOL:
+        return mcp_parameters(raw_tool, tool_input, _MCP_PREFIX, "__")
+    if tool == "read":
+        return {"path": tool_input.get("file_path", ""), **line_range(tool_input)}
+    if tool in {"edit", "write"}:
+        params: dict[str, Any] = {"path": tool_input.get("file_path", tool_input.get("notebook_path"))}
+        diff = edit_diff(tool_input, old_key="old_string", new_keys=("new_string", "content", "new_source"))
+        return {**params, **({"diff": diff} if diff else {})}
+    if tool == "shell":
+        return {"command": tool_input.get("command", "")}
+    return tool_input
 
 
 class ClaudeCode(Frontend):
@@ -29,3 +79,43 @@ class ClaudeCode(Frontend):
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+
+    def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
+        """Turn a Claude Code hook payload into an event.
+
+        Returns:
+            The event.
+
+        Raises:
+            ValueError: If the payload names a hook this frontend does not register.
+        """
+        native = str(payload.get("hook_event_name", ""))
+        hook = _HOOK_NAMES.get(native)
+        if hook is None:
+            raise ValueError(f"unsupported hook event {native!r}")
+        fields: dict[str, Any] = {}
+        raw_tool = payload.get("tool_name")
+        if hook in {HookName.PRE_TOOL_USE, HookName.POST_TOOL_USE} and isinstance(raw_tool, str) and raw_tool:
+            tool = MCP_TOOL if raw_tool.startswith(_MCP_PREFIX) else _TOOL_NAMES.get(raw_tool, raw_tool)
+            tool_input = as_dict(payload.get("tool_input"))
+            fields = {
+                "tool_name": tool,
+                "raw_tool_name": raw_tool,
+                "parameters": _tool_parameters(raw_tool, tool, tool_input),
+            }
+            if hook is HookName.POST_TOOL_USE:
+                response = as_dict(payload.get("tool_response"))
+                result = response.get("result", response.get("stdout"))
+                fields["success"] = bool(response.get("success", True))
+                fields["result"] = result if result is None or isinstance(result, str) else str(result)
+                fields["execution_time_ms"] = payload.get("duration_ms") or 0
+        elif hook is HookName.TASK_START:
+            fields = {"source": payload.get("source") or ""}
+        elif hook is HookName.USER_PROMPT_SUBMIT:
+            fields = {"user_message": payload.get("prompt") or ""}
+        elif hook in {HookName.STOP, HookName.SUBAGENT_STOP}:
+            fields = {
+                "stop_hook_active": bool(payload.get("stop_hook_active", False)),
+                "last_assistant_message": payload.get("last_assistant_message") or "",
+            }
+        return build_event(payload, hook, fields)
