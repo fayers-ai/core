@@ -5,9 +5,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 from fai_core import FileFormat, Frontend, InstallKind
+from fai_core.definitions.frontends.claude_code import CLAUDE_TOOL_NAMES, parse_claude_style_event
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
+
+    from fai_core.hooks.event import HookEvent
+
+# Codex reuses Claude Code's payload shape and tool names, except its own ask tool.
+_TOOL_NAMES = {
+    **{raw: tool for raw, tool in CLAUDE_TOOL_NAMES.items() if tool != "ask_followup_question"},
+    "request_user_input": "ask_followup_question",
+}
 
 
 class Codex(Frontend):
@@ -24,3 +33,14 @@ class Codex(Frontend):
     }
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.TOML})
+
+    def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
+        """Turn a Codex hook payload into an event.
+
+        Returns:
+            The event.
+
+        Raises:
+            ValueError: If the payload names a hook this frontend does not register.
+        """
+        return parse_claude_style_event(payload, _TOOL_NAMES)
