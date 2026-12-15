@@ -4,7 +4,7 @@
 
 | Name                                                           |    Stmts |     Miss |   Cover |   Missing |
 |--------------------------------------------------------------- | -------: | -------: | ------: | --------: |
-| src/fai\_core/\_\_init\_\_.py                                  |        6 |        0 |    100% |           |
+| src/fai\_core/\_\_init\_\_.py                                  |        7 |        0 |    100% |           |
 | src/fai\_core/capability.py                                    |       18 |        0 |    100% |           |
 | src/fai\_core/definition.py                                    |       15 |        0 |    100% |           |
 | src/fai\_core/definitions/\_\_init\_\_.py                      |        0 |        0 |    100% |           |
@@ -62,6 +62,8 @@
 | src/fai\_core/definitions/terminals/\_\_init\_\_.py            |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/terminals/herdr.py                   |        2 |        0 |    100% |           |
 | src/fai\_core/discovery.py                                     |       69 |        1 |     99% |        51 |
+| src/fai\_core/hooks/\_\_init\_\_.py                            |        0 |        0 |    100% |           |
+| src/fai\_core/hooks/event.py                                   |       35 |        0 |    100% |           |
 | src/fai\_core/kinds/\_\_init\_\_.py                            |       15 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/\_\_init\_\_.py                        |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/ci.py                                  |        2 |        0 |    100% |           |
@@ -72,7 +74,7 @@
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                   |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                     |       31 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/enums.py                          |       27 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/frontend.py                       |       51 |        1 |     98% |        93 |
+| src/fai\_core/kinds/frontend/frontend.py                       |       51 |        0 |    100% |           |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/multiplexer.py                        |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                  |        4 |        0 |    100% |           |
@@ -91,6 +93,7 @@
 | tests/code\_hosts/test\_code\_hosts.py                         |       16 |        0 |    100% |           |
 | tests/code\_review/test\_code\_reviews.py                      |       10 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                             |       18 |        0 |    100% |           |
+| tests/hooks/test\_event.py                                     |       34 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                 |       10 |        0 |    100% |           |
 | tests/llm/test\_models.py                                      |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                       |       10 |        0 |    100% |           |
@@ -98,7 +101,7 @@
 | tests/os/test\_operating\_systems.py                           |       27 |        0 |    100% |           |
 | tests/telemetry/test\_backends.py                              |       19 |        0 |    100% |           |
 | tests/terminals/test\_terminals.py                             |       10 |        0 |    100% |           |
-| tests/test\_capabilities.py                                    |       51 |        1 |     98% |        63 |
+| tests/test\_capabilities.py                                    |       51 |        1 |     98% |        71 |
 | tests/test\_discovery.py                                       |       74 |        0 |    100% |           |
 | tests/test\_frontends.py                                       |       73 |        0 |    100% |           |
 | tests/test\_import.py                                          |        7 |        0 |    100% |           |
@@ -106,7 +109,7 @@
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                      |        5 |        0 |    100% |           |
-| **TOTAL**                                                      | **1163** |    **5** | **99%** |           |
+| **TOTAL**                                                      | **1233** |    **4** | **99%** |           |
 
 
 ## Setup coverage badge
