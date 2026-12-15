@@ -3,6 +3,7 @@
 from fai_core.capability import Capability, Capable
 from fai_core.definition import Definition
 from fai_core.discovery import ENTRY_POINT_GROUP, UnknownDefinitionError, discover, get
+from fai_core.hooks.event import HookEvent, HookName
 from fai_core.kinds import (
     CI,
     CodeHost,
@@ -43,6 +44,8 @@ __all__ = [
     "FileFormat",
     "Frontend",
     "FrontendCapability",
+    "HookEvent",
+    "HookName",
     "InstallKind",
     "IssueTracker",
     "Model",
