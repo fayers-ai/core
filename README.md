@@ -21,7 +21,7 @@
 | src/fai\_core/definitions/frontends/claude\_code.py            |       54 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/codex.py                   |       13 |        0 |    100% |           |
 | src/fai\_core/definitions/frontends/kiro.py                    |       51 |        1 |     98% |        48 |
-| src/fai\_core/definitions/frontends/opencode.py                |       17 |        0 |    100% |           |
+| src/fai\_core/definitions/frontends/opencode.py                |      104 |        7 |     93% |54, 58, 66-67, 71, 83, 111 |
 | src/fai\_core/definitions/frontends/pi.py                      |       11 |        0 |    100% |           |
 | src/fai\_core/definitions/issue\_trackers/\_\_init\_\_.py      |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/issue\_trackers/github\_issues.py    |        2 |        0 |    100% |           |
@@ -98,6 +98,7 @@
 | tests/hooks/test\_codex\_events.py                             |       21 |        0 |    100% |           |
 | tests/hooks/test\_event.py                                     |       34 |        0 |    100% |           |
 | tests/hooks/test\_kiro\_events.py                              |       35 |        0 |    100% |           |
+| tests/hooks/test\_opencode\_events.py                          |       41 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                 |       10 |        0 |    100% |           |
 | tests/llm/test\_models.py                                      |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                       |       10 |        0 |    100% |           |
@@ -113,7 +114,7 @@
 | tests/test\_model\_providers.py                                |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                             |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                      |        5 |        0 |    100% |           |
-| **TOTAL**                                                      | **1465** |   **13** | **99%** |           |
+| **TOTAL**                                                      | **1593** |   **20** | **99%** |           |
 
 
 ## Setup coverage badge
