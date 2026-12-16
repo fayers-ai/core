@@ -54,8 +54,8 @@
             </div>
         </aside>
         <h2>
-            <span class="text">73 statements &nbsp;</span>
-            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">73<span class="text"> run</span></button>
+            <span class="text">84 statements &nbsp;</span>
+            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">84<span class="text"> run</span></button>
             <button type="button" class="mis show_mis button_toggle_mis" value="mis" data-shortcut="m" title="Toggle lines missing">0<span class="text"> missing</span></button>
             <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">0<span class="text"> excluded</span></button>
         </h2>
@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_a44f0ac069e85531_test_import_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-16 13:16 +0000
+            created at 2026-12-16 13:22 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -187,6 +187,24 @@
     <p class="pln"><span class="n"><a id="t105" href="#t105">105</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t106" href="#t106">106</a></span><span class="t"><span class="key">def</span> <span class="nam">test_supporting_keeps_the_frontends_that_support_a_feature</span><span class="op">(</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="key">None</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t107" href="#t107">107</a></span><span class="t">    <span class="key">assert</span> <span class="nam">supporting</span><span class="op">(</span><span class="op">[</span><span class="nam">Opencode</span><span class="op">,</span> <span class="nam">Pi</span><span class="op">,</span> <span class="nam">Codex</span><span class="op">]</span><span class="op">,</span> <span class="nam">FrontendCapability</span><span class="op">.</span><span class="nam">ROLE_BUNDLES</span><span class="op">)</span> <span class="op">==</span> <span class="op">(</span><span class="nam">Pi</span><span class="op">,</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t108" href="#t108">108</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t109" href="#t109">109</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t110" href="#t110">110</a></span><span class="t"><span class="key">def</span> <span class="nam">test_a_frontend_with_an_mcp_config_supports_mcp_servers</span><span class="op">(</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="key">None</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t111" href="#t111">111</a></span><span class="t">    <span class="key">assert</span> <span class="nam">Pi</span><span class="op">.</span><span class="nam">supports</span><span class="op">(</span><span class="nam">FrontendCapability</span><span class="op">.</span><span class="nam">MCP_SERVERS</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t112" href="#t112">112</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t113" href="#t113">113</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t114" href="#t114">114</a></span><span class="t"><span class="key">def</span> <span class="nam">test_a_frontend_without_an_mcp_config_has_no_mcp_path</span><span class="op">(</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="key">None</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t115" href="#t115">115</a></span><span class="t">    <span class="key">class</span> <span class="nam">Bare</span><span class="op">(</span><span class="nam">Frontend</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t116" href="#t116">116</a></span><span class="t">        <span class="nam">name</span> <span class="op">=</span> <span class="str">&quot;bare&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t117" href="#t117">117</a></span><span class="t">        <span class="nam">base_path</span> <span class="op">=</span> <span class="str">&quot;.bare&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t118" href="#t118">118</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t119" href="#t119">119</a></span><span class="t">    <span class="key">assert</span> <span class="key">not</span> <span class="nam">Bare</span><span class="op">.</span><span class="nam">supports</span><span class="op">(</span><span class="nam">FrontendCapability</span><span class="op">.</span><span class="nam">MCP_SERVERS</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t120" href="#t120">120</a></span><span class="t">    <span class="key">assert</span> <span class="nam">Bare</span><span class="op">.</span><span class="nam">mcp_config_path</span><span class="op">(</span><span class="nam">Path</span><span class="op">(</span><span class="str">&quot;/h&quot;</span><span class="op">)</span><span class="op">,</span> <span class="op">{</span><span class="op">}</span><span class="op">)</span> <span class="key">is</span> <span class="key">None</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t121" href="#t121">121</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t122" href="#t122">122</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t123" href="#t123">123</a></span><span class="t"><span class="key">def</span> <span class="nam">test_mcp_config_path_follows_the_base_dir_override</span><span class="op">(</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="key">None</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t124" href="#t124">124</a></span><span class="t">    <span class="key">assert</span> <span class="nam">Pi</span><span class="op">.</span><span class="nam">mcp_config_path</span><span class="op">(</span><span class="nam">Path</span><span class="op">(</span><span class="str">&quot;/h&quot;</span><span class="op">)</span><span class="op">,</span> <span class="op">{</span><span class="str">&quot;PI_CODING_AGENT_DIR&quot;</span><span class="op">:</span> <span class="str">&quot;/x&quot;</span><span class="op">}</span><span class="op">)</span> <span class="op">==</span> <span class="nam">Path</span><span class="op">(</span><span class="str">&quot;/x/mcp.json&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t125" href="#t125">125</a></span><span class="t">    <span class="key">assert</span> <span class="nam">ClaudeCode</span><span class="op">.</span><span class="nam">mcp_config_path</span><span class="op">(</span><span class="nam">Path</span><span class="op">(</span><span class="str">&quot;/h&quot;</span><span class="op">)</span><span class="op">,</span> <span class="op">{</span><span class="str">&quot;CLAUDE_CONFIG_DIR&quot;</span><span class="op">:</span> <span class="str">&quot;/x&quot;</span><span class="op">}</span><span class="op">)</span> <span class="op">==</span> <span class="nam">Path</span><span class="op">(</span><span class="str">&quot;/h/.claude.json&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
 </main>
 <footer>
     <div class="content">
@@ -196,7 +214,7 @@
             <a class="nav" href="z_a44f0ac069e85531_test_import_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-16 13:16 +0000
+            created at 2026-12-16 13:22 +0000
         </p>
     </div>
 </footer>
