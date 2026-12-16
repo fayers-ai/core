@@ -1,9 +1,9 @@
 import pytest
 
 from fai_core import OperatingSystem, UnknownDefinitionError, discover, get
-from fai_core.definitions.operating_systems.linux import Linux
-from fai_core.definitions.operating_systems.mac import Mac
-from fai_core.definitions.operating_systems.windows import Windows
+from fai_core.definitions.host.operating_systems.linux import Linux
+from fai_core.definitions.host.operating_systems.mac import Mac
+from fai_core.definitions.host.operating_systems.windows import Windows
 from fai_core.discovery import discover as discover_with
 
 

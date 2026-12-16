@@ -3,8 +3,8 @@
 from typing import ClassVar
 
 from fai_core import Model, ModelAuthor, ModelCapability
-from fai_core.definitions.model_providers.amazon_bedrock import AmazonBedrock
-from fai_core.definitions.model_providers.anthropic import Anthropic
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 
 
 class Claude(Model):

@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import Multiplexer, UnknownDefinitionError, discover, get
-from fai_core.definitions.multiplexers.herdr import Herdr, HerdrApp
+from fai_core.definitions.host.multiplexers.herdr import Herdr, HerdrApp
 
 
 def test_discover_returns_every_shipped_multiplexer() -> None:

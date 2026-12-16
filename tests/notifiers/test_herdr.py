@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import Notifier, UnknownDefinitionError, discover, get
-from fai_core.definitions.notifiers.herdr import Herdr
+from fai_core.definitions.signal.notifiers.herdr import Herdr
 
 
 def test_discover_returns_every_shipped_notifier() -> None:

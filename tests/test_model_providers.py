@@ -3,7 +3,7 @@ from typing import ClassVar, get_type_hints
 import pytest
 
 from fai_core import Model, ModelProvider, UnknownDefinitionError, discover, get
-from fai_core.definitions.model_providers import anthropic
+from fai_core.definitions.ai.model_providers import anthropic
 
 SHIPPED = ["amazon-bedrock", "anthropic", "google", "openai"]
 

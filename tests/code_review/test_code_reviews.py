@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import CodeReview, UnknownDefinitionError, discover, get
-from fai_core.definitions.code_reviews.github import GitHubPullRequests
+from fai_core.definitions.dev.code_reviews.github import GitHubPullRequests
 
 
 def test_discover_returns_every_shipped_code_review() -> None:

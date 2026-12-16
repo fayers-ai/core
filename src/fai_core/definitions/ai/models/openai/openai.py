@@ -1,7 +1,7 @@
 """The traits every openai model shares."""
 
 from fai_core import Model, ModelAuthor
-from fai_core.definitions.model_providers.openai import OpenAI
+from fai_core.definitions.ai.model_providers.openai import OpenAI
 
 
 class OpenAIModel(Model):

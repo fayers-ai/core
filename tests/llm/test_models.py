@@ -16,18 +16,18 @@ from fai_core import (
     discover,
     get,
 )
-from fai_core.definitions.model_providers.amazon_bedrock import AmazonBedrock
-from fai_core.definitions.model_providers.anthropic import Anthropic
-from fai_core.definitions.model_providers.openai import OpenAI
-from fai_core.definitions.models.claude.claude import Claude
-from fai_core.definitions.models.claude.haiku.v5_5 import ClaudeHaiku55
-from fai_core.definitions.models.claude.opus.opus import ClaudeOpus
-from fai_core.definitions.models.claude.opus.v4_8 import ClaudeOpus48
-from fai_core.definitions.models.claude.opus.v5_5 import ClaudeOpus55
-from fai_core.definitions.models.claude.sonnet.v5_5 import ClaudeSonnet55
-from fai_core.definitions.models.levels import Frontier, Low, Mid
-from fai_core.definitions.models.openai.astra.astra import OpenAIAstra
-from fai_core.definitions.models.openai.astra.v6_2 import OpenAIAstra62
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
+from fai_core.definitions.ai.model_providers.openai import OpenAI
+from fai_core.definitions.ai.models.claude.claude import Claude
+from fai_core.definitions.ai.models.claude.haiku.v5_5 import ClaudeHaiku55
+from fai_core.definitions.ai.models.claude.opus.opus import ClaudeOpus
+from fai_core.definitions.ai.models.claude.opus.v4_8 import ClaudeOpus48
+from fai_core.definitions.ai.models.claude.opus.v5_5 import ClaudeOpus55
+from fai_core.definitions.ai.models.claude.sonnet.v5_5 import ClaudeSonnet55
+from fai_core.definitions.ai.models.levels import Frontier, Low, Mid
+from fai_core.definitions.ai.models.openai.astra.astra import OpenAIAstra
+from fai_core.definitions.ai.models.openai.astra.v6_2 import OpenAIAstra62
 
 if TYPE_CHECKING:
     from pathlib import Path

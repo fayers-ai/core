@@ -1,7 +1,7 @@
 """The claude sonnet 5.5 model."""
 
 from fai_core import ModelTrait
-from fai_core.definitions.models.claude.sonnet.sonnet import ClaudeSonnet
+from fai_core.definitions.ai.models.claude.sonnet.sonnet import ClaudeSonnet
 
 
 class ClaudeSonnet55(ClaudeSonnet):
