@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0](https://github.com/fayers-ai/core/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Features
+
+#### frontend
+
+* add MCP_SERVERS capability and mcp_config ([#77](https://github.com/fayers-ai/core/issues/77)) ([d9f72b6](https://github.com/fayers-ai/core/commit/d9f72b66f2c5fcab3735531396d53d2f8ebb63d6))
+
 ## [0.3.0](https://github.com/fayers-ai/core/compare/v0.2.0...v0.3.0) (2026-12-16)
 
 
