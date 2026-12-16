@@ -13,3 +13,4 @@ Rules for changing this repo. The README is for users.
 - Importing `fai_core` MUST NOT run install, render or hook dispatch code.
 - Core MUST NOT depend on hooks, memory or prompts. It has no runtime dependencies.
 - Capabilities MUST use an enum, never free-text names. A kind sets `capability_type` to its own `StrEnum`, such as `FrontendCapability`. A kind without its own enum declares no capabilities.
+- Tools MUST get their storage and config folders from `fai_core.tool_paths`. `tool_dir(tool, kind)` follows the XDG defaults and the `$LLM_PROMPTS_HOME` override. `old_tool_dir(tool, kind)` gives the legacy location, where tools list leftovers once and never read or remove them.
