@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind
+from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.frontend import expand_home
@@ -124,6 +124,8 @@ class Opencode(Frontend):
         InstallKind.RULES: "",
         InstallKind.SKILLS: "skills",
     }
+
+    mcp_config = McpConfig("opencode.json", FileFormat.JSON, ("mcp", "servers"))
 
     formats = frozenset({FileFormat.MARKDOWN})
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind
+from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, McpConfigBase
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
@@ -118,6 +118,8 @@ class ClaudeCode(Frontend):
         InstallKind.AGENTS: "agents",
         InstallKind.SKILLS: "skills",
     }
+
+    mcp_config = McpConfig(".claude.json", FileFormat.JSON, ("mcpServers",), base=McpConfigBase.HOME)
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 

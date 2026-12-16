@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind
+from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
@@ -88,6 +88,8 @@ class Pi(Frontend):
         InstallKind.AGENTS: "agents",
         InstallKind.WORKFLOWS: "prompts",
     }
+
+    mcp_config = McpConfig("mcp.json", FileFormat.JSON, ("mcpServers",))
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 

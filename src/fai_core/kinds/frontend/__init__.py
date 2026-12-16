@@ -1,6 +1,15 @@
 """The frontend kind and its enums."""
 
 from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, FrontendCapability, InstallKind
-from fai_core.kinds.frontend.frontend import Frontend, supporting
+from fai_core.kinds.frontend.frontend import Frontend, McpConfig, McpConfigBase, supporting
 
-__all__ = ["ConditionKind", "FileFormat", "Frontend", "FrontendCapability", "InstallKind", "supporting"]
+__all__ = [
+    "ConditionKind",
+    "FileFormat",
+    "Frontend",
+    "FrontendCapability",
+    "InstallKind",
+    "McpConfig",
+    "McpConfigBase",
+    "supporting",
+]

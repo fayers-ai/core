@@ -49,3 +49,5 @@ class FrontendCapability(Capability):
     CONDITIONAL_LOADING = "conditional-loading"
     ROLE_BUNDLES = "role-bundles"
     """The frontend loads a separate rule bundle per agent role."""
+    MCP_SERVERS = "mcp-servers"
+    """The frontend registers MCP servers in a config file."""
