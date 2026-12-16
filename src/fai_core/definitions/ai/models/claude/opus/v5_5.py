@@ -1,7 +1,7 @@
 """The claude opus 5.5 model."""
 
 from fai_core import ModelTrait
-from fai_core.definitions.models.claude.opus.opus import ClaudeOpus
+from fai_core.definitions.ai.models.claude.opus.opus import ClaudeOpus
 
 
 class ClaudeOpus55(ClaudeOpus):

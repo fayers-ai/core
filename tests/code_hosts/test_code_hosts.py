@@ -1,9 +1,9 @@
 import pytest
 
 from fai_core import CodeHost, UnknownDefinitionError, discover, get
-from fai_core.definitions.code_hosts.bitbucket import Bitbucket
-from fai_core.definitions.code_hosts.github import GitHub
-from fai_core.definitions.code_hosts.gitlab import GitLab
+from fai_core.definitions.dev.code_hosts.bitbucket import Bitbucket
+from fai_core.definitions.dev.code_hosts.github import GitHub
+from fai_core.definitions.dev.code_hosts.gitlab import GitLab
 
 
 def test_discover_returns_every_shipped_code_host() -> None:

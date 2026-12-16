@@ -1,7 +1,7 @@
 """The traits every claude haiku model shares."""
 
-from fai_core.definitions.models.claude.claude import Claude
-from fai_core.definitions.models.levels import Low
+from fai_core.definitions.ai.models.claude.claude import Claude
+from fai_core.definitions.ai.models.levels import Low
 
 
 class ClaudeHaiku(Claude, Low):

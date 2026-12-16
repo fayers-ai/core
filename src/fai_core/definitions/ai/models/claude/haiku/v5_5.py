@@ -1,7 +1,7 @@
 """The claude haiku 5.5 model."""
 
 from fai_core import ModelTrait
-from fai_core.definitions.models.claude.haiku.haiku import ClaudeHaiku
+from fai_core.definitions.ai.models.claude.haiku.haiku import ClaudeHaiku
 
 
 class ClaudeHaiku55(ClaudeHaiku):

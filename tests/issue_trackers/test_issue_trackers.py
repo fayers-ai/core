@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import IssueTracker, UnknownDefinitionError, discover, get
-from fai_core.definitions.issue_trackers.github_issues import GitHubIssues
+from fai_core.definitions.dev.issue_trackers.github_issues import GitHubIssues
 
 
 def test_discover_returns_every_shipped_issue_tracker() -> None:

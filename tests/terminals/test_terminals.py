@@ -1,7 +1,7 @@
 import pytest
 
 from fai_core import Terminal, UnknownDefinitionError, discover, get
-from fai_core.definitions.terminals.herdr import HerdrApp
+from fai_core.definitions.host.terminals.herdr import HerdrApp
 
 
 def test_discover_returns_every_shipped_terminal() -> None:
