@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core.definitions.frontends.codex import Codex
+from fai_core.definitions.ai.frontends.codex import Codex
 from fai_core.hooks.event import HookName
 from fai_core.kinds.frontend.enums import FrontendCapability
 

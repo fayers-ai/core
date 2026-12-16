@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 _PREFIX = "fai_core.definitions."
 _AREAS = {
-    "ai": ("model_providers", "models"),
+    "ai": ("frontends", "model_providers", "models"),
     "dev": ("ci", "code_hosts", "code_reviews", "issue_trackers"),
     "host": ("multiplexers", "operating_systems", "terminals"),
     "signal": ("notifiers", "telemetry_backends"),

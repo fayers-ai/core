@@ -12,12 +12,12 @@ from fai_core import (
     discover,
     supporting,
 )
-from fai_core.definitions.frontends.antigravity import Antigravity
-from fai_core.definitions.frontends.claude_code import ClaudeCode
-from fai_core.definitions.frontends.codex import Codex
-from fai_core.definitions.frontends.kiro import Kiro
-from fai_core.definitions.frontends.opencode import Opencode
-from fai_core.definitions.frontends.pi import Pi
+from fai_core.definitions.ai.frontends.antigravity import Antigravity
+from fai_core.definitions.ai.frontends.claude_code import ClaudeCode
+from fai_core.definitions.ai.frontends.codex import Codex
+from fai_core.definitions.ai.frontends.kiro import Kiro
+from fai_core.definitions.ai.frontends.opencode import Opencode
+from fai_core.definitions.ai.frontends.pi import Pi
 
 SHIPPED = ["antigravity", "claude-code", "codex", "kiro", "opencode", "pi"]
 

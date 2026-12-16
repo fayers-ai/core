@@ -31,7 +31,7 @@ Use layout B. These principles are the decision. The tree below only shows the l
 - Keep folders small. The convention is fewer than 8 files per folder, and `__init__.py` counts. It is soft. The author's repo guard enforces it, but nothing in this repository does. A folder that reaches the limit splits again.
 - A type that only one kind uses lives in that kind's module, or in a package for that kind when it has several such types.
 - A type that more than one kind uses stays at the top level, as `Capability`, `Definition` and the shared condition types do.
-- Concrete definitions go in `definitions/<area>/<kind>/`, where `<area>` is `ai`, `dev`, `host` or `signal` and `<kind>` is the kind's module name in plural. Frontends stay at `definitions/frontends/`. A kind with no definitions has no folder.
+- Concrete definitions go in `definitions/<area>/<kind>/`, where `<area>` is `ai`, `dev`, `host` or `signal` and `<kind>` is the kind's module name in plural. A kind with no definitions has no folder.
 - `fai_core` keeps exporting the same names. `kinds/__init__.py` re-exports every base. Moving a type out of a module such as `fai_core.capability` breaks imports from that module. Callers use `fai_core`, so there is no compatibility re-export.
 
 ```text
@@ -48,8 +48,7 @@ src/fai_core/
     host/            terminal.py, operating_system.py
     signal/          telemetry_backend.py, notifier.py
   definitions/
-    frontends/       claude_code.py, pi.py, ...
-    ai/              model_providers/, models/
+    ai/              frontends/, model_providers/, models/
     dev/             ci/, code_hosts/, code_reviews/, issue_trackers/
     host/            multiplexers/, operating_systems/, terminals/
     signal/          notifiers/, telemetry_backends/

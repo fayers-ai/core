@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 from fai_core import FileFormat, Frontend, InstallKind, McpConfig
-from fai_core.definitions.frontends.claude_code import CLAUDE_TOOL_NAMES, parse_claude_style_event
+from fai_core.definitions.ai.frontends.claude_code import CLAUDE_TOOL_NAMES, parse_claude_style_event
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

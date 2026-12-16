@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core.definitions.frontends.antigravity import Antigravity
+from fai_core.definitions.ai.frontends.antigravity import Antigravity
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.kinds.frontend.enums import FrontendCapability
 

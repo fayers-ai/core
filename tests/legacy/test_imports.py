@@ -3,6 +3,7 @@ import importlib
 import pytest
 
 MOVED = {
+    "frontends.claude_code": "ai.frontends.claude_code",
     "model_providers.anthropic": "ai.model_providers.anthropic",
     "models.claude.sonnet.v5_5": "ai.models.claude.sonnet.v5_5",
     "models.levels": "ai.models.levels",
