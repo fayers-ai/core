@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/fayers-ai/core/compare/v0.2.0...v0.3.0) (2026-12-16)
+
+
+### Features
+
+* add antigravity parse_event ([#68](https://github.com/fayers-ai/core/issues/68)) ([850245f](https://github.com/fayers-ai/core/commit/850245f48d4f12dcc8f93c1eabca30077df5a986))
+* add kiro parse_event ([#65](https://github.com/fayers-ai/core/issues/65)) ([a0ced60](https://github.com/fayers-ai/core/commit/a0ced60765b2eae029f1209efe051e21bd5b2043))
+* add opencode parse_event ([#66](https://github.com/fayers-ai/core/issues/66)) ([e12378d](https://github.com/fayers-ai/core/commit/e12378d388f391306c2c064a1ff4d654968fcb64))
+* add pi parse_event ([#67](https://github.com/fayers-ai/core/issues/67)) ([3804833](https://github.com/fayers-ai/core/commit/380483331efc95d113ad744b82576a9a5a9ada2b))
+* add the canonical hook event type ([#60](https://github.com/fayers-ai/core/issues/60)) ([6277443](https://github.com/fayers-ai/core/commit/627744343d2933cdeaabcc462fce7516aa9d3501))
+* parse claude-code hook payloads into events ([#63](https://github.com/fayers-ai/core/issues/63)) ([e57a064](https://github.com/fayers-ai/core/commit/e57a0649f6068ec0d968d513107fd88a207b5163))
+* parse codex hook payloads into events ([#64](https://github.com/fayers-ai/core/issues/64)) ([0e99b60](https://github.com/fayers-ai/core/commit/0e99b60d8db1a1249df47afa48ea9ccc1f59d9fc))
+
 ## [0.2.0](https://github.com/fayers-ai/core/compare/v0.1.0...v0.2.0) (2026-12-15)
 
 
