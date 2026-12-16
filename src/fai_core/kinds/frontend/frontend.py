@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
@@ -26,6 +28,29 @@ def expand_home(home: Path, value: str) -> Path:
     return Path(value)
 
 
+class McpConfigBase(StrEnum):
+    """The directory an MCP config path is relative to."""
+
+    FRONTEND_DIR = "frontend_dir"
+    """The frontend's base directory, which an environment override can move."""
+    HOME = "home"
+    """The home directory."""
+
+
+@dataclass(frozen=True)
+class McpConfig:
+    """Where and how a frontend stores its MCP server registrations."""
+
+    path: str
+    """The config file, relative to `base`."""
+    format: FileFormat
+    """The file format."""
+    servers_key: tuple[str, ...]
+    """The key path to the server table inside the file."""
+    base: McpConfigBase = McpConfigBase.FRONTEND_DIR
+    """The directory `path` is relative to."""
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
@@ -41,6 +66,8 @@ class Frontend(Definition):
     """Install directory per content kind, relative to the home directory. Derived from `base_path`."""
     formats: ClassVar[frozenset[FileFormat]] = frozenset()
     """File formats the frontend reads."""
+    mcp_config: ClassVar[McpConfig | None] = None
+    """The MCP server config. Setting it adds the MCP_SERVERS capability."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -49,6 +76,8 @@ class Frontend(Definition):
             derived.add(FrontendCapability.HOOKS)
         if cls.condition_kinds:
             derived.add(FrontendCapability.CONDITIONAL_LOADING)
+        if cls.mcp_config is not None:
+            derived.add(FrontendCapability.MCP_SERVERS)
         cls.capabilities |= derived
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
@@ -71,6 +100,18 @@ class Frontend(Definition):
         """
         value = env.get(cls.base_dir_env, "") if cls.base_dir_env else ""
         return expand_home(home, value) if value else None
+
+    @classmethod
+    def mcp_config_path(cls, home: Path, env: Mapping[str, str]) -> Path | None:
+        """Return the MCP config file, or None when the frontend has none. Must be pure.
+
+        Takes the same `home` and `env` as `install_dirs`.
+        """
+        if cls.mcp_config is None:
+            return None
+        if cls.mcp_config.base is McpConfigBase.HOME:
+            return home / cls.mcp_config.path
+        return (cls.base_dir_override(home, env) or home / cls.base_path) / cls.mcp_config.path
 
     @classmethod
     def install_dirs(cls, home: Path, env: Mapping[str, str]) -> Mapping[InstallKind, Path]:

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, InstallKind
+from fai_core import ConditionKind, FileFormat, Frontend, InstallKind, McpConfig
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
 
@@ -62,6 +62,8 @@ class Kiro(Frontend):
         InstallKind.RULES: "steering",
         InstallKind.SKILLS: "skills",
     }
+
+    mcp_config = McpConfig("settings/mcp.json", FileFormat.JSON, ("mcpServers",))
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 

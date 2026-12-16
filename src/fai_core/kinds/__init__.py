@@ -5,7 +5,16 @@ from fai_core.kinds.dev.code_host import CodeHost
 from fai_core.kinds.dev.code_review import CodeReview
 from fai_core.kinds.dev.issue_tracker import IssueTracker
 from fai_core.kinds.dev.release_target import ReleaseTarget
-from fai_core.kinds.frontend import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, supporting
+from fai_core.kinds.frontend import (
+    ConditionKind,
+    FileFormat,
+    Frontend,
+    FrontendCapability,
+    InstallKind,
+    McpConfig,
+    McpConfigBase,
+    supporting,
+)
 from fai_core.kinds.host.multiplexer import Multiplexer
 from fai_core.kinds.host.operating_system import OperatingSystem
 from fai_core.kinds.host.terminal import Terminal
@@ -25,6 +34,8 @@ __all__ = [
     "FrontendCapability",
     "InstallKind",
     "IssueTracker",
+    "McpConfig",
+    "McpConfigBase",
     "Model",
     "ModelAuthor",
     "ModelCapability",

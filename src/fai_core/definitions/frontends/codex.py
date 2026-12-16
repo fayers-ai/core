@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core import FileFormat, Frontend, InstallKind
+from fai_core import FileFormat, Frontend, InstallKind, McpConfig
 from fai_core.definitions.frontends.claude_code import CLAUDE_TOOL_NAMES, parse_claude_style_event
 
 if TYPE_CHECKING:
@@ -31,6 +31,8 @@ class Codex(Frontend):
         InstallKind.RULES: "",
         InstallKind.SKILLS: "skills",
     }
+
+    mcp_config = McpConfig("config.toml", FileFormat.TOML, ("mcp_servers",))
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.TOML})
 

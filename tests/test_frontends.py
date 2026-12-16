@@ -105,3 +105,21 @@ def test_a_frontend_supports_a_capability_or_an_install_kind() -> None:
 
 def test_supporting_keeps_the_frontends_that_support_a_feature() -> None:
     assert supporting([Opencode, Pi, Codex], FrontendCapability.ROLE_BUNDLES) == (Pi,)
+
+
+def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:
+    assert Pi.supports(FrontendCapability.MCP_SERVERS)
+
+
+def test_a_frontend_without_an_mcp_config_has_no_mcp_path() -> None:
+    class Bare(Frontend):
+        name = "bare"
+        base_path = ".bare"
+
+    assert not Bare.supports(FrontendCapability.MCP_SERVERS)
+    assert Bare.mcp_config_path(Path("/h"), {}) is None
+
+
+def test_mcp_config_path_follows_the_base_dir_override() -> None:
+    assert Pi.mcp_config_path(Path("/h"), {"PI_CODING_AGENT_DIR": "/x"}) == Path("/x/mcp.json")
+    assert ClaudeCode.mcp_config_path(Path("/h"), {"CLAUDE_CONFIG_DIR": "/x"}) == Path("/h/.claude.json")
