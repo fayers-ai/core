@@ -164,7 +164,7 @@ class Opencode(Frontend):
                 "stop_hook_active": bool(payload.get("stop_hook_active", False)),
                 "last_assistant_message": payload.get("last_assistant_message") or "",
             }
-        return build_event(envelope, hook, fields)
+        return build_event(envelope, hook, fields, raw=payload)
 
     @classmethod
     def base_dir_override(cls, home: Path, env: Mapping[str, str]) -> Path | None:

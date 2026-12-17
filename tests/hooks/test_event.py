@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from fai_core import Frontend, FrontendCapability, HookEvent, HookName
+from fai_core.definitions.frontends.pi import Pi
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -53,3 +54,28 @@ def test_frontend_without_parse_event_reports_no_hooks() -> None:
     assert not Silent.has(FrontendCapability.HOOKS)
     with pytest.raises(NotImplementedError):
         Silent().parse_event({})
+
+
+def test_event_keeps_the_raw_payload() -> None:
+    payload = {"hook_event_name": "tool_result", "tool_name": "bash", "herdsman_agent": "x"}
+    event = Pi().parse_event({**payload, "session_id": "s"})
+    assert event.raw["herdsman_agent"] == "x"
+    assert HookEvent(hook_name=HookName.STOP).raw == {}
+
+
+def test_raw_is_the_unchanged_frontend_payload() -> None:
+    from fai_core.definitions.frontends.antigravity import Antigravity
+    from fai_core.definitions.frontends.opencode import Opencode
+
+    anti = {"conversationId": "c", "workspacePaths": ["/w"], "toolCall": {"name": "x", "args": {}}}
+    assert Antigravity().parse_event(anti).raw == anti
+    code = {
+        "hook_event_name": "tool.execute.before",
+        "cwd": "/w",
+        "tool_name": "bash",
+        "tool_input": {"workdir": "sub"},
+    }
+    event = Opencode().parse_event(code)
+    assert event.raw == code
+    pi = {"hook_event_name": "agent_end", "session_name": "worker#0123abcd"}
+    assert Pi().parse_event(pi).raw == pi

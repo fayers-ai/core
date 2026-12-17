@@ -98,7 +98,7 @@ def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[
             "stop_hook_active": bool(payload.get("stop_hook_active", False)),
             "last_assistant_message": payload.get("last_assistant_message") or "",
         }
-    return build_event(payload, hook, fields)
+    return build_event(payload, hook, fields, raw=payload)
 
 
 class ClaudeCode(Frontend):

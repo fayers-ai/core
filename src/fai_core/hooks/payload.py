@@ -104,10 +104,18 @@ def envelope(payload: Mapping[str, Any], hook_name: HookName) -> dict[str, Any]:
     }
 
 
-def build_event(payload: Mapping[str, Any], hook_name: HookName, fields: Mapping[str, Any]) -> HookEvent:
+def build_event(
+    payload: Mapping[str, Any],
+    hook_name: HookName,
+    fields: Mapping[str, Any],
+    *,
+    raw: Mapping[str, Any],
+) -> HookEvent:
     """Build the event from the envelope and the hook's own fields.
+
+    `raw` is the payload exactly as the frontend sent it. `payload` may be reduced or rewritten.
 
     Returns:
         The event.
     """
-    return HookEvent(**envelope(payload, hook_name), fields=dict(fields))
+    return HookEvent(**envelope(payload, hook_name), fields=dict(fields), raw=dict(raw))

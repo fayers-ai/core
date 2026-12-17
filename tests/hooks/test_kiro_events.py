@@ -54,7 +54,7 @@ def test_shell_post_tool_use() -> None:
 
 def test_read_and_edit_parameters() -> None:
     read = parse(hook_event_name="preToolUse", tool_name="fs_read", tool_input={"operations": [{"path": "/w/R.md"}]})
-    assert read.fields["parameters"] == {"path": "/w/R.md"}
+    assert read.fields["parameters"] == {"operations": [{"path": "/w/R.md"}], "path": "/w/R.md"}
     empty = parse(hook_event_name="preToolUse", tool_name="read", tool_input={})
     assert empty.fields["parameters"] == {"path": None}
     edit = parse(
@@ -81,4 +81,19 @@ def test_prompt_start_and_stop_fields() -> None:
     assert parse(hook_event_name="stop", stop_hook_active=True, assistant_response="Done.").fields == {
         "stop_hook_active": True,
         "last_assistant_message": "Done.",
+    }
+
+
+def test_shell_and_read_keep_all_tool_input_keys() -> None:
+    shell = parse(hook_event_name="preToolUse", tool_name="shell", tool_input={"command": "ls", "summary": "List"})
+    read = parse(
+        hook_event_name="preToolUse",
+        tool_name="fs_read",
+        tool_input={"mode": "Line", "operations": [{"path": "/a"}]},
+    )
+    assert shell.fields["parameters"] == {"command": "ls", "summary": "List"}
+    assert read.fields["parameters"] == {
+        "mode": "Line",
+        "operations": [{"path": "/a"}],
+        "path": "/a",
     }
