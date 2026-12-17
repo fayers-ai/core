@@ -79,7 +79,7 @@
 | src/fai\_core/kinds/dev/release\_target.py                           |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                         |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                           |       31 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/enums.py                                |       29 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/enums.py                                |       31 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/frontend.py                             |       79 |        0 |    100% |           |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                             |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/multiplexer.py                              |        2 |        0 |    100% |           |
@@ -116,13 +116,13 @@
 | tests/terminals/test\_terminals.py                                   |       10 |        0 |    100% |           |
 | tests/test\_capabilities.py                                          |       51 |        1 |     98% |        71 |
 | tests/test\_discovery.py                                             |       74 |        0 |    100% |           |
-| tests/test\_frontends.py                                             |       84 |        0 |    100% |           |
+| tests/test\_frontends.py                                             |       86 |        0 |    100% |           |
 | tests/test\_import.py                                                |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                                 |       40 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                      |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                                   |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                            |        5 |        0 |    100% |           |
-| **TOTAL**                                                            | **1855** |   **21** | **99%** |           |
+| **TOTAL**                                                            | **1859** |   **21** | **99%** |           |
 
 
 ## Setup coverage badge
