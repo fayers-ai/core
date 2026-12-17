@@ -10,6 +10,13 @@
 | src/fai\_core/definitions/\_\_init\_\_.py                            |        1 |        0 |    100% |           |
 | src/fai\_core/definitions/\_moved.py                                 |       35 |        1 |     97% |        66 |
 | src/fai\_core/definitions/ai/\_\_init\_\_.py                         |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/\_\_init\_\_.py               |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/antigravity.py                |       48 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/claude\_code.py               |       56 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/codex.py                      |       14 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/kiro.py                       |       52 |        1 |     98% |        48 |
+| src/fai\_core/definitions/ai/frontends/opencode.py                   |      105 |        6 |     94% |54, 58, 66-67, 71, 83 |
+| src/fai\_core/definitions/ai/frontends/pi.py                         |       64 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/amazon\_bedrock.py     |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/anthropic.py           |        3 |        0 |    100% |           |
@@ -45,13 +52,6 @@
 | src/fai\_core/definitions/dev/code\_reviews/github.py                |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/dev/issue\_trackers/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/dev/issue\_trackers/github\_issues.py      |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/antigravity.py                   |       48 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/claude\_code.py                  |       56 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/codex.py                         |       14 |        0 |    100% |           |
-| src/fai\_core/definitions/frontends/kiro.py                          |       52 |        1 |     98% |        48 |
-| src/fai\_core/definitions/frontends/opencode.py                      |      105 |        6 |     94% |54, 58, 66-67, 71, 83 |
-| src/fai\_core/definitions/frontends/pi.py                            |       64 |        0 |    100% |           |
 | src/fai\_core/definitions/host/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/host/multiplexers/\_\_init\_\_.py          |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/host/multiplexers/herdr.py                 |        3 |        0 |    100% |           |
