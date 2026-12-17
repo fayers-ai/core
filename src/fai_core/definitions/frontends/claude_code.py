@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, McpConfigBase
+from fai_core import (
+    ConditionKind,
+    FaiTool,
+    FileFormat,
+    Frontend,
+    FrontendCapability,
+    InstallKind,
+    McpConfig,
+    McpConfigBase,
+)
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
@@ -106,7 +115,18 @@ class ClaudeCode(Frontend):
 
     name = "claude-code"
 
-    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.WORK_TOOL})
+    capabilities = frozenset({FrontendCapability.SUBAGENTS})
+
+    # The fai mod registers these tools.
+    tools = frozenset({
+        FaiTool.WORK,
+        FaiTool.ASKS,
+        FaiTool.FORK,
+        FaiTool.FORK_RESUME,
+        FaiTool.FORK_LIST,
+        FaiTool.COMPACT_NOW,
+        FaiTool.CONSULT,
+    })
 
     condition_kinds = frozenset({ConditionKind.PATH})
 

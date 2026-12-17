@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
+from fai_core import ConditionKind, FaiTool, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
@@ -69,10 +69,18 @@ class Pi(Frontend):
 
     name = "pi"
 
-    capabilities = frozenset({
-        FrontendCapability.SUBAGENTS,
-        FrontendCapability.ROLE_BUNDLES,
-        FrontendCapability.WORK_TOOL,
+    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.ROLE_BUNDLES})
+
+    tools = frozenset({
+        FaiTool.WORK,
+        FaiTool.ASKS,
+        FaiTool.FORK,
+        FaiTool.FORK_RESUME,
+        FaiTool.FORK_STEER,
+        FaiTool.FORK_LIST,
+        FaiTool.COMPACT_NOW,
+        FaiTool.CONSULT,
+        FaiTool.PROCESS,
     })
 
     condition_kinds = frozenset({
