@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/fayers-ai/core/compare/v0.4.0...v0.5.0) (2026-12-17)
+
+
+### Features
+
+* **frontend:** add the fai tools and Frontend.has_tool ([#88](https://github.com/fayers-ai/core/issues/88)) ([29f8ff8](https://github.com/fayers-ai/core/commit/29f8ff82cff5ab799bdd00f13d51ac5bfca14fb9))
+* **frontend:** add WORK_TOOL capability ([#86](https://github.com/fayers-ai/core/issues/86)) ([473a8f8](https://github.com/fayers-ai/core/commit/473a8f8759de0e7750c7a2c91c03e0ef041d9c41))
+* keep the raw payload and more fields in parsed hook events ([#85](https://github.com/fayers-ai/core/issues/85)) ([c25d0d7](https://github.com/fayers-ai/core/commit/c25d0d7419e87cf1c536f502e0161a971ea31654))
+
 ## [0.4.0](https://github.com/fayers-ai/core/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
