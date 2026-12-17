@@ -107,6 +107,10 @@ def test_supporting_keeps_the_frontends_that_support_a_feature() -> None:
     assert supporting([Opencode, Pi, Codex], FrontendCapability.ROLE_BUNDLES) == (Pi,)
 
 
+def test_pi_and_claude_code_support_the_work_tool() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.WORK_TOOL) == (Pi, ClaudeCode)
+
+
 def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:
     assert Pi.supports(FrontendCapability.MCP_SERVERS)
 

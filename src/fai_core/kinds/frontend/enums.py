@@ -51,3 +51,5 @@ class FrontendCapability(Capability):
     """The frontend loads a separate rule bundle per agent role."""
     MCP_SERVERS = "mcp-servers"
     """The frontend registers MCP servers in a config file."""
+    WORK_TOOL = "work-tool"
+    """The frontend gives the agent a `work` tool to track its asks."""

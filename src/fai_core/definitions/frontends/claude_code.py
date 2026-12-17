@@ -106,7 +106,7 @@ class ClaudeCode(Frontend):
 
     name = "claude-code"
 
-    capabilities = frozenset({FrontendCapability.SUBAGENTS})
+    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.WORK_TOOL})
 
     condition_kinds = frozenset({ConditionKind.PATH})
 
