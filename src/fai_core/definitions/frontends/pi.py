@@ -69,7 +69,11 @@ class Pi(Frontend):
 
     name = "pi"
 
-    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.ROLE_BUNDLES})
+    capabilities = frozenset({
+        FrontendCapability.SUBAGENTS,
+        FrontendCapability.ROLE_BUNDLES,
+        FrontendCapability.WORK_TOOL,
+    })
 
     condition_kinds = frozenset({
         ConditionKind.PATH,
