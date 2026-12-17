@@ -140,6 +140,7 @@ class Pi(Frontend):
                 fields["context_tokens"] = payload.get("context_tokens")
                 changed = payload.get("changed_paths")
                 fields["changed_paths"] = list(changed) if isinstance(changed, (list, tuple)) else []
+                fields["changed_paths_skipped"] = bool(payload.get("changed_paths_skipped", False))
         elif hook is HookName.TASK_START:
             source = str(payload.get("source") or "")
             fields = {"source": "resume" if source in _RESUMING_REASONS else source}
@@ -160,6 +161,6 @@ class Pi(Frontend):
                 "last_assistant_message": payload.get("last_assistant_message") or "",
             }
         match = _SUBAGENT_SESSION_NAME.fullmatch(str(payload.get("session_name") or ""))
-        return build_event({**payload, **match.groupdict()} if match else payload, hook, fields)
+        return build_event({**payload, **match.groupdict()} if match else payload, hook, fields, raw=payload)
 
     # pylint: enable=duplicate-code

@@ -66,3 +66,8 @@ def test_post_tool_use_result() -> None:
 def test_unknown_event_is_rejected() -> None:
     with pytest.raises(ValueError, match="unsupported"):
         parse(hook_event_name="nope")
+
+
+def test_post_tool_use_carries_changed_paths_skipped() -> None:
+    event = parse(hook_event_name="tool_result", tool_name="bash", changed_paths_skipped=True)
+    assert event.fields["changed_paths_skipped"] is True

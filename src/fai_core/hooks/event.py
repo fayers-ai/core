@@ -44,6 +44,8 @@ class HookEvent:
     context_anchors: tuple[str, ...] | None = None
     fields: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
     """Data specific to this hook, such as the tool name and input."""
+    raw: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
+    """The payload as the frontend sent it, for data only that frontend carries."""
 
     @property
     def state_key(self) -> str:

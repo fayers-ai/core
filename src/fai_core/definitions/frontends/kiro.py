@@ -39,12 +39,12 @@ def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> di
     if tool == "read":
         operations = tool_input.get("operations")
         first = operations[0] if isinstance(operations, list) and operations else None
-        return {"path": first.get("path") if isinstance(first, dict) else None}
+        return {**tool_input, "path": first.get("path") if isinstance(first, dict) else None}
     if tool == "edit":
         diff = edit_diff(tool_input, old_key="oldStr", new_keys=("newStr", "content"))
         return {"path": tool_input.get("path"), **({"diff": diff} if diff else {})}
     if tool == "shell":
-        return {"command": tool_input.get("command", "")}
+        return {**tool_input, "command": tool_input.get("command", "")}
     return tool_input
 
 
@@ -104,4 +104,4 @@ class Kiro(Frontend):
                 "stop_hook_active": bool(payload.get("stop_hook_active", False)),
                 "last_assistant_message": payload.get("assistant_response") or "",
             }
-        return build_event(payload, hook, fields)
+        return build_event(payload, hook, fields, raw=payload)

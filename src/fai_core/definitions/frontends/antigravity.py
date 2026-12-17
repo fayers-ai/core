@@ -105,4 +105,4 @@ class Antigravity(Frontend):
                 fields["success"] = not error
                 fields["result"] = str(error) or None
                 fields["execution_time_ms"] = 0
-        return replace(build_event(envelope, hook, fields), workspace_roots=roots)
+        return replace(build_event(envelope, hook, fields, raw=payload), workspace_roots=roots)
