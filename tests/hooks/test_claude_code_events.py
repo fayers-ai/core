@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core.definitions.frontends.claude_code import ClaudeCode
+from fai_core.definitions.ai.frontends.claude_code import ClaudeCode
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.kinds.frontend.enums import FrontendCapability
 

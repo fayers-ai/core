@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core.definitions.frontends.pi import Pi
+from fai_core.definitions.ai.frontends.pi import Pi
 from fai_core.hooks.event import HookEvent, HookName
 
 ENVELOPE = {"session_id": "s1", "cwd": "/w", "transcript_path": "/t.jsonl"}
