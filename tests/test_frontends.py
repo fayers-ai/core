@@ -1,8 +1,6 @@
 from pathlib import Path
 from typing import ClassVar
 
-import pytest
-
 from fai_core import (
     FaiTool,
     FileFormat,
@@ -12,6 +10,12 @@ from fai_core import (
     discover,
     supporting,
 )
+from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.fork import Fork
+from fai_core.definitions.ai.fai_tools.fork_list import ForkList
+from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
+from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
+from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.definitions.ai.frontends.antigravity import Antigravity
 from fai_core.definitions.ai.frontends.claude_code import ClaudeCode
 from fai_core.definitions.ai.frontends.codex import Codex
@@ -111,19 +115,27 @@ def test_supporting_keeps_the_frontends_that_support_a_feature() -> None:
 
 
 def test_a_frontend_has_the_fai_tools_it_declares() -> None:
-    assert Pi.has_tool("work")
-    assert ClaudeCode.has_tool(FaiTool.WORK)
-    assert not Codex.has_tool("work")
+    assert Pi.has_tool(Work)
+    assert ClaudeCode.has_tool(Work)
+    assert not Codex.has_tool(Work)
 
 
-def test_only_pi_has_the_process_and_fork_steer_tools() -> None:
-    assert [f for f in (Opencode, Pi, Codex, ClaudeCode) if f.has_tool("process")] == [Pi]
-    assert [f for f in (Opencode, Pi, Codex, ClaudeCode) if f.has_tool("fork_steer")] == [Pi]
+def test_only_pi_has_the_fork_steer_tool() -> None:
+    assert [f for f in (Opencode, Pi, Codex, ClaudeCode) if f.has_tool(ForkSteer)] == [Pi]
 
 
-def test_an_unknown_fai_tool_raises() -> None:
-    with pytest.raises(ValueError, match="no_such_tool"):
-        Pi.has_tool("no_such_tool")
+def test_discover_returns_the_fai_tools() -> None:
+    tools = {d for d in discover() if issubclass(d, FaiTool)}
+
+    assert tools == {Asks, Fork, ForkList, ForkResume, ForkSteer, Work}
+
+
+def test_a_fai_tool_is_named_after_its_class_in_snake_case() -> None:
+    assert ForkResume.name == f"{Fork.name}_resume"
+
+
+def test_pi_and_claude_code_support_background_processes() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.BACKGROUND_PROCESSES) == (Pi, ClaudeCode)
 
 
 def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:

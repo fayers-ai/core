@@ -5,7 +5,13 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FaiTool, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
+from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
+from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.fork import Fork
+from fai_core.definitions.ai.fai_tools.fork_list import ForkList
+from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
+from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
+from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 
@@ -33,8 +39,8 @@ _TOOL_NAMES = {
     "write": "write",
     "Agent": "spawn_agent",
     "SubagentWorkflow": "spawn_agent",
-    "fork": "spawn_agent",
-    "fork_resume": "spawn_agent",
+    Fork.name: "spawn_agent",
+    ForkResume.name: "spawn_agent",
     "plan_mode_complete": "plan_mode_respond",
     "fetch_content": "web_fetch",
     "get_search_content": "web_fetch",
@@ -48,8 +54,8 @@ _TOOL_NAMES = {
 _MCP_PREFIX = "mcp__"
 # pi-subagents names a child session `<agent type>#<first 8 hex chars of its agent id>`.
 _SUBAGENT_SESSION_NAME = re.compile(r"(?P<agent_type>.+)#(?P<agent_id>[0-9a-f]{8})")
-# pi session_start reasons that continue an existing conversation.
-_RESUMING_REASONS = frozenset({"reload", "fork"})
+# pi session_start reasons that keep their own name as the task start source. Any other reason continues a conversation.
+_OWN_SOURCES = frozenset({"startup", "new", "resume"})
 
 
 def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> dict[str, Any]:
@@ -69,19 +75,13 @@ class Pi(Frontend):
 
     name = "pi"
 
-    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.ROLE_BUNDLES})
-
-    tools = frozenset({
-        FaiTool.WORK,
-        FaiTool.ASKS,
-        FaiTool.FORK,
-        FaiTool.FORK_RESUME,
-        FaiTool.FORK_STEER,
-        FaiTool.FORK_LIST,
-        FaiTool.COMPACT_NOW,
-        FaiTool.CONSULT,
-        FaiTool.PROCESS,
+    capabilities = frozenset({
+        FrontendCapability.SUBAGENTS,
+        FrontendCapability.ROLE_BUNDLES,
+        FrontendCapability.BACKGROUND_PROCESSES,
     })
+
+    tools = frozenset({Work, Asks, Fork, ForkResume, ForkSteer, ForkList})
 
     condition_kinds = frozenset({
         ConditionKind.PATH,
@@ -143,7 +143,7 @@ class Pi(Frontend):
                 fields["changed_paths_skipped"] = bool(payload.get("changed_paths_skipped", False))
         elif hook is HookName.TASK_START:
             source = str(payload.get("source") or "")
-            fields = {"source": "resume" if source in _RESUMING_REASONS else source}
+            fields = {"source": source if not source or source in _OWN_SOURCES else "resume"}
         elif hook is HookName.USER_PROMPT_SUBMIT:
             fields = {
                 "user_message": payload.get("prompt") or "",

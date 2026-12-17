@@ -8,13 +8,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
 from fai_core.definition import Definition
-from fai_core.kinds.frontend.enums import FaiTool, FrontendCapability
+from fai_core.kinds.frontend.enums import FrontendCapability
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
     from fai_core.hooks.event import HookEvent
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
+    from fai_core.kinds.frontend.fai_tool import FaiTool
 
 
 def expand_home(home: Path, value: str) -> Path:
@@ -67,10 +68,9 @@ class Frontend(Definition):
     formats: ClassVar[frozenset[FileFormat]] = frozenset()
     """File formats the frontend reads."""
     mcp_config: ClassVar[McpConfig | None] = None
-
-    tools: ClassVar[frozenset[FaiTool]] = frozenset()
-    """The fai tools the frontend gives the agent."""
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
+    tools: ClassVar[frozenset[type[FaiTool]]] = frozenset()
+    """The fai tools the frontend gives the agent."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -86,13 +86,9 @@ class Frontend(Definition):
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
 
     @classmethod
-    def has_tool(cls, tool: FaiTool | str) -> bool:
-        """Return whether the frontend gives the agent `tool`.
-
-        Raises:
-            ValueError: `tool` names no fai tool.
-        """
-        return FaiTool(tool) in cls.tools
+    def has_tool(cls, tool: type[FaiTool]) -> bool:
+        """Return whether the frontend gives the agent `tool`."""
+        return tool in cls.tools
 
     @classmethod
     def supports(cls, feature: FrontendCapability | InstallKind) -> bool:
