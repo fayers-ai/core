@@ -7,6 +7,7 @@ from fai_core.kinds.dev.issue_tracker import IssueTracker
 from fai_core.kinds.dev.release_target import ReleaseTarget
 from fai_core.kinds.frontend import (
     ConditionKind,
+    FaiTool,
     FileFormat,
     Frontend,
     FrontendCapability,
@@ -29,6 +30,7 @@ __all__ = [
     "CodeHost",
     "CodeReview",
     "ConditionKind",
+    "FaiTool",
     "FileFormat",
     "Frontend",
     "FrontendCapability",
