@@ -5,8 +5,13 @@
 
 ### Features
 
-* **dev:** add typed code host names ([#101](https://github.com/fayers-ai/core/issues/101)) ([696db54](https://github.com/fayers-ai/core/commit/696db548126f2f03d1f575a024ea235fc356b89b))
-* **frontend:** add a code mode capability ([#103](https://github.com/fayers-ai/core/issues/103)) ([b1240f5](https://github.com/fayers-ai/core/commit/b1240f5cb18a795bfcaf962d75efe96cabd3e4d4))
+#### dev
+
+* add typed code host names ([#101](https://github.com/fayers-ai/core/issues/101)) ([696db54](https://github.com/fayers-ai/core/commit/696db548126f2f03d1f575a024ea235fc356b89b))
+
+#### frontend
+
+* add a code mode capability ([#103](https://github.com/fayers-ai/core/issues/103)) ([b1240f5](https://github.com/fayers-ai/core/commit/b1240f5cb18a795bfcaf962d75efe96cabd3e4d4))
 
 ## [0.6.0](https://github.com/fayers-ai/core/compare/v0.5.0...v0.6.0) (2026-12-18)
 
