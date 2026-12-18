@@ -80,7 +80,7 @@
 | src/fai\_core/kinds/\_\_init\_\_.py                                  |       15 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/\_\_init\_\_.py                              |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/ci.py                                        |        2 |        0 |    100% |           |
-| src/fai\_core/kinds/dev/code\_host.py                                |       21 |        0 |    100% |           |
+| src/fai\_core/kinds/dev/code\_host.py                                |       26 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/code\_review.py                              |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/issue\_tracker.py                            |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/release\_target.py                           |        2 |        0 |    100% |           |
@@ -104,7 +104,7 @@
 | src/fai\_core/text/kebab.py                                          |        3 |        0 |    100% |           |
 | src/fai\_core/tool\_paths.py                                         |       26 |        0 |    100% |           |
 | tests/ci/test\_ci.py                                                 |        5 |        0 |    100% |           |
-| tests/code\_hosts/test\_code\_hosts.py                               |       31 |        0 |    100% |           |
+| tests/code\_hosts/test\_code\_hosts.py                               |       34 |        0 |    100% |           |
 | tests/code\_review/test\_code\_reviews.py                            |       10 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                                   |       18 |        0 |    100% |           |
 | tests/hooks/test\_antigravity\_events.py                             |       42 |        0 |    100% |           |
@@ -130,7 +130,7 @@
 | tests/test\_model\_providers.py                                      |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                                   |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                            |        5 |        0 |    100% |           |
-| **TOTAL**                                                            | **2026** |   **19** | **99%** |           |
+| **TOTAL**                                                            | **2034** |   **19** | **99%** |           |
 
 
 ## Setup coverage badge
