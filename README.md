@@ -7,7 +7,8 @@
 | src/fai\_core/\_\_init\_\_.py                                        |        7 |        0 |    100% |           |
 | src/fai\_core/capability.py                                          |       18 |        0 |    100% |           |
 | src/fai\_core/definition.py                                          |       15 |        0 |    100% |           |
-| src/fai\_core/definitions/\_\_init\_\_.py                            |        0 |        0 |    100% |           |
+| src/fai\_core/definitions/\_\_init\_\_.py                            |        1 |        0 |    100% |           |
+| src/fai\_core/definitions/\_moved.py                                 |       35 |        1 |     97% |        66 |
 | src/fai\_core/definitions/ai/\_\_init\_\_.py                         |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/fai\_tools/\_\_init\_\_.py              |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/fai\_tools/asks.py                      |        2 |        0 |    100% |           |
@@ -114,6 +115,7 @@
 | tests/hooks/test\_opencode\_events.py                                |       41 |        0 |    100% |           |
 | tests/hooks/test\_pi\_events.py                                      |       42 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                       |       10 |        0 |    100% |           |
+| tests/legacy/test\_imports.py                                        |        9 |        0 |    100% |           |
 | tests/llm/test\_models.py                                            |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                             |       10 |        0 |    100% |           |
 | tests/notifiers/test\_herdr.py                                       |       10 |        0 |    100% |           |
@@ -128,7 +130,7 @@
 | tests/test\_model\_providers.py                                      |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                                   |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                            |        5 |        0 |    100% |           |
-| **TOTAL**                                                            | **1899** |   **18** | **99%** |           |
+| **TOTAL**                                                            | **1944** |   **19** | **99%** |           |
 
 
 ## Setup coverage badge
