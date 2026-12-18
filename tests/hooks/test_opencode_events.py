@@ -75,3 +75,9 @@ def test_mcp_and_post_tool() -> None:
 def test_unknown_hook_raises() -> None:
     with pytest.raises(ValueError, match="unsupported"):
         parse(hook_event_name="Nope")
+
+
+def test_pre_compact_counters() -> None:
+    event = parse(hook_event_name="session.compaction", conversationLength=3, estimatedTokens=9)
+    assert event.fields == {"conversation_length": 3, "estimated_tokens": 9}
+    assert parse(hook_event_name="session.compaction").fields == {"conversation_length": 0, "estimated_tokens": 0}

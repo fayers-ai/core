@@ -65,6 +65,21 @@ def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> di
     return tool_input
 
 
+_WITHHELD_MARKER = "without delivering a report through SubagentHandback"
+_ORPHANED_MARKER = "the agent that spawned you is no longer running"
+
+
+def _withheld_report_agent_id(response: Mapping[str, Any]) -> str:
+    agent_id, content = response.get("agentId"), response.get("content")
+    if not isinstance(agent_id, str) or not isinstance(content, list):
+        return ""
+    withheld = any(
+        isinstance(block, dict) and isinstance(block.get("text"), str) and _WITHHELD_MARKER in block["text"]
+        for block in content
+    )
+    return agent_id if withheld else ""
+
+
 def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[str, str]) -> HookEvent:
     """Turn a hook payload in Claude Code's shape into an event.
 
@@ -94,8 +109,12 @@ def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[
             fields["success"] = bool(response.get("success", True))
             fields["result"] = result if result is None or isinstance(result, str) else str(result)
             fields["execution_time_ms"] = payload.get("duration_ms") or 0
+            fields["withheld_report_agent_id"] = _withheld_report_agent_id(response)
+            fields["orphaned_handback"] = raw_tool == "SubagentHandback" and _ORPHANED_MARKER in str(
+                response.get("message", "")
+            )
     elif hook is HookName.TASK_START:
-        fields = {"source": payload.get("source") or ""}
+        fields = {"task": payload.get("task") or "", "source": payload.get("source") or ""}
     elif hook is HookName.USER_PROMPT_SUBMIT:
         fields = {"user_message": payload.get("prompt") or ""}
     elif hook in {HookName.STOP, HookName.SUBAGENT_STOP}:

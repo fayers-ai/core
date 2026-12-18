@@ -75,3 +75,23 @@ def test_prompt_and_stop() -> None:
 def test_unknown_hook_name_is_rejected() -> None:
     with pytest.raises(ValueError, match="Nope"):
         parse(hook_event_name="Nope")
+
+
+def test_withheld_report_agent_id() -> None:
+    response = {"agentId": "ag1", "content": [{"text": "ended without delivering a report through SubagentHandback"}]}
+    event = parse(hook_event_name="PostToolUse", tool_name="Agent", tool_input={}, tool_response=response)
+    assert event.fields["withheld_report_agent_id"] == "ag1"
+    plain = parse(hook_event_name="PostToolUse", tool_name="Agent", tool_input={}, tool_response={"agentId": "ag1"})
+    assert plain.fields["withheld_report_agent_id"] == ""
+
+
+def test_orphaned_handback() -> None:
+    response = {"message": "the agent that spawned you is no longer running"}
+    event = parse(hook_event_name="PostToolUse", tool_name="SubagentHandback", tool_input={}, tool_response=response)
+    assert event.fields["orphaned_handback"] is True
+    other = parse(hook_event_name="PostToolUse", tool_name="Bash", tool_input={}, tool_response=response)
+    assert other.fields["orphaned_handback"] is False
+
+
+def test_task_start_task() -> None:
+    assert parse(hook_event_name="SessionStart", task="t").fields["task"] == "t"

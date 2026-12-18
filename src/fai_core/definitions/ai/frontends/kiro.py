@@ -67,6 +67,8 @@ class Kiro(Frontend):
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
+    session_env_keys = ("KIRO_SESSION_ID",)
+
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Kiro hook payload into an event.
 
@@ -96,7 +98,7 @@ class Kiro(Frontend):
                 fields["result"] = result if result is None or isinstance(result, str) else str(result)
                 fields["execution_time_ms"] = payload.get("duration_ms") or 0
         elif hook is HookName.TASK_START:
-            fields = {"source": payload.get("source") or ""}
+            fields = {"task": payload.get("task") or "", "source": payload.get("source") or ""}
         elif hook is HookName.USER_PROMPT_SUBMIT:
             fields = {"user_message": payload.get("prompt") or ""}
         elif hook is HookName.STOP:
