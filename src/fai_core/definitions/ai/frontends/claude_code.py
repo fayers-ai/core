@@ -136,6 +136,7 @@ class ClaudeCode(Frontend):
         FrontendCapability.DEFERRED_TOOL_LOADING,
         FrontendCapability.AGENT_MESSAGING,
         FrontendCapability.BACKGROUND_SESSIONS,
+        FrontendCapability.CODE_MODE,
     })
 
     # The fai mod registers these tools.
