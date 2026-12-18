@@ -61,3 +61,9 @@ class FrontendCapability(Capability):
     """The frontend can send a message to another named agent session."""
     BACKGROUND_SESSIONS = "background-sessions"
     """The frontend runs unattended background sessions that get a job directory."""
+    CODE_MODE = "code-mode"
+    """The frontend has an opt-in Code Mode.
+
+    Tools run from a `REPL` script.
+    The main session waits with a `Poll` tool that ends before the prompt cache expires.
+    """
