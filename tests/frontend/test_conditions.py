@@ -31,6 +31,8 @@ def test_parse_rejects_invalid(text: str) -> None:
 def test_new_frontend_needs_no_edit_to_conditions() -> None:
     class Fresh(Frontend):
         name = "fresh"
+        display_name = "Fresh"
+        rules_label = "rules"
         condition_kinds = frozenset({ConditionKind.ENV, ConditionKind.UI_NONE})
 
     assert Fresh.has(FrontendCapability.CONDITIONAL_LOADING)

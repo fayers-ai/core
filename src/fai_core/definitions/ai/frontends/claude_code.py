@@ -4,8 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, McpConfigBase
+from fai_core import (
+    ConditionKind,
+    FileFormat,
+    Frontend,
+    FrontendCapability,
+    InstallKind,
+    McpConfig,
+    McpConfigBase,
+    ToolRole,
+)
 from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
 from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
@@ -129,6 +139,8 @@ class ClaudeCode(Frontend):
     """The claude-code frontend."""
 
     name = "claude-code"
+    display_name = "Claude Code"
+    rules_label = "rules"
 
     capabilities = frozenset({
         FrontendCapability.SUBAGENTS,
@@ -137,10 +149,27 @@ class ClaudeCode(Frontend):
         FrontendCapability.AGENT_MESSAGING,
         FrontendCapability.BACKGROUND_SESSIONS,
         FrontendCapability.CODE_MODE,
+        FrontendCapability.TASK_LIST,
+        FrontendCapability.PLAN_MODE,
     })
 
+    code_mode_env = "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"
+
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {
+        ToolRole.SHELL: "Bash",
+        ToolRole.READ: "Read",
+        ToolRole.EDIT: "Edit",
+        ToolRole.WRITE: "Write",
+        ToolRole.SEARCH: "Grep",
+        ToolRole.FIND: "Glob",
+        ToolRole.SPAWN_AGENT: "Agent",
+        ToolRole.ASK_QUESTION: "AskUserQuestion",
+        ToolRole.WORKFLOW: "Workflow",
+    }
+    workflow_script_arg = "script"
+
     # The fai mod registers these tools.
-    tools = frozenset({Work, Asks, Fork, ForkResume, ForkList})
+    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList})
 
     condition_kinds = frozenset({ConditionKind.PATH})
 

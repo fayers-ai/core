@@ -22,6 +22,8 @@ if TYPE_CHECKING:
 
 class Declared(Frontend):
     name = "declared"
+    display_name = "Declared"
+    rules_label = "rules"
     capabilities = frozenset({FrontendCapability.SUBAGENTS})
 
 
@@ -32,6 +34,7 @@ def test_definition_has_its_declared_capabilities() -> None:
 
 class Extended(Declared):
     name = "extended"
+    display_name = "Extended"
     capabilities = frozenset({FrontendCapability.HOOKS})
 
 
@@ -46,6 +49,8 @@ from fai_core import Frontend
 
 class FreeText(Frontend):
     name = "free-text"
+    display_name = "Free text"
+    rules_label = "rules"
     capabilities = frozenset({"subagents"})
 """
 
@@ -61,11 +66,15 @@ def test_free_text_capability_is_rejected() -> None:
 
         class FreeText(Frontend):
             name = "free-text"
+            display_name = "Free text"
+            rules_label = "rules"
             capabilities = frozenset({"subagents"})  # type: ignore[arg-type]
 
 
 class WithHooks(Frontend):
     name = "with-hooks"
+    display_name = "With hooks"
+    rules_label = "rules"
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         return HookEvent(hook_name=HookName.STOP)
@@ -77,6 +86,8 @@ def test_frontend_that_parses_events_has_hooks() -> None:
 
 class PathScoped(Frontend):
     name = "path-scoped"
+    display_name = "Path scoped"
+    rules_label = "rules"
     condition_kinds = frozenset({ConditionKind.PATH})
 
 
@@ -90,6 +101,8 @@ def test_capability_of_another_kind_is_rejected() -> None:
 
         class WrongKind(Frontend):
             name = "wrong-kind"
+            display_name = "Wrong kind"
+            rules_label = "rules"
             capabilities = frozenset({ModelCapability.THINKING})
 
     with pytest.raises(TypeError, match="hooks"):

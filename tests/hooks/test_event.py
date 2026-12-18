@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 
 class Parsing(Frontend):
     name = "parsing"
+    display_name = "Parsing"
+    rules_label = "rules"
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         return HookEvent(hook_name=HookName.STOP, task_id=str(payload["session_id"]))
@@ -21,6 +23,8 @@ class Parsing(Frontend):
 
 class Silent(Frontend):
     name = "silent"
+    display_name = "Silent"
+    rules_label = "rules"
 
 
 def test_event_defaults() -> None:
