@@ -144,7 +144,10 @@ class Pi(Frontend):
                 fields["changed_paths_skipped"] = bool(payload.get("changed_paths_skipped", False))
         elif hook is HookName.TASK_START:
             source = str(payload.get("source") or "")
-            fields = {"source": source if not source or source in _OWN_SOURCES else "resume"}
+            fields = {
+                "task": payload.get("task") or "",
+                "source": source if not source or source in _OWN_SOURCES else "resume",
+            }
         elif hook is HookName.USER_PROMPT_SUBMIT:
             fields = {
                 "user_message": payload.get("prompt") or "",

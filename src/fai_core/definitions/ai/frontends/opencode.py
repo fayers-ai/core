@@ -156,7 +156,12 @@ class Opencode(Frontend):
             if hook is HookName.POST_TOOL_USE:
                 fields |= _post_fields(payload)
         elif hook is HookName.TASK_START:
-            fields = {"source": payload.get("source") or ""}
+            fields = {"task": payload.get("task") or "", "source": payload.get("source") or ""}
+        elif hook is HookName.PRE_COMPACT:
+            fields = {
+                "conversation_length": payload.get("conversationLength") or 0,
+                "estimated_tokens": payload.get("estimatedTokens") or 0,
+            }
         elif hook is HookName.USER_PROMPT_SUBMIT:
             fields = {"user_message": payload.get("prompt") or ""}
         elif hook is HookName.STOP:

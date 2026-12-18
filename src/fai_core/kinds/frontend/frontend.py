@@ -70,6 +70,8 @@ class Frontend(Definition):
     mcp_config: ClassVar[McpConfig | None] = None
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
     tools: ClassVar[frozenset[type[FaiTool]]] = frozenset()
+    session_env_keys: ClassVar[tuple[str, ...]] = ()
+    """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
     """The fai tools the frontend gives the agent."""
 
     def __init_subclass__(cls) -> None:

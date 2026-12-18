@@ -77,7 +77,7 @@ def test_mcp_tool() -> None:
 
 def test_prompt_start_and_stop_fields() -> None:
     assert parse(hook_event_name="userPromptSubmit", prompt="hi").fields == {"user_message": "hi"}
-    assert parse(hook_event_name="agentSpawn", source="startup").fields == {"source": "startup"}
+    assert parse(hook_event_name="agentSpawn", source="startup").fields == {"task": "", "source": "startup"}
     assert parse(hook_event_name="stop", stop_hook_active=True, assistant_response="Done.").fields == {
         "stop_hook_active": True,
         "last_assistant_message": "Done.",
