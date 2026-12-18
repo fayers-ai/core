@@ -86,7 +86,7 @@
 | src/fai\_core/kinds/dev/release\_target.py                           |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/\_\_init\_\_.py                         |        4 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                           |       31 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/enums.py                                |       39 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/enums.py                                |       41 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/fai\_tool.py                            |        6 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/frontend.py                             |       86 |        0 |    100% |           |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                             |        0 |        0 |    100% |           |
@@ -130,7 +130,7 @@
 | tests/test\_model\_providers.py                                      |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                                   |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                            |        5 |        0 |    100% |           |
-| **TOTAL**                                                            | **2034** |   **19** | **99%** |           |
+| **TOTAL**                                                            | **2036** |   **19** | **99%** |           |
 
 
 ## Setup coverage badge
