@@ -130,7 +130,13 @@ class ClaudeCode(Frontend):
 
     name = "claude-code"
 
-    capabilities = frozenset({FrontendCapability.SUBAGENTS, FrontendCapability.BACKGROUND_PROCESSES})
+    capabilities = frozenset({
+        FrontendCapability.SUBAGENTS,
+        FrontendCapability.BACKGROUND_PROCESSES,
+        FrontendCapability.DEFERRED_TOOL_LOADING,
+        FrontendCapability.AGENT_MESSAGING,
+        FrontendCapability.BACKGROUND_SESSIONS,
+    })
 
     # The fai mod registers these tools.
     tools = frozenset({Work, Asks, Fork, ForkResume, ForkList})

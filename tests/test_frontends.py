@@ -142,6 +142,18 @@ def test_only_pi_supports_the_process_tool() -> None:
     assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.PROCESS_TOOL) == (Pi,)
 
 
+def test_only_claude_code_supports_deferred_tool_loading() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.DEFERRED_TOOL_LOADING) == (ClaudeCode,)
+
+
+def test_only_claude_code_supports_agent_messaging() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.AGENT_MESSAGING) == (ClaudeCode,)
+
+
+def test_only_claude_code_supports_background_sessions() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.BACKGROUND_SESSIONS) == (ClaudeCode,)
+
+
 def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:
     assert Pi.supports(FrontendCapability.MCP_SERVERS)
 
