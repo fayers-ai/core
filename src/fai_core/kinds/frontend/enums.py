@@ -41,6 +41,31 @@ class FileFormat(StrEnum):
     TOML = "toml"
 
 
+class ToolRole(StrEnum):
+    """The job a native tool of a frontend does."""
+
+    SHELL = "shell"
+    READ = "read"
+    EDIT = "edit"
+    WRITE = "write"
+    SEARCH = "search"
+    FIND = "find"
+    SPAWN_AGENT = "spawn-agent"
+    ASK_QUESTION = "ask-question"
+    WORKFLOW = "workflow"
+
+
+class ForkParam(StrEnum):
+    """An option a frontend accepts when it starts a delegate."""
+
+    AGENT = "agent"
+    MODEL = "model"
+    BRANCH = "branch"
+    BASE = "base"
+    TARGET = "target"
+    FROM = "from"
+
+
 class FrontendCapability(Capability):
     """One user-visible behaviour a frontend supports."""
 
@@ -62,8 +87,10 @@ class FrontendCapability(Capability):
     BACKGROUND_SESSIONS = "background-sessions"
     """The frontend runs unattended background sessions that get a job directory."""
     CODE_MODE = "code-mode"
-    """The frontend has an opt-in Code Mode.
-
-    Tools run from a `REPL` script.
-    The main session waits with a `Poll` tool that ends before the prompt cache expires.
-    """
+    """The frontend has a code mode: tools run from a script the model writes, not one tool call at a time."""
+    TASK_LIST = "task-list"
+    """The frontend has a shared task list that teammates claim from."""
+    PLAN_MODE = "plan-mode"
+    """The frontend has a read-only planning mode that the user leaves by approving a plan."""
+    CROSS_PROVIDER_DELEGATES = "cross-provider-delegates"
+    """A delegate can run on another provider's model."""
