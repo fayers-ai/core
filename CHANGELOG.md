@@ -5,12 +5,23 @@
 
 ### Features
 
-* **ci:** add the retired commit scopes file ([#99](https://github.com/fayers-ai/core/issues/99)) ([c65d7a6](https://github.com/fayers-ai/core/commit/c65d7a671ffd1af84b008911be7db480d2237bad))
-* **dev:** add hostnames, API URL and URL helpers to the code host kind ([#98](https://github.com/fayers-ai/core/issues/98)) ([d3f8ee8](https://github.com/fayers-ai/core/commit/d3f8ee883cd73074de5ced915bef76127d2b3864))
-* **frontend:** add a process tool capability ([#94](https://github.com/fayers-ai/core/issues/94)) ([918612c](https://github.com/fayers-ai/core/commit/918612c968f0b3e3826e28ee103efd0c7cf16a27))
-* **frontend:** add deferred tool loading, agent messaging and background sessions capabilities ([#100](https://github.com/fayers-ai/core/issues/100)) ([f27ea27](https://github.com/fayers-ai/core/commit/f27ea2705583648af3841266147a0fb3b775359e))
-* **frontend:** make the fai tools typed definitions ([#91](https://github.com/fayers-ai/core/issues/91)) ([0cbdfd6](https://github.com/fayers-ai/core/commit/0cbdfd6782661d72e87017919fbb86890421e695))
-* **hooks:** add the remaining hook fields and the Kiro session env key ([#97](https://github.com/fayers-ai/core/issues/97)) ([4a15e1d](https://github.com/fayers-ai/core/commit/4a15e1d9a2365494397da1bad93cc4de4957af7f))
+#### ci
+
+* add the retired commit scopes file ([#99](https://github.com/fayers-ai/core/issues/99)) ([c65d7a6](https://github.com/fayers-ai/core/commit/c65d7a671ffd1af84b008911be7db480d2237bad))
+
+#### dev
+
+* add hostnames, API URL and URL helpers to the code host kind ([#98](https://github.com/fayers-ai/core/issues/98)) ([d3f8ee8](https://github.com/fayers-ai/core/commit/d3f8ee883cd73074de5ced915bef76127d2b3864))
+
+#### frontend
+
+* add a process tool capability ([#94](https://github.com/fayers-ai/core/issues/94)) ([918612c](https://github.com/fayers-ai/core/commit/918612c968f0b3e3826e28ee103efd0c7cf16a27))
+* add deferred tool loading, agent messaging and background sessions capabilities ([#100](https://github.com/fayers-ai/core/issues/100)) ([f27ea27](https://github.com/fayers-ai/core/commit/f27ea2705583648af3841266147a0fb3b775359e))
+* make the fai tools typed definitions ([#91](https://github.com/fayers-ai/core/issues/91)) ([0cbdfd6](https://github.com/fayers-ai/core/commit/0cbdfd6782661d72e87017919fbb86890421e695))
+
+#### hooks
+
+* add the remaining hook fields and the Kiro session env key ([#97](https://github.com/fayers-ai/core/issues/97)) ([4a15e1d](https://github.com/fayers-ai/core/commit/4a15e1d9a2365494397da1bad93cc4de4957af7f))
 
 
 ### Bug Fixes
