@@ -138,6 +138,10 @@ def test_pi_and_claude_code_support_background_processes() -> None:
     assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.BACKGROUND_PROCESSES) == (Pi, ClaudeCode)
 
 
+def test_only_pi_supports_the_process_tool() -> None:
+    assert supporting([Opencode, Pi, Codex, ClaudeCode], FrontendCapability.PROCESS_TOOL) == (Pi,)
+
+
 def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:
     assert Pi.supports(FrontendCapability.MCP_SERVERS)
 

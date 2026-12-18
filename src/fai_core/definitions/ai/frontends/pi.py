@@ -79,6 +79,7 @@ class Pi(Frontend):
         FrontendCapability.SUBAGENTS,
         FrontendCapability.ROLE_BUNDLES,
         FrontendCapability.BACKGROUND_PROCESSES,
+        FrontendCapability.PROCESS_TOOL,
     })
 
     tools = frozenset({Work, Asks, Fork, ForkResume, ForkSteer, ForkList})

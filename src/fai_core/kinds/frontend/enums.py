@@ -53,3 +53,5 @@ class FrontendCapability(Capability):
     """The frontend registers MCP servers in a config file."""
     BACKGROUND_PROCESSES = "background-processes"
     """The frontend can run and watch long-running commands in the background while the agent keeps working."""
+    PROCESS_TOOL = "process-tool"
+    """The frontend has a `process` tool that starts, lists, stops and reads background commands."""
