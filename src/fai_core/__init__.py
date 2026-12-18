@@ -7,6 +7,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.kinds import (
     CI,
     CodeHost,
+    CodeHostName,
     CodeReview,
     ConditionKind,
     FaiTool,
@@ -40,6 +41,7 @@ __all__ = [
     "Capability",
     "Capable",
     "CodeHost",
+    "CodeHostName",
     "CodeReview",
     "Condition",
     "ConditionKind",
