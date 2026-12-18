@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0](https://github.com/fayers-ai/core/compare/v0.5.0...v0.6.0) (2026-12-18)
+
+
+### Features
+
+* **ci:** add the retired commit scopes file ([#99](https://github.com/fayers-ai/core/issues/99)) ([c65d7a6](https://github.com/fayers-ai/core/commit/c65d7a671ffd1af84b008911be7db480d2237bad))
+* **dev:** add hostnames, API URL and URL helpers to the code host kind ([#98](https://github.com/fayers-ai/core/issues/98)) ([d3f8ee8](https://github.com/fayers-ai/core/commit/d3f8ee883cd73074de5ced915bef76127d2b3864))
+* **frontend:** add a process tool capability ([#94](https://github.com/fayers-ai/core/issues/94)) ([918612c](https://github.com/fayers-ai/core/commit/918612c968f0b3e3826e28ee103efd0c7cf16a27))
+* **frontend:** add deferred tool loading, agent messaging and background sessions capabilities ([#100](https://github.com/fayers-ai/core/issues/100)) ([f27ea27](https://github.com/fayers-ai/core/commit/f27ea2705583648af3841266147a0fb3b775359e))
+* **frontend:** make the fai tools typed definitions ([#91](https://github.com/fayers-ai/core/issues/91)) ([0cbdfd6](https://github.com/fayers-ai/core/commit/0cbdfd6782661d72e87017919fbb86890421e695))
+* **hooks:** add the remaining hook fields and the Kiro session env key ([#97](https://github.com/fayers-ai/core/issues/97)) ([4a15e1d](https://github.com/fayers-ai/core/commit/4a15e1d9a2365494397da1bad93cc4de4957af7f))
+
+
+### Bug Fixes
+
+* restore the old import paths of the moved definitions ([#96](https://github.com/fayers-ai/core/issues/96)) ([133a245](https://github.com/fayers-ai/core/commit/133a245f91747c146c35262ffe7d91032c9a46a1))
+
 ## [0.5.0](https://github.com/fayers-ai/core/compare/v0.4.0...v0.5.0) (2026-12-17)
 
 
