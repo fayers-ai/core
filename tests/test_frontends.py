@@ -11,6 +11,7 @@ from fai_core import (
     supporting,
 )
 from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
 from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
@@ -127,7 +128,7 @@ def test_only_pi_has_the_fork_steer_tool() -> None:
 def test_discover_returns_the_fai_tools() -> None:
     tools = {d for d in discover() if issubclass(d, FaiTool)}
 
-    assert tools == {Asks, Fork, ForkList, ForkResume, ForkSteer, Work}
+    assert tools == {Asks, CompactNow, Fork, ForkList, ForkResume, ForkSteer, Work}
 
 
 def test_a_fai_tool_is_named_after_its_class_in_snake_case() -> None:
