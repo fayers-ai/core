@@ -1,6 +1,6 @@
 import pytest
 
-from fai_core import CodeHost, UnknownDefinitionError, discover, get
+from fai_core import CodeHost, CodeHostName, UnknownDefinitionError, discover, get
 from fai_core.definitions.dev.code_hosts.bitbucket import Bitbucket
 from fai_core.definitions.dev.code_hosts.github import GitHub
 from fai_core.definitions.dev.code_hosts.gitlab import GitLab
@@ -61,3 +61,9 @@ def test_owns_remote_matches_standard_and_scp_urls(remote: str) -> None:
 def test_owns_remote_rejects_a_lookalike_host() -> None:
     assert not GitHub.owns_remote("https://github.com.evil.example/acme/tool.git")
     assert not GitHub.owns_remote("git@notgithub.com:acme/tool.git")
+
+
+def test_code_host_names_match_the_shipped_code_hosts() -> None:
+    hosts = {d.name for d in discover() if issubclass(d, CodeHost)}
+
+    assert {n.value for n in CodeHostName} == hosts

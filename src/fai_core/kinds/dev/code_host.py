@@ -1,9 +1,18 @@
 """The code host kind."""
 
+from enum import StrEnum, auto
 from typing import ClassVar
 from urllib.parse import urlparse
 
 from fai_core.definition import Definition, KebabName
+
+
+class CodeHostName(StrEnum):
+    """The name of each shipped code host, as `CodeHost.name` gives it."""
+
+    BITBUCKET = auto()
+    GITHUB = auto()
+    GITLAB = auto()
 
 
 class CodeHost(KebabName, Definition):
