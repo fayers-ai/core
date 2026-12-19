@@ -1,6 +1,6 @@
 [project]
 name = "fai-core"
-version = "0.7.0"
+version = "0.8.0"
 description = "Shared base classes and definitions for the fai tools"
 readme = "README.md"
 license = "MIT"

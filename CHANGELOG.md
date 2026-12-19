@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/fayers-ai/core/compare/v0.7.0...v0.8.0) (2026-12-19)
+
+
+### Features
+
+* **frontend:** add frontend tool names, labels and gates ([#105](https://github.com/fayers-ai/core/issues/105)) ([3a3db5f](https://github.com/fayers-ai/core/commit/3a3db5f0710a89e199fc4294effdd1f856999c6a))
+
 ## [0.7.0](https://github.com/fayers-ai/core/compare/v0.6.0...v0.7.0) (2026-12-18)
 
 
