@@ -11,26 +11,21 @@ def test_codex_reports_hooks() -> None:
     assert Codex.has(FrontendCapability.HOOKS)
 
 
-def test_shell_pre_tool_use() -> None:
-    event = Codex().parse_event({
-        **ENVELOPE,
-        "hook_event_name": "PreToolUse",
-        "tool_name": "Bash",
-        "tool_input": {"command": "ls"},
-    })
+def test_pre_tool_use_hook_name() -> None:
+    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": "exec_command"})
     assert event.hook_name is HookName.PRE_TOOL_USE
+
+
+def test_a_native_tool_maps_to_its_generic_name() -> None:
+    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": "exec_command"})
     assert event.fields["tool_name"] == "shell"
-    assert event.fields["parameters"] == {"command": "ls"}
+    assert event.fields["raw_tool_name"] == "exec_command"
 
 
-def test_request_user_input_is_the_ask_tool() -> None:
-    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": "request_user_input"})
-    assert event.fields["tool_name"] == "ask_followup_question"
-
-
-def test_claude_ask_tool_is_not_the_ask_tool() -> None:
-    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": "AskUserQuestion"})
-    assert event.fields["tool_name"] == "AskUserQuestion"
+@pytest.mark.parametrize("raw", ["Bash", "Edit", "Agent", "AskUserQuestion"])
+def test_claude_code_tool_names_are_not_mapped(raw: str) -> None:
+    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": raw})
+    assert event.fields["tool_name"] == raw
 
 
 def test_unknown_hook_raises() -> None:

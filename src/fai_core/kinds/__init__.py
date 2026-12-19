@@ -9,11 +9,13 @@ from fai_core.kinds.frontend import (
     ConditionKind,
     FaiTool,
     FileFormat,
+    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
     McpConfig,
     McpConfigBase,
+    ToolRole,
     supporting,
 )
 from fai_core.kinds.host.multiplexer import Multiplexer
@@ -25,6 +27,7 @@ from fai_core.kinds.llm.model_provider import ModelProvider
 from fai_core.kinds.signal.notifier import Notifier
 from fai_core.kinds.signal.telemetry_backend import TelemetryAuth, TelemetryBackend
 
+# pylint: disable=duplicate-code
 __all__ = [
     "CI",
     "CodeHost",
@@ -33,6 +36,7 @@ __all__ = [
     "ConditionKind",
     "FaiTool",
     "FileFormat",
+    "ForkParam",
     "Frontend",
     "FrontendCapability",
     "InstallKind",
@@ -51,5 +55,7 @@ __all__ = [
     "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
+    "ToolRole",
     "supporting",
 ]
+# pylint: enable=duplicate-code

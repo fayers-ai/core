@@ -7,10 +7,12 @@ from fai_core import (
     Frontend,
     FrontendCapability,
     InstallKind,
+    ToolRole,
     discover,
     supporting,
 )
 from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
 from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
@@ -98,6 +100,8 @@ def test_install_paths_stay_relative_to_the_home_directory() -> None:
 def test_a_frontend_with_only_install_paths_resolves_its_install_dirs() -> None:
     class Custom(Frontend):
         name = "custom"
+        display_name = "Custom"
+        rules_label = "rules"
         install_paths: ClassVar[dict[InstallKind, str]] = {InstallKind.SKILLS: ".custom/skills"}
 
     assert Custom.install_dirs(Path("/home/u"), {}) == {InstallKind.SKILLS: Path("/home/u/.custom/skills")}
@@ -124,10 +128,16 @@ def test_only_pi_has_the_fork_steer_tool() -> None:
     assert [f for f in (Opencode, Pi, Codex, ClaudeCode) if f.has_tool(ForkSteer)] == [Pi]
 
 
+def test_only_claude_code_and_pi_have_the_compact_now_tool() -> None:
+    frontends = (Antigravity, ClaudeCode, Codex, Kiro, Opencode, Pi)
+
+    assert [f for f in frontends if f.has_tool(CompactNow)] == [ClaudeCode, Pi]
+
+
 def test_discover_returns_the_fai_tools() -> None:
     tools = {d for d in discover() if issubclass(d, FaiTool)}
 
-    assert tools == {Asks, Fork, ForkList, ForkResume, ForkSteer, Work}
+    assert tools == {Asks, CompactNow, Fork, ForkList, ForkResume, ForkSteer, Work}
 
 
 def test_a_fai_tool_is_named_after_its_class_in_snake_case() -> None:
@@ -161,6 +171,8 @@ def test_a_frontend_with_an_mcp_config_supports_mcp_servers() -> None:
 def test_a_frontend_without_an_mcp_config_has_no_mcp_path() -> None:
     class Bare(Frontend):
         name = "bare"
+        display_name = "Bare"
+        rules_label = "rules"
         base_path = ".bare"
 
     assert not Bare.supports(FrontendCapability.MCP_SERVERS)
@@ -170,3 +182,32 @@ def test_a_frontend_without_an_mcp_config_has_no_mcp_path() -> None:
 def test_mcp_config_path_follows_the_base_dir_override() -> None:
     assert Pi.mcp_config_path(Path("/h"), {"PI_CODING_AGENT_DIR": "/x"}) == Path("/x/mcp.json")
     assert ClaudeCode.mcp_config_path(Path("/h"), {"CLAUDE_CONFIG_DIR": "/x"}) == Path("/h/.claude.json")
+
+
+def test_every_frontend_has_a_display_name_and_rules_label() -> None:
+    for frontend in _frontends().values():
+        assert frontend.display_name.strip(), frontend.name
+        assert frontend.rules_label.strip(), frontend.name
+
+
+def test_every_frontend_names_its_shell_tool() -> None:
+    for frontend in _frontends().values():
+        assert frontend.tool_name(ToolRole.SHELL), frontend.name
+
+
+def test_a_frontend_with_subagents_names_its_spawn_agent_tool() -> None:
+    for frontend in _frontends().values():
+        if frontend.has(FrontendCapability.SUBAGENTS):
+            assert frontend.tool_name(ToolRole.SPAWN_AGENT), frontend.name
+
+
+def test_a_frontend_with_fork_params_has_subagents() -> None:
+    for frontend in _frontends().values():
+        if frontend.fork_params:
+            assert frontend.has(FrontendCapability.SUBAGENTS), frontend.name
+
+
+def test_no_two_tool_roles_of_a_frontend_share_a_tool_name() -> None:
+    for frontend in _frontends().values():
+        names = list(frontend.native_tools.values())
+        assert len(names) == len(set(names)), frontend.name

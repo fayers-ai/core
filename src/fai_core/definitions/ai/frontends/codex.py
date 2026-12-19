@@ -4,18 +4,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core import FileFormat, Frontend, InstallKind, McpConfig
-from fai_core.definitions.ai.frontends.claude_code import CLAUDE_TOOL_NAMES, parse_claude_style_event
+from fai_core import FileFormat, Frontend, InstallKind, McpConfig, ToolRole
+from fai_core.definitions.ai.frontends.claude_code import parse_claude_style_event
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from fai_core.hooks.event import HookEvent
 
-# Codex reuses Claude Code's payload shape and tool names, except its own ask tool.
-_TOOL_NAMES = {
-    **{raw: tool for raw, tool in CLAUDE_TOOL_NAMES.items() if tool != "ask_followup_question"},
-    "request_user_input": "ask_followup_question",
+# Codex reuses Claude Code's payload shape, with its own tool names.
+_GENERIC_TOOL_NAMES = {
+    ToolRole.SHELL: "shell",
+    ToolRole.EDIT: "edit",
+    ToolRole.SPAWN_AGENT: "spawn_agent",
+    ToolRole.ASK_QUESTION: "ask_followup_question",
 }
 
 
@@ -23,6 +25,15 @@ class Codex(Frontend):
     """The codex frontend."""
 
     name = "codex"
+    display_name = "Codex"
+    rules_label = "AGENTS.md"
+
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {
+        ToolRole.SHELL: "exec_command",
+        ToolRole.EDIT: "apply_patch",
+        ToolRole.SPAWN_AGENT: "spawn_agent",
+        ToolRole.ASK_QUESTION: "request_user_input",
+    }
 
     base_path = ".codex"
     base_dir_env = "CODEX_HOME"
@@ -45,4 +56,5 @@ class Codex(Frontend):
         Raises:
             ValueError: If the payload names a hook this frontend does not register.
         """
-        return parse_claude_style_event(payload, _TOOL_NAMES)
+        tool_names = {raw: _GENERIC_TOOL_NAMES[role] for role, raw in self.native_tools.items()}
+        return parse_claude_style_event(payload, tool_names)

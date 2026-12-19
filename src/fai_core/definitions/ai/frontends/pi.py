@@ -5,8 +5,18 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
+from fai_core import (
+    ConditionKind,
+    FileFormat,
+    ForkParam,
+    Frontend,
+    FrontendCapability,
+    InstallKind,
+    McpConfig,
+    ToolRole,
+)
 from fai_core.definitions.ai.fai_tools.asks import Asks
+from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
 from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
@@ -74,15 +84,32 @@ class Pi(Frontend):
     """The pi frontend."""
 
     name = "pi"
+    display_name = "Pi"
+    rules_label = "AGENTS.md"
 
     capabilities = frozenset({
         FrontendCapability.SUBAGENTS,
         FrontendCapability.ROLE_BUNDLES,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
+        FrontendCapability.CODE_MODE,
+        FrontendCapability.CROSS_PROVIDER_DELEGATES,
     })
 
-    tools = frozenset({Work, Asks, Fork, ForkResume, ForkSteer, ForkList})
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {
+        ToolRole.SHELL: "bash",
+        ToolRole.READ: "read",
+        ToolRole.EDIT: "edit",
+        ToolRole.WRITE: "write",
+        ToolRole.SEARCH: "grep",
+        ToolRole.FIND: "find",
+        ToolRole.SPAWN_AGENT: "fork",
+        ToolRole.ASK_QUESTION: "ask_user",
+    }
+
+    fork_params = frozenset(ForkParam)
+
+    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList})
 
     condition_kinds = frozenset({
         ConditionKind.PATH,

@@ -12,6 +12,7 @@ from fai_core.kinds import (
     ConditionKind,
     FaiTool,
     FileFormat,
+    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
@@ -30,6 +31,7 @@ from fai_core.kinds import (
     TelemetryAuth,
     TelemetryBackend,
     Terminal,
+    ToolRole,
     supporting,
 )
 from fai_core.kinds.frontend.conditions import Condition
@@ -48,6 +50,7 @@ __all__ = [
     "Definition",
     "FaiTool",
     "FileFormat",
+    "ForkParam",
     "Frontend",
     "FrontendCapability",
     "HookEvent",
@@ -68,6 +71,7 @@ __all__ = [
     "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
+    "ToolRole",
     "UnknownDefinitionError",
     "discover",
     "get",

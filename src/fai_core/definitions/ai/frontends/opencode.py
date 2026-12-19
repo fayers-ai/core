@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig
+from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.frontend import expand_home
@@ -115,8 +115,19 @@ class Opencode(Frontend):
     """The opencode frontend."""
 
     name = "opencode"
+    display_name = "OpenCode"
+    rules_label = "AGENTS.md"
 
     capabilities = frozenset({FrontendCapability.SUBAGENTS})
+
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {
+        ToolRole.SHELL: "shell",
+        ToolRole.READ: "read",
+        ToolRole.EDIT: "edit",
+        ToolRole.WRITE: "write",
+        ToolRole.SPAWN_AGENT: "subagent",
+        ToolRole.ASK_QUESTION: "question",
+    }
 
     base_path = ".config/opencode"
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import FileFormat, Frontend, InstallKind, McpConfig
+from fai_core import FileFormat, Frontend, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import as_dict, build_event, edit_diff
 
@@ -63,6 +63,16 @@ class Antigravity(Frontend):
     """The antigravity frontend."""
 
     name = "antigravity"
+    display_name = "Antigravity"
+    rules_label = "AGENTS.md"
+
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {
+        ToolRole.SHELL: "run_command",
+        ToolRole.READ: "view_file",
+        ToolRole.EDIT: "replace_file_content",
+        ToolRole.WRITE: "write_to_file",
+        ToolRole.SPAWN_AGENT: "invoke_subagent",
+    }
 
     base_path = ".gemini/config"
 

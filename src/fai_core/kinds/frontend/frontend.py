@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
     from fai_core.hooks.event import HookEvent
-    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, InstallKind
+    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, InstallKind, ToolRole
     from fai_core.kinds.frontend.fai_tool import FaiTool
 
 
@@ -57,6 +57,10 @@ class Frontend(Definition):
 
     capability_type = FrontendCapability
     condition_kinds: ClassVar[frozenset[ConditionKind]] = frozenset()
+    display_name: ClassVar[str]
+    """The name a reader sees, such as "Claude Code"."""
+    rules_label: ClassVar[str]
+    """What the frontend calls its rule files, such as "steering files"."""
     base_path: ClassVar[str]
     """The root install directory, relative to the home directory."""
     base_dir_env: ClassVar[str | None] = None
@@ -69,6 +73,14 @@ class Frontend(Definition):
     """File formats the frontend reads."""
     mcp_config: ClassVar[McpConfig | None] = None
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
+    native_tools: ClassVar[Mapping[ToolRole, str]] = {}
+    """Each tool role the frontend has, mapped to its own tool name. A role it lacks is absent."""
+    workflow_script_arg: ClassVar[str | None] = None
+    """The argument name that passes a script path to the workflow tool."""
+    code_mode_env: ClassVar[str | None] = None
+    """The environment variable that turns code mode on. None means code mode is always on where declared."""
+    fork_params: ClassVar[frozenset[ForkParam]] = frozenset()
+    """The options the frontend accepts when it starts a delegate."""
     tools: ClassVar[frozenset[type[FaiTool]]] = frozenset()
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
@@ -84,6 +96,13 @@ class Frontend(Definition):
         if cls.mcp_config is not None:
             derived.add(FrontendCapability.MCP_SERVERS)
         cls.capabilities |= derived
+        for attr in ("display_name", "rules_label"):
+            if not hasattr(cls, attr):
+                msg = f"{cls.__name__} must set {attr}"
+                raise ValueError(msg)
+        if cls.code_mode_env is not None and not cls.has(FrontendCapability.CODE_MODE):
+            msg = f"{cls.__name__} sets code_mode_env without the CODE_MODE capability"
+            raise ValueError(msg)
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
 
@@ -91,6 +110,11 @@ class Frontend(Definition):
     def has_tool(cls, tool: type[FaiTool]) -> bool:
         """Return whether the frontend gives the agent `tool`."""
         return tool in cls.tools
+
+    @classmethod
+    def tool_name(cls, role: ToolRole) -> str | None:
+        """Return the frontend's native name for `role`, or None when it lacks the role."""
+        return cls.native_tools.get(role)
 
     @classmethod
     def supports(cls, feature: FrontendCapability | InstallKind) -> bool:
