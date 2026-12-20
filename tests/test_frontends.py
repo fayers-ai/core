@@ -134,6 +134,12 @@ def test_only_claude_code_and_pi_have_the_compact_now_tool() -> None:
     assert [f for f in frontends if f.has_tool(CompactNow)] == [ClaudeCode, Pi]
 
 
+def test_only_claude_code_codex_and_kiro_reset_on_a_typed_clear() -> None:
+    frontends = (Antigravity, ClaudeCode, Codex, Kiro, Opencode, Pi)
+
+    assert [f for f in frontends if f.supports(FrontendCapability.CLEAR_COMMAND)] == [ClaudeCode, Codex, Kiro]
+
+
 def test_discover_returns_the_fai_tools() -> None:
     tools = {d for d in discover() if issubclass(d, FaiTool)}
 
