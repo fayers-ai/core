@@ -6,15 +6,21 @@ from fai_core.kinds.dev.code_review import CodeReview
 from fai_core.kinds.dev.issue_tracker import IssueTracker
 from fai_core.kinds.dev.release_target import ReleaseTarget
 from fai_core.kinds.frontend import (
+    AgentDialect,
+    CliFacts,
     ConditionKind,
     FaiTool,
     FileFormat,
     ForkParam,
     Frontend,
     FrontendCapability,
+    HookInstall,
     InstallKind,
     McpConfig,
     McpConfigBase,
+    McpToolNaming,
+    RuleFrontmatter,
+    RulesLayout,
     ToolRole,
     supporting,
 )
@@ -30,6 +36,8 @@ from fai_core.kinds.signal.telemetry_backend import TelemetryAuth, TelemetryBack
 # pylint: disable=duplicate-code
 __all__ = [
     "CI",
+    "AgentDialect",
+    "CliFacts",
     "CodeHost",
     "CodeHostName",
     "CodeReview",
@@ -39,10 +47,12 @@ __all__ = [
     "ForkParam",
     "Frontend",
     "FrontendCapability",
+    "HookInstall",
     "InstallKind",
     "IssueTracker",
     "McpConfig",
     "McpConfigBase",
+    "McpToolNaming",
     "Model",
     "ModelAuthor",
     "ModelCapability",
@@ -52,6 +62,8 @@ __all__ = [
     "Notifier",
     "OperatingSystem",
     "ReleaseTarget",
+    "RuleFrontmatter",
+    "RulesLayout",
     "TelemetryAuth",
     "TelemetryBackend",
     "Terminal",
