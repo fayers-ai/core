@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.9.0](https://github.com/fayers-ai/core/compare/v0.8.0...v0.9.0) (2026-12-21)
+
+
+### Features
+
+* **frontend:** add a clear command capability ([#110](https://github.com/fayers-ai/core/issues/110)) ([0aabeb9](https://github.com/fayers-ai/core/commit/0aabeb9b4e98a5594ad0c73f9041d9250169c7bc))
+* **frontend:** add a thinking control capability and thinking-off models ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add a tool call guards capability ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add agent, plan-mode, tool-search, code-run and task tool roles ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add CLI facts ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add install kinds for plugin content ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add native runtime facts for hook text and behaviour ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the agent file dialect ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the hook install method and agent config path ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the model providers a frontend reaches ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the name fork param for claude-code ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the rule frontmatter dialect ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the rules layout and role bundle files ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the rules size limit ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the settings file, built-in subagents and task list env var ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** add the shell env var each frontend sets ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** deprecate the fai tool kind, Frontend.tools and has_tool ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** derive AGENT_MESSAGING from the send-message tool role ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** export the frontend fact types and list them in the README ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+* **frontend:** name a server tool the way each frontend calls it ([c022b3a](https://github.com/fayers-ai/core/commit/c022b3ac2c9f5b74ad31fa25735128a7844d7dac))
+
 ## [0.8.0](https://github.com/fayers-ai/core/compare/v0.7.0...v0.8.0) (2026-12-19)
 
 
