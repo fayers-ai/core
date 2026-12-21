@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
+import warnings
 
 from fai_core.definition import Definition
 from fai_core.kinds.frontend.enums import FrontendCapability
@@ -13,9 +14,13 @@ from fai_core.kinds.frontend.enums import FrontendCapability
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
+    from fai_core.capability import Capability
     from fai_core.hooks.event import HookEvent
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, InstallKind, ToolRole
     from fai_core.kinds.frontend.fai_tool import FaiTool
+    from fai_core.kinds.llm.model import Model
+    from fai_core.kinds.llm.model_author import ModelAuthor
+    from fai_core.kinds.llm.model_provider import ModelProvider
 
 
 def expand_home(home: Path, value: str) -> Path:
@@ -113,6 +118,8 @@ class Frontend(Definition):
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
     """The fai tools the frontend gives the agent."""
+    model_providers: ClassVar[frozenset[type[ModelProvider]]] = frozenset()
+    """The providers whose models the frontend reaches. Empty means not stated."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -133,6 +140,35 @@ class Frontend(Definition):
             raise ValueError(msg)
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
+
+    @classmethod
+    def has(cls, capability: Capability) -> bool:
+        """Return whether this frontend supports `capability`. Asking for CROSS_PROVIDER_DELEGATES is deprecated."""
+        if capability == FrontendCapability.CROSS_PROVIDER_DELEGATES:
+            warnings.warn(
+                "FrontendCapability.CROSS_PROVIDER_DELEGATES is deprecated and is removed in 0.10.0."
+                " Use Frontend.model_authors() instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+        return super().has(capability)
+
+    @classmethod
+    def reachable_models(cls) -> frozenset[type[Model]]:
+        """Return every core model that one of the frontend's `model_providers` serves."""
+        from fai_core.discovery import discover  # ruff: ignore[import-outside-top-level]
+        from fai_core.kinds.llm.model import Model  # ruff: ignore[import-outside-top-level]
+
+        return frozenset(
+            definition
+            for definition in discover()
+            if issubclass(definition, Model) and definition.providers & cls.model_providers
+        )
+
+    @classmethod
+    def model_authors(cls) -> frozenset[ModelAuthor]:
+        """Return the authors of the models the frontend reaches."""
+        return frozenset(model.author for model in cls.reachable_models())
 
     @classmethod
     def has_tool(cls, tool: type[FaiTool]) -> bool:

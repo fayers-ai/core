@@ -21,6 +21,8 @@ from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
 from fai_core.definitions.ai.fai_tools.work import Work
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.frontend import AgentDialect
@@ -157,6 +159,8 @@ class ClaudeCode(Frontend):
     })
 
     code_mode_env = "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"
+
+    model_providers = frozenset({Anthropic, AmazonBedrock})
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "Bash",

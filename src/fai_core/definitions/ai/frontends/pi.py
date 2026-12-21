@@ -22,6 +22,10 @@ from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
 from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
 from fai_core.definitions.ai.fai_tools.work import Work
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
+from fai_core.definitions.ai.model_providers.google import Google
+from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.frontend import AgentDialect
@@ -118,6 +122,8 @@ class Pi(Frontend):
     })
 
     tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList})
+
+    model_providers = frozenset({Anthropic, AmazonBedrock, OpenAI, Google})
 
     condition_kinds = frozenset({
         ConditionKind.PATH,

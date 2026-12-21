@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.definitions.ai.frontends.claude_code import parse_claude_style_event
+from fai_core.definitions.ai.model_providers.openai import OpenAI
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -29,6 +30,8 @@ class Codex(Frontend):
     rules_label = "AGENTS.md"
 
     capabilities = frozenset({FrontendCapability.CLEAR_COMMAND})
+
+    model_providers = frozenset({OpenAI})
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "exec_command",
