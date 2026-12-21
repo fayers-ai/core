@@ -103,3 +103,5 @@ class FrontendCapability(Capability):
     """A delegate can run on another provider's model."""
     CLEAR_COMMAND = "clear-command"
     """The frontend resets its context when `/clear` is sent to it as typed input."""
+    THINKING_CONTROL = "thinking-control"
+    """The frontend can turn a delegate's thinking off per agent definition."""

@@ -99,6 +99,7 @@ class Pi(Frontend):
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,
         FrontendCapability.CROSS_PROVIDER_DELEGATES,
+        FrontendCapability.THINKING_CONTROL,
     })
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
