@@ -108,6 +108,16 @@ class RuleFrontmatter(ABC):
         """
 
 
+@dataclass(frozen=True)
+class RulesLayout:
+    """How a frontend's rule files are laid out on disk."""
+
+    joined_file: str | None = None
+    """The file name every joined rule goes into. None means one file per rule."""
+    scoped_apart: bool = False
+    """Whether a path-scoped rule stays its own file instead of joining."""
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
@@ -167,6 +177,10 @@ class Frontend(Definition):
     """The heading the frontend puts on hook context text."""
     headless_env: ClassVar[tuple[str, frozenset[str]] | None] = None
     """The environment variable and the values that mark a headless session."""
+    rules_layout: ClassVar[RulesLayout] = RulesLayout()
+    """How the rule files are laid out."""
+    role_bundle_files: ClassVar[Mapping[str, str]] = {}
+    """The rule bundle file per role (main, delegate, reader, writer). Setting it adds the ROLE_BUNDLES capability."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -177,6 +191,8 @@ class Frontend(Definition):
             derived.add(FrontendCapability.CONDITIONAL_LOADING)
         if cls.mcp_config is not None:
             derived.add(FrontendCapability.MCP_SERVERS)
+        if cls.role_bundle_files:
+            derived.add(FrontendCapability.ROLE_BUNDLES)
         cls.capabilities |= derived
         for attr in ("display_name", "rules_label"):
             if not hasattr(cls, attr):

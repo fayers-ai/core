@@ -8,6 +8,7 @@ from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpC
 from fai_core.definitions.ai.frontends.claude_code import parse_claude_style_event
 from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.kinds.frontend.enums import HookInstall
+from fai_core.kinds.frontend.frontend import RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -29,6 +30,7 @@ class Codex(Frontend):
     name = "codex"
     display_name = "Codex"
     rules_label = "AGENTS.md"
+    rules_layout = RulesLayout("AGENTS.md")
 
     capabilities = frozenset({FrontendCapability.CLEAR_COMMAND})
 

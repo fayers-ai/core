@@ -11,7 +11,7 @@ from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpC
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
-from fai_core.kinds.frontend.frontend import McpToolNaming, expand_home
+from fai_core.kinds.frontend.frontend import McpToolNaming, RulesLayout, expand_home
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -118,6 +118,7 @@ class Opencode(Frontend):
     name = "opencode"
     display_name = "OpenCode"
     rules_label = "AGENTS.md"
+    rules_layout = RulesLayout("AGENTS.md")
 
     capabilities = frozenset({FrontendCapability.SUBAGENTS})
 

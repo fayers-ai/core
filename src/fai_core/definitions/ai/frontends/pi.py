@@ -30,7 +30,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
-from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming
+from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -93,10 +93,16 @@ class Pi(Frontend):
     name = "pi"
     display_name = "Pi"
     rules_label = "AGENTS.md"
+    rules_layout = RulesLayout("AGENTS.md")
+    role_bundle_files: ClassVar[Mapping[str, str]] = {
+        "main": "AGENTS.md",
+        "delegate": "AGENTS.delegate.md",
+        "reader": "AGENTS.reader.md",
+        "writer": "AGENTS.writer.md",
+    }
 
     capabilities = frozenset({
         FrontendCapability.SUBAGENTS,
-        FrontendCapability.ROLE_BUNDLES,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,

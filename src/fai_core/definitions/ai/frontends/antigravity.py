@@ -9,6 +9,7 @@ from fai_core import FileFormat, Frontend, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import as_dict, build_event, edit_diff
 from fai_core.kinds.frontend.enums import HookInstall
+from fai_core.kinds.frontend.frontend import RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -66,6 +67,7 @@ class Antigravity(Frontend):
     name = "antigravity"
     display_name = "Antigravity"
     rules_label = "AGENTS.md"
+    rules_layout = RulesLayout("AGENTS.md")
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "run_command",

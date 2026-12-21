@@ -9,7 +9,7 @@ from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, In
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
-from fai_core.kinds.frontend.frontend import McpToolNaming, RuleFrontmatter
+from fai_core.kinds.frontend.frontend import McpToolNaming, RuleFrontmatter, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -74,6 +74,7 @@ class Kiro(Frontend):
     name = "kiro"
     display_name = "Kiro"
     rules_label = "steering files"
+    rules_layout = RulesLayout()
 
     capabilities = frozenset({FrontendCapability.CLEAR_COMMAND})
 
