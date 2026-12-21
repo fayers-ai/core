@@ -116,6 +116,12 @@ class Frontend(Definition):
     """The environment variable that turns code mode on. None means code mode is always on where declared."""
     fork_params: ClassVar[frozenset[ForkParam]] = frozenset()
     """The options the frontend accepts when it starts a delegate."""
+    settings_file: ClassVar[str | None] = None
+    """The user settings file, relative to the base directory. None means the frontend has none."""
+    builtin_subagents: ClassVar[tuple[str, ...]] = ()
+    """The subagent type names the frontend ships."""
+    task_list_env: ClassVar[str | None] = None
+    """The environment variable that turns the task list on."""
     tools: ClassVar[frozenset[type[FaiTool]]] = frozenset()
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""

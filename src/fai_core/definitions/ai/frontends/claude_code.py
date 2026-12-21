@@ -184,6 +184,16 @@ class ClaudeCode(Frontend):
 
     base_path = ".claude"
     base_dir_env = "CLAUDE_CONFIG_DIR"
+    settings_file = "settings.json"
+    builtin_subagents = (
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "output-style-setup",
+        "claude-code-guide",
+        "Explore",
+    )
+    task_list_env = "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
 
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: "rules",
