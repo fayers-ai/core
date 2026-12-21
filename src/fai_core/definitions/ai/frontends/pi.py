@@ -140,6 +140,7 @@ class Pi(Frontend):
     base_path = ".pi/agent"
     base_dir_env = "PI_CODING_AGENT_DIR"
     settings_file = "settings.json"
+    shell_env = "PI_CODING_AGENT"
 
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: "",

@@ -212,6 +212,7 @@ class ClaudeCode(Frontend):
         "Explore",
     )
     task_list_env = "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
+    shell_env = "CLAUDECODE"
 
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: "rules",

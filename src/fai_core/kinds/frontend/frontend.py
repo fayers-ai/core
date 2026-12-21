@@ -97,6 +97,8 @@ class Frontend(Definition):
     """The root install directory, relative to the home directory."""
     base_dir_env: ClassVar[str | None] = None
     """The environment variable that replaces the base directory."""
+    shell_env: ClassVar[str | None] = None
+    """The environment variable the frontend sets in every shell it starts. None means the frontend sets none."""
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {}
     """Install directory per content kind, relative to the base directory. Empty means the base itself."""
     install_paths: ClassVar[Mapping[InstallKind, str]] = {}
