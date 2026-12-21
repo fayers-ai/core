@@ -109,6 +109,7 @@ class Pi(Frontend):
         FrontendCapability.CROSS_PROVIDER_DELEGATES,
         FrontendCapability.THINKING_CONTROL,
         FrontendCapability.SHELL_NO_DEFAULT_TIMEOUT,
+        FrontendCapability.TOOL_CALL_GUARDS,
     })
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {

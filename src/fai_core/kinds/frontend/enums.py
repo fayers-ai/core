@@ -146,3 +146,5 @@ class FrontendCapability(Capability):
     """The user sees the text a hook adds to the session."""
     SHELL_NO_DEFAULT_TIMEOUT = "shell-no-default-timeout"
     """The frontend's shell tool runs with no default timeout."""
+    TOOL_CALL_GUARDS = "tool-call-guards"
+    """The frontend can stop a tool call before it runs."""

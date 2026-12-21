@@ -169,6 +169,7 @@ class ClaudeCode(Frontend):
         FrontendCapability.CLEAR_COMMAND,
         FrontendCapability.COMPLETION_WAKES,
         FrontendCapability.USER_SEES_HOOK_OUTPUT,
+        FrontendCapability.TOOL_CALL_GUARDS,
     })
 
     hook_context_prefix = "<Event> hook additional context"
