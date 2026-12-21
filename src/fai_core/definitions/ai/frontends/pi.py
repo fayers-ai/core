@@ -111,6 +111,7 @@ class Pi(Frontend):
         ToolRole.FIND: "find",
         ToolRole.SPAWN_AGENT: "fork",
         ToolRole.ASK_QUESTION: "ask_user",
+        ToolRole.CODE_RUN: "codemode",
     }
 
     fork_params = frozenset({

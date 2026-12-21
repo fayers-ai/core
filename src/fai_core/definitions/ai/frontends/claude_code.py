@@ -172,6 +172,18 @@ class ClaudeCode(Frontend):
         ToolRole.SPAWN_AGENT: "Agent",
         ToolRole.ASK_QUESTION: "AskUserQuestion",
         ToolRole.WORKFLOW: "Workflow",
+        ToolRole.STOP_AGENT: "TaskStop",
+        ToolRole.NOTEBOOK_EDIT: "NotebookEdit",
+        ToolRole.SEND_MESSAGE: "SendMessage",
+        ToolRole.LIST_AGENTS: "ListAgents",
+        ToolRole.ENTER_PLAN_MODE: "EnterPlanMode",
+        ToolRole.EXIT_PLAN_MODE: "ExitPlanMode",
+        ToolRole.TOOL_SEARCH: "ToolSearch",
+        ToolRole.CODE_RUN: "REPL",
+        ToolRole.TASK_CREATE: "TaskCreate",
+        ToolRole.TASK_LIST: "TaskList",
+        ToolRole.TASK_UPDATE: "TaskUpdate",
+        ToolRole.TASK_GET: "TaskGet",
     }
     workflow_script_arg = "script"
 
