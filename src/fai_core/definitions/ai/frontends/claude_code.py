@@ -161,7 +161,6 @@ class ClaudeCode(Frontend):
         FrontendCapability.SUBAGENTS,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.DEFERRED_TOOL_LOADING,
-        FrontendCapability.AGENT_MESSAGING,
         FrontendCapability.BACKGROUND_SESSIONS,
         FrontendCapability.CODE_MODE,
         FrontendCapability.TASK_LIST,

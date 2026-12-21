@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, ClassVar
 import warnings
 
 from fai_core.definition import Definition
-from fai_core.kinds.frontend.enums import FrontendCapability
+from fai_core.kinds.frontend.enums import FrontendCapability, ToolRole
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 
 if TYPE_CHECKING:
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
     from fai_core.capability import Capability
     from fai_core.hooks.event import HookEvent
-    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, HookInstall, InstallKind, ToolRole
+    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, HookInstall, InstallKind
     from fai_core.kinds.frontend.fai_tool import FaiTool
     from fai_core.kinds.llm.model import Model
     from fai_core.kinds.llm.model_author import ModelAuthor
@@ -193,6 +193,8 @@ class Frontend(Definition):
             derived.add(FrontendCapability.MCP_SERVERS)
         if cls.role_bundle_files:
             derived.add(FrontendCapability.ROLE_BUNDLES)
+        if ToolRole.SEND_MESSAGE in cls.native_tools:
+            derived.add(FrontendCapability.AGENT_MESSAGING)
         cls.capabilities |= derived
         for attr in ("display_name", "rules_label"):
             if not hasattr(cls, attr):
