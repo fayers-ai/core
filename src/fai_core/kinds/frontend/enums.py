@@ -31,6 +31,12 @@ class InstallKind(StrEnum):
     SKILLS = "skills"
     AGENTS = "agents"
     WORKFLOWS = "workflows"  # Deprecated: use SKILLS. To be removed in 0.3.0.
+    EXTENSIONS = "extensions"
+    PLUGINS = "plugins"
+    SEED_SETTINGS = "seed-settings"
+    PACKAGES = "packages"
+    STATUSLINE = "statusline"
+    PERMISSIONS = "permissions"
 
 
 class FileFormat(StrEnum):

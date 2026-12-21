@@ -135,6 +135,9 @@ class Pi(Frontend):
         InstallKind.SKILLS: "skills",
         InstallKind.AGENTS: "agents",
         InstallKind.WORKFLOWS: "prompts",
+        InstallKind.EXTENSIONS: "extensions",
+        InstallKind.SEED_SETTINGS: "",
+        InstallKind.PACKAGES: "npm/node_modules",
     }
 
     mcp_config = McpConfig("mcp.json", FileFormat.JSON, ("mcpServers",))

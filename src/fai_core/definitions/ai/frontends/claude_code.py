@@ -185,6 +185,9 @@ class ClaudeCode(Frontend):
         InstallKind.RULES: "rules",
         InstallKind.AGENTS: "agents",
         InstallKind.SKILLS: "skills",
+        InstallKind.PLUGINS: "skills",
+        InstallKind.STATUSLINE: "",
+        InstallKind.PERMISSIONS: "",
     }
 
     mcp_config = McpConfig(".claude.json", FileFormat.JSON, ("mcpServers",), base=McpConfigBase.HOME)
