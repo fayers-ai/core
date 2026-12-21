@@ -25,6 +25,7 @@ from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect
 
 if TYPE_CHECKING:
@@ -190,7 +191,7 @@ class ClaudeCode(Frontend):
     fork_params = frozenset({ForkParam.NAME})
 
     # The fai mod registers these tools.
-    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList})
+    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList}))
 
     condition_kinds = frozenset({ConditionKind.PATH})
 

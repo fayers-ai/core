@@ -28,6 +28,7 @@ from fai_core.definitions.ai.model_providers.google import Google
 from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect
 
 if TYPE_CHECKING:
@@ -54,8 +55,8 @@ _TOOL_NAMES = {
     "write": "write",
     "Agent": "spawn_agent",
     "SubagentWorkflow": "spawn_agent",
-    Fork.name: "spawn_agent",
-    ForkResume.name: "spawn_agent",
+    "fork": "spawn_agent",
+    "fork_resume": "spawn_agent",
     "plan_mode_complete": "plan_mode_respond",
     "fetch_content": "web_fetch",
     "get_search_content": "web_fetch",
@@ -123,7 +124,7 @@ class Pi(Frontend):
         ForkParam.FROM,
     })
 
-    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList})
+    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList}))
 
     model_providers = frozenset({Anthropic, AmazonBedrock, OpenAI, Google})
 

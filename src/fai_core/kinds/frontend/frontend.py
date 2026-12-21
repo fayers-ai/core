@@ -10,6 +10,7 @@ import warnings
 
 from fai_core.definition import Definition
 from fai_core.kinds.frontend.enums import FrontendCapability
+from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -122,10 +123,10 @@ class Frontend(Definition):
     """The subagent type names the frontend ships."""
     task_list_env: ClassVar[str | None] = None
     """The environment variable that turns the task list on."""
-    tools: ClassVar[frozenset[type[FaiTool]]] = frozenset()
+    tools: ClassVar[DeprecatedTools] = DeprecatedTools(frozenset())
+    """The fai tools the frontend gives the agent. Deprecated: it goes in fai-core 0.10.0."""
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
-    """The fai tools the frontend gives the agent."""
     model_providers: ClassVar[frozenset[type[ModelProvider]]] = frozenset()
     """The providers whose models the frontend reaches. Empty means not stated."""
 
@@ -180,8 +181,11 @@ class Frontend(Definition):
 
     @classmethod
     def has_tool(cls, tool: type[FaiTool]) -> bool:
-        """Return whether the frontend gives the agent `tool`."""
-        return tool in cls.tools
+        """Return whether the frontend gives the agent `tool`. Deprecated: it goes in fai-core 0.10.0."""
+        warnings.warn("Frontend.has_tool is deprecated and goes in fai-core 0.10.0", DeprecationWarning, stacklevel=2)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            return tool in cls.tools
 
     @classmethod
     def tool_name(cls, role: ToolRole) -> str | None:
