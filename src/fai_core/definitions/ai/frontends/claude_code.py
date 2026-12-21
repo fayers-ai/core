@@ -157,7 +157,12 @@ class ClaudeCode(Frontend):
         FrontendCapability.TASK_LIST,
         FrontendCapability.PLAN_MODE,
         FrontendCapability.CLEAR_COMMAND,
+        FrontendCapability.COMPLETION_WAKES,
+        FrontendCapability.USER_SEES_HOOK_OUTPUT,
     })
+
+    hook_context_prefix = "<Event> hook additional context"
+    headless_env = ("CLAUDE_CODE_ENTRYPOINT", frozenset({"sdk-cli", "sdk-ts", "sdk-py"}))
 
     code_mode_env = "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"
 

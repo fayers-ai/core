@@ -129,6 +129,10 @@ class Frontend(Definition):
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
     model_providers: ClassVar[frozenset[type[ModelProvider]]] = frozenset()
     """The providers whose models the frontend reaches. Empty means not stated."""
+    hook_context_prefix: ClassVar[str | None] = None
+    """The heading the frontend puts on hook context text."""
+    headless_env: ClassVar[tuple[str, frozenset[str]] | None] = None
+    """The environment variable and the values that mark a headless session."""
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
