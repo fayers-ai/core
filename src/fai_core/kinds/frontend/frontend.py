@@ -102,6 +102,8 @@ class Frontend(Definition):
     """Install directory per content kind, relative to the home directory. Derived from `base_path`."""
     formats: ClassVar[frozenset[FileFormat]] = frozenset()
     """File formats the frontend reads."""
+    rules_size_limit: ClassVar[int | None] = None
+    """The byte size at which the frontend truncates its rules file. None means it reads the whole file."""
     mcp_config: ClassVar[McpConfig | None] = None
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
     agent_dialect: ClassVar[AgentDialect | None] = None

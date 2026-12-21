@@ -52,6 +52,8 @@ class Codex(Frontend):
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.TOML})
 
+    rules_size_limit = 32768
+
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Codex hook payload into an event.
 
