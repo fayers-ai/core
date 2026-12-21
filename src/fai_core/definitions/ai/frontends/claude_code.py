@@ -27,7 +27,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
-from fai_core.kinds.frontend.frontend import AgentDialect
+from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -225,6 +225,7 @@ class ClaudeCode(Frontend):
     }
 
     mcp_config = McpConfig(".claude.json", FileFormat.JSON, ("mcpServers",), base=McpConfigBase.HOME)
+    mcp_tool_naming = McpToolNaming(_MCP_PREFIX, "__")
 
     agent_dialect = AgentDialect("Agent")
 

@@ -59,6 +59,16 @@ class McpConfig:
 
 
 @dataclass(frozen=True)
+class McpToolNaming:
+    """How a frontend names the tool of an MCP server."""
+
+    prefix: str
+    """The text before the server name."""
+    separator: str
+    """The text between the server name and the tool name."""
+
+
+@dataclass(frozen=True)
 class AgentDialect:
     """How a frontend reads agent files, which are written in Claude Code's agent frontmatter."""
 
@@ -111,6 +121,8 @@ class Frontend(Definition):
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
     agent_dialect: ClassVar[AgentDialect | None] = None
     """How the frontend reads agent files. None means it installs none."""
+    mcp_tool_naming: ClassVar[McpToolNaming | None] = None
+    """How the frontend names an MCP server tool. None means it has no MCP tool naming."""
     native_tools: ClassVar[Mapping[ToolRole, str]] = {}
     """Each tool role the frontend has, mapped to its own tool name. A role it lacks is absent."""
     workflow_script_arg: ClassVar[str | None] = None
@@ -201,6 +213,21 @@ class Frontend(Definition):
     def tool_name(cls, role: ToolRole) -> str | None:
         """Return the frontend's native name for `role`, or None when it lacks the role."""
         return cls.native_tools.get(role)
+
+    @classmethod
+    def mcp_tool_name(cls, server: str, tool: str) -> str:
+        """Return the name the frontend gives the tool `tool` of the MCP server `server`.
+
+        Returns:
+            The tool name.
+
+        Raises:
+            ValueError: If the frontend has no MCP tool naming.
+        """
+        if cls.mcp_tool_naming is None:
+            msg = f"{cls.display_name} has no MCP tool naming"
+            raise ValueError(msg)
+        return f"{cls.mcp_tool_naming.prefix}{server}{cls.mcp_tool_naming.separator}{tool}"
 
     @classmethod
     def supports(cls, feature: FrontendCapability | InstallKind) -> bool:

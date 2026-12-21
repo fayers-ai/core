@@ -9,6 +9,7 @@ from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, In
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
+from fai_core.kinds.frontend.frontend import McpToolNaming
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -76,6 +77,7 @@ class Kiro(Frontend):
     }
 
     mcp_config = McpConfig("settings/mcp.json", FileFormat.JSON, ("mcpServers",))
+    mcp_tool_naming = McpToolNaming(_MCP_PREFIX, "/")
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
