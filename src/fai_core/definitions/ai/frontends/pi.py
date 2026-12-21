@@ -30,7 +30,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
-from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming, RulesLayout
+from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -185,6 +185,16 @@ class Pi(Frontend):
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
     hook_install = HookInstall.IN_INSTALL
+
+    @classmethod
+    def cli(cls) -> CliFacts:
+        """Return pi's CLI facts."""
+        return CliFacts(
+            binary=cls.name,
+            npm_package="@earendil-works/pi-coding-agent",
+            tools_flag="--tools",
+            list_models=("--offline", "--list-models"),
+        )
 
     # pylint: disable=duplicate-code
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:

@@ -118,6 +118,22 @@ class RulesLayout:
     """Whether a path-scoped rule stays its own file instead of joining."""
 
 
+@dataclass(frozen=True)
+class CliFacts:
+    """The command line of a frontend."""
+
+    binary: str
+    """The CLI command name."""
+    npm_package: str | None = None
+    """The npm package that installs the CLI."""
+    tools_flag: str | None = None
+    """The flag that limits a headless run to a comma-separated tool list."""
+    headless_flags: tuple[str, ...] = ()
+    """The extra arguments a headless run that edits files needs."""
+    list_models: tuple[str, ...] = ()
+    """The arguments after the binary that print the model list. Empty when the CLI has none."""
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
@@ -242,6 +258,11 @@ class Frontend(Definition):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", DeprecationWarning)
             return tool in cls.tools
+
+    @classmethod
+    def cli(cls) -> CliFacts:
+        """Return the frontend's CLI facts. The binary defaults to the frontend's name."""
+        return CliFacts(binary=cls.name)
 
     @classmethod
     def tool_name(cls, role: ToolRole) -> str | None:

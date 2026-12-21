@@ -27,7 +27,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
-from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming, RuleFrontmatter, RulesLayout
+from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RuleFrontmatter, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -242,6 +242,15 @@ class ClaudeCode(Frontend):
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
     hook_install = HookInstall.AFTER_INSTALL
+
+    @classmethod
+    def cli(cls) -> CliFacts:
+        """Return Claude Code's CLI facts."""
+        return CliFacts(
+            binary="claude",
+            tools_flag="--tools",
+            headless_flags=("--permission-mode", "acceptEdits"),
+        )
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Claude Code hook payload into an event.
