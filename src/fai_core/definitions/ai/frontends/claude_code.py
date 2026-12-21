@@ -27,7 +27,7 @@ from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
-from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming
+from fai_core.kinds.frontend.frontend import AgentDialect, McpToolNaming, RuleFrontmatter
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -141,6 +141,14 @@ def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[
     return build_event(payload, hook, fields, raw=payload)
 
 
+class _ClaudeCodeRuleFrontmatter(RuleFrontmatter):
+    def render(self, frontmatter: Mapping[str, str]) -> str:
+        globs = [glob.strip() for glob in frontmatter.get("paths", "").split(",") if glob.strip()]
+        if not globs:
+            return ""
+        return "\n".join(["---", "paths:", *(f'  - "{glob}"' for glob in globs), "---"]) + "\n"
+
+
 class ClaudeCode(Frontend):
     """The claude-code frontend."""
 
@@ -195,6 +203,7 @@ class ClaudeCode(Frontend):
     workflow_script_arg = "script"
 
     fork_params = frozenset({ForkParam.NAME})
+    rule_frontmatter = _ClaudeCodeRuleFrontmatter()
 
     # The fai mod registers these tools.
     tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList}))

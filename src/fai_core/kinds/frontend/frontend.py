@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -94,6 +95,19 @@ class AgentDialect:
         return self.keys[key]
 
 
+class RuleFrontmatter(ABC):
+    """How a frontend writes the frontmatter of a rule file."""
+
+    @abstractmethod
+    def render(self, frontmatter: Mapping[str, str]) -> str:
+        """Turn a rule's generic frontmatter keys into the frontend's native block.
+
+        Returns:
+            The block from the opening `---` line to the closing one, with a trailing newline.
+            An empty string when the rule needs none.
+        """
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
@@ -117,6 +131,8 @@ class Frontend(Definition):
     """File formats the frontend reads."""
     rules_size_limit: ClassVar[int | None] = None
     """The byte size at which the frontend truncates its rules file. None means it reads the whole file."""
+    rule_frontmatter: ClassVar[RuleFrontmatter | None] = None
+    """How the frontend writes rule file frontmatter. None means its rule files have none."""
     mcp_config: ClassVar[McpConfig | None] = None
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
     agent_dialect: ClassVar[AgentDialect | None] = None

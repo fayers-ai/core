@@ -9,7 +9,7 @@ from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, In
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
-from fai_core.kinds.frontend.frontend import McpToolNaming
+from fai_core.kinds.frontend.frontend import McpToolNaming, RuleFrontmatter
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -50,6 +50,24 @@ def _tool_parameters(raw_tool: str, tool: str, tool_input: dict[str, Any]) -> di
     return tool_input
 
 
+class _KiroRuleFrontmatter(RuleFrontmatter):
+    def render(self, frontmatter: Mapping[str, str]) -> str:
+        inclusion = frontmatter.get("inclusion")
+        lines: list[str] = []
+        if inclusion:
+            lines.append(f"inclusion: {inclusion}")
+            if inclusion == "auto":
+                lines.extend(f"{key}: {frontmatter[key]}" for key in ("name", "description") if key in frontmatter)
+        elif frontmatter.get("paths"):
+            globs = [glob.strip() for glob in frontmatter["paths"].split(",") if glob.strip()]
+            quoted = [f"'{glob}'" for glob in globs]
+            pattern = quoted[0] if len(quoted) == 1 else f"[{', '.join(quoted)}]"
+            lines.extend(["inclusion: fileMatch", f"fileMatchPattern: {pattern}"])
+        if not lines:
+            return ""
+        return "\n".join(["---", *lines, "---"]) + "\n"
+
+
 class Kiro(Frontend):
     """The kiro frontend."""
 
@@ -78,6 +96,8 @@ class Kiro(Frontend):
 
     mcp_config = McpConfig("settings/mcp.json", FileFormat.JSON, ("mcpServers",))
     mcp_tool_naming = McpToolNaming(_MCP_PREFIX, "/")
+
+    rule_frontmatter = _KiroRuleFrontmatter()
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
