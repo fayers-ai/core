@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import FileFormat, Frontend, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import as_dict, build_event, edit_diff
+from fai_core.kinds.frontend.enums import HookInstall
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -84,6 +85,8 @@ class Antigravity(Frontend):
     mcp_config = McpConfig("mcp_config.json", FileFormat.JSON, ("mcpServers",))
 
     formats = frozenset({FileFormat.MARKDOWN})
+
+    hook_install = HookInstall.AFTER_INSTALL
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn an Antigravity hook payload into an event.

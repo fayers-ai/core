@@ -25,6 +25,7 @@ from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect
 
@@ -228,6 +229,8 @@ class ClaudeCode(Frontend):
     agent_dialect = AgentDialect("Agent")
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+
+    hook_install = HookInstall.AFTER_INSTALL
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Claude Code hook payload into an event.

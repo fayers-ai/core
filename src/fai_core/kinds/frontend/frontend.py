@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
     from fai_core.capability import Capability
     from fai_core.hooks.event import HookEvent
-    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, InstallKind, ToolRole
+    from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, HookInstall, InstallKind, ToolRole
     from fai_core.kinds.frontend.fai_tool import FaiTool
     from fai_core.kinds.llm.model import Model
     from fai_core.kinds.llm.model_author import ModelAuthor
@@ -129,6 +129,10 @@ class Frontend(Definition):
     """The fai tools the frontend gives the agent. Deprecated: it goes in fai-core 0.10.0."""
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
+    hook_install: ClassVar[HookInstall | None] = None
+    """How the hooks bridge is installed. None means the frontend has no hooks."""
+    agent_config_path: ClassVar[str | None] = None
+    """The folder of per-agent config files, relative to the home directory."""
     model_providers: ClassVar[frozenset[type[ModelProvider]]] = frozenset()
     """The providers whose models the frontend reaches. Empty means not stated."""
     hook_context_prefix: ClassVar[str | None] = None

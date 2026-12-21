@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -79,6 +80,9 @@ class Kiro(Frontend):
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
     session_env_keys = ("KIRO_SESSION_ID",)
+
+    hook_install = HookInstall.AGENT_CONFIG
+    agent_config_path = ".kiro/agents"
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Kiro hook payload into an event.

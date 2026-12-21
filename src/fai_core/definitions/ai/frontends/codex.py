@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, ClassVar
 from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.definitions.ai.frontends.claude_code import parse_claude_style_event
 from fai_core.definitions.ai.model_providers.openai import OpenAI
+from fai_core.kinds.frontend.enums import HookInstall
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -53,6 +54,7 @@ class Codex(Frontend):
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.TOML})
 
     rules_size_limit = 32768
+    hook_install = HookInstall.AFTER_INSTALL
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Codex hook payload into an event.

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.frontend import expand_home
 
 if TYPE_CHECKING:
@@ -139,6 +140,8 @@ class Opencode(Frontend):
     mcp_config = McpConfig("opencode.json", FileFormat.JSON, ("mcp", "servers"))
 
     formats = frozenset({FileFormat.MARKDOWN})
+
+    hook_install = HookInstall.AFTER_INSTALL
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a bridge plugin payload into an event.

@@ -47,6 +47,17 @@ class FileFormat(StrEnum):
     TOML = "toml"
 
 
+class HookInstall(StrEnum):
+    """How the cline-hooks bridge is installed for a frontend."""
+
+    AFTER_INSTALL = "after-install"
+    """Installed by running the hooks install after the prompts install."""
+    IN_INSTALL = "in-install"
+    """Installed inside the prompts install."""
+    AGENT_CONFIG = "agent-config"
+    """Installed into an agent config file the user names, inside `agent_config_path`."""
+
+
 class ToolRole(StrEnum):
     """The job a native tool of a frontend does."""
 

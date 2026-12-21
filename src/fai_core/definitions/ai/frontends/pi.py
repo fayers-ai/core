@@ -28,6 +28,7 @@ from fai_core.definitions.ai.model_providers.google import Google
 from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
 from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect
 
@@ -174,6 +175,8 @@ class Pi(Frontend):
     )
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+
+    hook_install = HookInstall.IN_INSTALL
 
     # pylint: disable=duplicate-code
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
