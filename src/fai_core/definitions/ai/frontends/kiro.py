@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from fai_core import ConditionKind, FileFormat, Frontend, InstallKind, McpConfig, ToolRole
+from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, mcp_parameters
 
@@ -54,6 +54,8 @@ class Kiro(Frontend):
     name = "kiro"
     display_name = "Kiro"
     rules_label = "steering files"
+
+    capabilities = frozenset({FrontendCapability.CLEAR_COMMAND})
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "shell",

@@ -151,6 +151,7 @@ class ClaudeCode(Frontend):
         FrontendCapability.CODE_MODE,
         FrontendCapability.TASK_LIST,
         FrontendCapability.PLAN_MODE,
+        FrontendCapability.CLEAR_COMMAND,
     })
 
     code_mode_env = "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"
