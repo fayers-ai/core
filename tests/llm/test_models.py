@@ -173,7 +173,7 @@ def test_id_derives_from_family_tier_and_version_unless_overridden() -> None:
 def test_traits_are_declared_per_model() -> None:
     assert ClaudeOpus55.traits == {ModelTrait.INSTRUCTION_FOLLOWING}
     assert ClaudeSonnet55.traits == {ModelTrait.CODING}
-    assert ClaudeHaiku55.traits == {ModelTrait.FAST}
+    assert ClaudeHaiku55.traits == {ModelTrait.FAST, ModelTrait.THINKING_OFF}
     assert ClaudeOpus48.traits == {ModelTrait.YAPPY}
     assert OpenAIAstra62.traits == {ModelTrait.PROSE}
     assert OpenAIAstra62.id == f"{OpenAI.name}.gpt-6.2-astra"

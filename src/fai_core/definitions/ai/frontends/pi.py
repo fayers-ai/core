@@ -22,8 +22,15 @@ from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
 from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
 from fai_core.definitions.ai.fai_tools.work import Work
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
+from fai_core.definitions.ai.model_providers.google import Google
+from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
+from fai_core.kinds.frontend.fai_tool import DeprecatedTools
+from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -49,8 +56,8 @@ _TOOL_NAMES = {
     "write": "write",
     "Agent": "spawn_agent",
     "SubagentWorkflow": "spawn_agent",
-    Fork.name: "spawn_agent",
-    ForkResume.name: "spawn_agent",
+    "fork": "spawn_agent",
+    "fork_resume": "spawn_agent",
     "plan_mode_complete": "plan_mode_respond",
     "fetch_content": "web_fetch",
     "get_search_content": "web_fetch",
@@ -86,14 +93,23 @@ class Pi(Frontend):
     name = "pi"
     display_name = "Pi"
     rules_label = "AGENTS.md"
+    rules_layout = RulesLayout("AGENTS.md")
+    role_bundle_files: ClassVar[Mapping[str, str]] = {
+        "main": "AGENTS.md",
+        "delegate": "AGENTS.delegate.md",
+        "reader": "AGENTS.reader.md",
+        "writer": "AGENTS.writer.md",
+    }
 
     capabilities = frozenset({
         FrontendCapability.SUBAGENTS,
-        FrontendCapability.ROLE_BUNDLES,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,
         FrontendCapability.CROSS_PROVIDER_DELEGATES,
+        FrontendCapability.THINKING_CONTROL,
+        FrontendCapability.SHELL_NO_DEFAULT_TIMEOUT,
+        FrontendCapability.TOOL_CALL_GUARDS,
     })
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
@@ -105,11 +121,21 @@ class Pi(Frontend):
         ToolRole.FIND: "find",
         ToolRole.SPAWN_AGENT: "fork",
         ToolRole.ASK_QUESTION: "ask_user",
+        ToolRole.CODE_RUN: "codemode",
     }
 
-    fork_params = frozenset(ForkParam)
+    fork_params = frozenset({
+        ForkParam.AGENT,
+        ForkParam.MODEL,
+        ForkParam.BRANCH,
+        ForkParam.BASE,
+        ForkParam.TARGET,
+        ForkParam.FROM,
+    })
 
-    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList})
+    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList}))
+
+    model_providers = frozenset({Anthropic, AmazonBedrock, OpenAI, Google})
 
     condition_kinds = frozenset({
         ConditionKind.PATH,
@@ -121,17 +147,54 @@ class Pi(Frontend):
 
     base_path = ".pi/agent"
     base_dir_env = "PI_CODING_AGENT_DIR"
+    settings_file = "settings.json"
+    shell_env = "PI_CODING_AGENT"
 
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: "",
         InstallKind.SKILLS: "skills",
         InstallKind.AGENTS: "agents",
         InstallKind.WORKFLOWS: "prompts",
+        InstallKind.EXTENSIONS: "extensions",
+        InstallKind.SEED_SETTINGS: "",
+        InstallKind.PACKAGES: "npm/node_modules",
     }
 
     mcp_config = McpConfig("mcp.json", FileFormat.JSON, ("mcpServers",))
+    mcp_tool_naming = McpToolNaming(_MCP_PREFIX, "__")
+
+    agent_dialect = AgentDialect(
+        "agent",
+        {
+            "name": "name",
+            "description": "description",
+            "model": "model",
+            "tools": "tools",
+            "effort": "thinking",
+            "disallowedTools": "excludeTools",
+            "allowed_subagents": "agents",
+            "subagent_skills": "skills",
+            "color": None,
+            "omitClaudeMd": None,
+            "skills": None,
+            "mcp_read_only": None,
+            "extensions": None,
+        },
+    )
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+
+    hook_install = HookInstall.IN_INSTALL
+
+    @classmethod
+    def cli(cls) -> CliFacts:
+        """Return pi's CLI facts."""
+        return CliFacts(
+            binary=cls.name,
+            npm_package="@earendil-works/pi-coding-agent",
+            tools_flag="--tools",
+            list_models=("--offline", "--list-models"),
+        )
 
     # pylint: disable=duplicate-code
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:

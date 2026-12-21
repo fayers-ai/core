@@ -5,22 +5,39 @@ from fai_core.kinds.frontend.enums import (
     FileFormat,
     ForkParam,
     FrontendCapability,
+    HookInstall,
     InstallKind,
     ToolRole,
 )
 from fai_core.kinds.frontend.fai_tool import FaiTool
-from fai_core.kinds.frontend.frontend import Frontend, McpConfig, McpConfigBase, supporting
+from fai_core.kinds.frontend.frontend import (
+    AgentDialect,
+    CliFacts,
+    Frontend,
+    McpConfig,
+    McpConfigBase,
+    McpToolNaming,
+    RuleFrontmatter,
+    RulesLayout,
+    supporting,
+)
 
 __all__ = [
+    "AgentDialect",
+    "CliFacts",
     "ConditionKind",
     "FaiTool",
     "FileFormat",
     "ForkParam",
     "Frontend",
     "FrontendCapability",
+    "HookInstall",
     "InstallKind",
     "McpConfig",
     "McpConfigBase",
+    "McpToolNaming",
+    "RuleFrontmatter",
+    "RulesLayout",
     "ToolRole",
     "supporting",
 ]

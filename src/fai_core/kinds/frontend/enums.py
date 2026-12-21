@@ -31,6 +31,12 @@ class InstallKind(StrEnum):
     SKILLS = "skills"
     AGENTS = "agents"
     WORKFLOWS = "workflows"  # Deprecated: use SKILLS. To be removed in 0.3.0.
+    EXTENSIONS = "extensions"
+    PLUGINS = "plugins"
+    SEED_SETTINGS = "seed-settings"
+    PACKAGES = "packages"
+    STATUSLINE = "statusline"
+    PERMISSIONS = "permissions"
 
 
 class FileFormat(StrEnum):
@@ -39,6 +45,17 @@ class FileFormat(StrEnum):
     MARKDOWN = "markdown"
     JSON = "json"
     TOML = "toml"
+
+
+class HookInstall(StrEnum):
+    """How the cline-hooks bridge is installed for a frontend."""
+
+    AFTER_INSTALL = "after-install"
+    """Installed by running the hooks install after the prompts install."""
+    IN_INSTALL = "in-install"
+    """Installed inside the prompts install."""
+    AGENT_CONFIG = "agent-config"
+    """Installed into an agent config file the user names, inside `agent_config_path`."""
 
 
 class ToolRole(StrEnum):
@@ -53,6 +70,30 @@ class ToolRole(StrEnum):
     SPAWN_AGENT = "spawn-agent"
     ASK_QUESTION = "ask-question"
     WORKFLOW = "workflow"
+    STOP_AGENT = "stop-agent"
+    """Stops a running delegate."""
+    NOTEBOOK_EDIT = "notebook-edit"
+    """Edits a notebook cell."""
+    SEND_MESSAGE = "send-message"
+    """Sends a message to another named agent session."""
+    LIST_AGENTS = "list-agents"
+    """Lists the named agent sessions a message can reach."""
+    ENTER_PLAN_MODE = "enter-plan-mode"
+    """Enters the read-only planning mode."""
+    EXIT_PLAN_MODE = "exit-plan-mode"
+    """Leaves the planning mode by presenting a plan for approval."""
+    TOOL_SEARCH = "tool-search"
+    """Loads the schemas of deferred tools."""
+    CODE_RUN = "code-run"
+    """Runs a script the model writes that calls tools."""
+    TASK_CREATE = "task-create"
+    """Creates a task in the shared task list."""
+    TASK_LIST = "task-list"
+    """Lists the tasks in the shared task list."""
+    TASK_UPDATE = "task-update"
+    """Updates a task in the shared task list."""
+    TASK_GET = "task-get"
+    """Reads one task from the shared task list."""
 
 
 class ForkParam(StrEnum):
@@ -64,6 +105,7 @@ class ForkParam(StrEnum):
     BASE = "base"
     TARGET = "target"
     FROM = "from"
+    NAME = "name"
 
 
 class FrontendCapability(Capability):
@@ -96,3 +138,13 @@ class FrontendCapability(Capability):
     """A delegate can run on another provider's model."""
     CLEAR_COMMAND = "clear-command"
     """The frontend resets its context when `/clear` is sent to it as typed input."""
+    THINKING_CONTROL = "thinking-control"
+    """The frontend can turn a delegate's thinking off per agent definition."""
+    COMPLETION_WAKES = "completion-wakes"
+    """A background completion notification wakes the session."""
+    USER_SEES_HOOK_OUTPUT = "user-sees-hook-output"
+    """The user sees the text a hook adds to the session."""
+    SHELL_NO_DEFAULT_TIMEOUT = "shell-no-default-timeout"
+    """The frontend's shell tool runs with no default timeout."""
+    TOOL_CALL_GUARDS = "tool-call-guards"
+    """The frontend can stop a tool call before it runs."""

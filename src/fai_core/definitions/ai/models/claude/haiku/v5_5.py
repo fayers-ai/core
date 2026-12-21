@@ -8,4 +8,4 @@ class ClaudeHaiku55(ClaudeHaiku):
     """The claude haiku 5.5 model."""
 
     version = "5.5"
-    traits = frozenset({ModelTrait.FAST})
+    traits = frozenset({ModelTrait.FAST, ModelTrait.THINKING_OFF})

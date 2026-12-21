@@ -29,6 +29,8 @@ class ModelTrait(StrEnum):
     """Produces long output."""
     PROSE = "prose"
     """Strong at natural-language writing."""
+    THINKING_OFF = "thinking-off"
+    """Runs with thinking off where the frontend has `THINKING_CONTROL`."""
 
 
 class Model(KebabName, Definition):
@@ -53,6 +55,15 @@ class Model(KebabName, Definition):
     """The id the provider serves the model under. A provider base class derives it from family, tier and version."""
     long_context_id: ClassVar[str | None] = None
     """The id of the long-context variant, if the model has one."""
+
+    @classmethod
+    def thinking_off(cls) -> bool:
+        """Report whether the model runs with thinking off where the frontend has `THINKING_CONTROL`.
+
+        Returns:
+            Whether the model has the `THINKING_OFF` trait.
+        """
+        return ModelTrait.THINKING_OFF in cls.traits
 
     @classmethod
     def _derives_name(cls) -> bool:

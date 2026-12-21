@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import (
     ConditionKind,
     FileFormat,
+    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
@@ -20,8 +21,13 @@ from fai_core.definitions.ai.fai_tools.fork import Fork
 from fai_core.definitions.ai.fai_tools.fork_list import ForkList
 from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
 from fai_core.definitions.ai.fai_tools.work import Work
+from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
+from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.enums import HookInstall
+from fai_core.kinds.frontend.fai_tool import DeprecatedTools
+from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RuleFrontmatter, RulesLayout
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -135,26 +141,42 @@ def parse_claude_style_event(payload: Mapping[str, object], tool_names: Mapping[
     return build_event(payload, hook, fields, raw=payload)
 
 
+class _ClaudeCodeRuleFrontmatter(RuleFrontmatter):
+    def render(self, frontmatter: Mapping[str, str]) -> str:
+        globs = [glob.strip() for glob in frontmatter.get("paths", "").split(",") if glob.strip()]
+        if not globs:
+            return ""
+        return "\n".join(["---", "paths:", *(f'  - "{glob}"' for glob in globs), "---"]) + "\n"
+
+
 class ClaudeCode(Frontend):
     """The claude-code frontend."""
 
     name = "claude-code"
     display_name = "Claude Code"
     rules_label = "rules"
+    rules_layout = RulesLayout("llm-prompts.md", scoped_apart=True)
 
     capabilities = frozenset({
         FrontendCapability.SUBAGENTS,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.DEFERRED_TOOL_LOADING,
-        FrontendCapability.AGENT_MESSAGING,
         FrontendCapability.BACKGROUND_SESSIONS,
         FrontendCapability.CODE_MODE,
         FrontendCapability.TASK_LIST,
         FrontendCapability.PLAN_MODE,
         FrontendCapability.CLEAR_COMMAND,
+        FrontendCapability.COMPLETION_WAKES,
+        FrontendCapability.USER_SEES_HOOK_OUTPUT,
+        FrontendCapability.TOOL_CALL_GUARDS,
     })
 
+    hook_context_prefix = "<Event> hook additional context"
+    headless_env = ("CLAUDE_CODE_ENTRYPOINT", frozenset({"sdk-cli", "sdk-ts", "sdk-py"}))
+
     code_mode_env = "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"
+
+    model_providers = frozenset({Anthropic, AmazonBedrock})
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "Bash",
@@ -166,26 +188,69 @@ class ClaudeCode(Frontend):
         ToolRole.SPAWN_AGENT: "Agent",
         ToolRole.ASK_QUESTION: "AskUserQuestion",
         ToolRole.WORKFLOW: "Workflow",
+        ToolRole.STOP_AGENT: "TaskStop",
+        ToolRole.NOTEBOOK_EDIT: "NotebookEdit",
+        ToolRole.SEND_MESSAGE: "SendMessage",
+        ToolRole.LIST_AGENTS: "ListAgents",
+        ToolRole.ENTER_PLAN_MODE: "EnterPlanMode",
+        ToolRole.EXIT_PLAN_MODE: "ExitPlanMode",
+        ToolRole.TOOL_SEARCH: "ToolSearch",
+        ToolRole.CODE_RUN: "REPL",
+        ToolRole.TASK_CREATE: "TaskCreate",
+        ToolRole.TASK_LIST: "TaskList",
+        ToolRole.TASK_UPDATE: "TaskUpdate",
+        ToolRole.TASK_GET: "TaskGet",
     }
     workflow_script_arg = "script"
 
+    fork_params = frozenset({ForkParam.NAME})
+    rule_frontmatter = _ClaudeCodeRuleFrontmatter()
+
     # The fai mod registers these tools.
-    tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList})
+    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList}))
 
     condition_kinds = frozenset({ConditionKind.PATH})
 
     base_path = ".claude"
     base_dir_env = "CLAUDE_CONFIG_DIR"
+    settings_file = "settings.json"
+    builtin_subagents = (
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "output-style-setup",
+        "claude-code-guide",
+        "Explore",
+    )
+    task_list_env = "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
+    shell_env = "CLAUDECODE"
 
     install_subdirs: ClassVar[Mapping[InstallKind, str]] = {
         InstallKind.RULES: "rules",
         InstallKind.AGENTS: "agents",
         InstallKind.SKILLS: "skills",
+        InstallKind.PLUGINS: "skills",
+        InstallKind.STATUSLINE: "",
+        InstallKind.PERMISSIONS: "",
     }
 
     mcp_config = McpConfig(".claude.json", FileFormat.JSON, ("mcpServers",), base=McpConfigBase.HOME)
+    mcp_tool_naming = McpToolNaming(_MCP_PREFIX, "__")
+
+    agent_dialect = AgentDialect("Agent")
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
+
+    hook_install = HookInstall.AFTER_INSTALL
+
+    @classmethod
+    def cli(cls) -> CliFacts:
+        """Return Claude Code's CLI facts."""
+        return CliFacts(
+            binary="claude",
+            tools_flag="--tools",
+            headless_flags=("--permission-mode", "acceptEdits"),
+        )
 
     def parse_event(self, payload: Mapping[str, object]) -> HookEvent:
         """Turn a Claude Code hook payload into an event.
