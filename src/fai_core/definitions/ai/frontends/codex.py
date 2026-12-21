@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from fai_core import FileFormat, Frontend, InstallKind, McpConfig, ToolRole
+from fai_core import FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
 from fai_core.definitions.ai.frontends.claude_code import parse_claude_style_event
 
 if TYPE_CHECKING:
@@ -27,6 +27,8 @@ class Codex(Frontend):
     name = "codex"
     display_name = "Codex"
     rules_label = "AGENTS.md"
+
+    capabilities = frozenset({FrontendCapability.CLEAR_COMMAND})
 
     native_tools: ClassVar[Mapping[ToolRole, str]] = {
         ToolRole.SHELL: "exec_command",
