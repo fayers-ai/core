@@ -108,7 +108,14 @@ class Pi(Frontend):
         ToolRole.ASK_QUESTION: "ask_user",
     }
 
-    fork_params = frozenset(ForkParam)
+    fork_params = frozenset({
+        ForkParam.AGENT,
+        ForkParam.MODEL,
+        ForkParam.BRANCH,
+        ForkParam.BASE,
+        ForkParam.TARGET,
+        ForkParam.FROM,
+    })
 
     tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList})
 

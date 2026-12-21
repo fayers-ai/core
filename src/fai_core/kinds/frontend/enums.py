@@ -64,6 +64,7 @@ class ForkParam(StrEnum):
     BASE = "base"
     TARGET = "target"
     FROM = "from"
+    NAME = "name"
 
 
 class FrontendCapability(Capability):

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import (
     ConditionKind,
     FileFormat,
+    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
@@ -169,6 +170,8 @@ class ClaudeCode(Frontend):
         ToolRole.WORKFLOW: "Workflow",
     }
     workflow_script_arg = "script"
+
+    fork_params = frozenset({ForkParam.NAME})
 
     # The fai mod registers these tools.
     tools = frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList})
