@@ -22,6 +22,7 @@ from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
 from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.frontend import AgentDialect
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -184,6 +185,8 @@ class ClaudeCode(Frontend):
     }
 
     mcp_config = McpConfig(".claude.json", FileFormat.JSON, ("mcpServers",), base=McpConfigBase.HOME)
+
+    agent_dialect = AgentDialect("Agent")
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 

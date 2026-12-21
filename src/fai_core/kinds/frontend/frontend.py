@@ -52,6 +52,32 @@ class McpConfig:
     """The directory `path` is relative to."""
 
 
+@dataclass(frozen=True)
+class AgentDialect:
+    """How a frontend reads agent files, which are written in Claude Code's agent frontmatter."""
+
+    spawn_tool: str
+    """The spawn tool name inside the frontend's agent files."""
+    keys: Mapping[str, str | None] | None = None
+    """The native key per source key, or None for a dropped key. None means every key is kept as it is."""
+
+    def native_key(self, key: str) -> str | None:
+        """Return the native frontmatter key for a source key.
+
+        Returns:
+            The same key when kept, the new key when renamed, None when dropped.
+
+        Raises:
+            ValueError: If the dialect neither keeps, renames nor drops the key.
+        """
+        if self.keys is None:
+            return key
+        if key not in self.keys:
+            msg = f"unknown agent key {key!r}"
+            raise ValueError(msg)
+        return self.keys[key]
+
+
 class Frontend(Definition):
     """An agent frontend that fai installs into."""
 
@@ -73,6 +99,8 @@ class Frontend(Definition):
     """File formats the frontend reads."""
     mcp_config: ClassVar[McpConfig | None] = None
     """The MCP server config. Setting it adds the MCP_SERVERS capability."""
+    agent_dialect: ClassVar[AgentDialect | None] = None
+    """How the frontend reads agent files. None means it installs none."""
     native_tools: ClassVar[Mapping[ToolRole, str]] = {}
     """Each tool role the frontend has, mapped to its own tool name. A role it lacks is absent."""
     workflow_script_arg: ClassVar[str | None] = None

@@ -24,6 +24,7 @@ from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
 from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
+from fai_core.kinds.frontend.frontend import AgentDialect
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -130,6 +131,25 @@ class Pi(Frontend):
     }
 
     mcp_config = McpConfig("mcp.json", FileFormat.JSON, ("mcpServers",))
+
+    agent_dialect = AgentDialect(
+        "agent",
+        {
+            "name": "name",
+            "description": "description",
+            "model": "model",
+            "tools": "tools",
+            "effort": "thinking",
+            "disallowedTools": "excludeTools",
+            "allowed_subagents": "agents",
+            "subagent_skills": "skills",
+            "color": None,
+            "omitClaudeMd": None,
+            "skills": None,
+            "mcp_read_only": None,
+            "extensions": None,
+        },
+    )
 
     formats = frozenset({FileFormat.MARKDOWN, FileFormat.JSON})
 
