@@ -136,8 +136,6 @@ class FrontendCapability(Capability):
     """The frontend has a read-only planning mode that the user leaves by approving a plan."""
     CLEAR_COMMAND = "clear-command"
     """The frontend resets its context when `/clear` is sent to it as typed input."""
-    WORK_REFUSES_HELD_ISSUE = "work-refuses-held-issue"
-    """The frontend's work tool refuses to link an issue another live session holds."""
     THINKING_CONTROL = "thinking-control"
     """The frontend can turn a delegate's thinking off per agent definition."""
     COMPLETION_WAKES = "completion-wakes"
