@@ -8,20 +8,12 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import (
     ConditionKind,
     FileFormat,
-    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
     McpConfig,
     ToolRole,
 )
-from fai_core.definitions.ai.fai_tools.asks import Asks
-from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
-from fai_core.definitions.ai.fai_tools.fork import Fork
-from fai_core.definitions.ai.fai_tools.fork_list import ForkList
-from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
-from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
-from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.definitions.ai.model_providers.google import Google
@@ -29,7 +21,6 @@ from fai_core.definitions.ai.model_providers.openai import OpenAI
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
-from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RulesLayout
 
 if TYPE_CHECKING:
@@ -102,11 +93,9 @@ class Pi(Frontend):
     }
 
     capabilities = frozenset({
-        FrontendCapability.SUBAGENTS,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,
-        FrontendCapability.CROSS_PROVIDER_DELEGATES,
         FrontendCapability.THINKING_CONTROL,
         FrontendCapability.SHELL_NO_DEFAULT_TIMEOUT,
         FrontendCapability.TOOL_CALL_GUARDS,
@@ -119,21 +108,8 @@ class Pi(Frontend):
         ToolRole.WRITE: "write",
         ToolRole.SEARCH: "grep",
         ToolRole.FIND: "find",
-        ToolRole.SPAWN_AGENT: "fork",
-        ToolRole.ASK_QUESTION: "ask_user",
         ToolRole.CODE_RUN: "codemode",
     }
-
-    fork_params = frozenset({
-        ForkParam.AGENT,
-        ForkParam.MODEL,
-        ForkParam.BRANCH,
-        ForkParam.BASE,
-        ForkParam.TARGET,
-        ForkParam.FROM,
-    })
-
-    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkSteer, ForkList}))
 
     model_providers = frozenset({Anthropic, AmazonBedrock, OpenAI, Google})
 

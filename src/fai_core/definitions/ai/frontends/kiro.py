@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from fai_core import ConditionKind, FileFormat, Frontend, FrontendCapability, InstallKind, McpConfig, ToolRole
@@ -57,7 +58,9 @@ class _KiroRuleFrontmatter(RuleFrontmatter):
         if inclusion:
             lines.append(f"inclusion: {inclusion}")
             if inclusion == "auto":
-                lines.extend(f"{key}: {frontmatter[key]}" for key in ("name", "description") if key in frontmatter)
+                lines.extend(
+                    f"{key}: {json.dumps(frontmatter[key])}" for key in ("name", "description") if key in frontmatter
+                )
         elif frontmatter.get("paths"):
             globs = [glob.strip() for glob in frontmatter["paths"].split(",") if glob.strip()]
             quoted = [f"'{glob}'" for glob in globs]

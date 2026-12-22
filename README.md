@@ -37,8 +37,6 @@ A frontend definition (`fai_core.Frontend`) declares what a frontend is and does
 - `rules_layout`: a `RulesLayout` that says how the rule files are laid out.
 - `role_bundle_files`: the rule bundle file per role.
 
-`tools` is deprecated and goes in fai-core 0.10.0.
-
 ### Types
 
 - `AgentDialect`: how the frontend reads agent files, and the spawn tool name inside them.
@@ -63,7 +61,6 @@ A frontend definition (`fai_core.Frontend`) declares what a frontend is and does
 - `CODE_MODE`: tools run from a script the model writes.
 - `TASK_LIST`: the frontend has a shared task list that teammates claim from.
 - `PLAN_MODE`: the frontend has a read-only planning mode that the user leaves by approving a plan.
-- `CROSS_PROVIDER_DELEGATES`: a delegate can run on another provider's model. Deprecated.
 - `CLEAR_COMMAND`: the frontend resets its context when `/clear` is sent to it as typed input.
 - `THINKING_CONTROL`: the frontend can turn a delegate's thinking off per agent definition.
 - `COMPLETION_WAKES`: a background completion notification wakes the session.

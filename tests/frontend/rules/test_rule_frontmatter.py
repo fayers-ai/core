@@ -37,7 +37,13 @@ def test_kiro_explicit_inclusion_wins_over_paths() -> None:
 def test_kiro_auto_inclusion_carries_the_name_and_description() -> None:
     block = _render(Kiro, {"inclusion": "auto", "name": "subagents", "description": "Spawn helpers"})
 
-    assert block.splitlines() == ["---", "inclusion: auto", "name: subagents", "description: Spawn helpers", "---"]
+    assert block.splitlines() == ["---", "inclusion: auto", 'name: "subagents"', 'description: "Spawn helpers"', "---"]
+
+
+def test_kiro_quotes_a_description_that_holds_yaml_syntax() -> None:
+    block = _render(Kiro, {"inclusion": "auto", "name": "n", "description": "Spawn: helpers # now"})
+
+    assert 'description: "Spawn: helpers # now"' in block.splitlines()
 
 
 def test_claude_code_lists_each_glob_as_a_path() -> None:
