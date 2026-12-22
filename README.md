@@ -65,6 +65,7 @@ A frontend definition (`fai_core.Frontend`) declares what a frontend is and does
 - `PLAN_MODE`: the frontend has a read-only planning mode that the user leaves by approving a plan.
 - `CROSS_PROVIDER_DELEGATES`: a delegate can run on another provider's model. Deprecated.
 - `CLEAR_COMMAND`: the frontend resets its context when `/clear` is sent to it as typed input.
+- `WORK_REFUSES_HELD_ISSUE`: the frontend's work tool refuses to link an issue another live session holds.
 - `THINKING_CONTROL`: the frontend can turn a delegate's thinking off per agent definition.
 - `COMPLETION_WAKES`: a background completion notification wakes the session.
 - `USER_SEES_HOOK_OUTPUT`: the user sees the text a hook adds to the session.

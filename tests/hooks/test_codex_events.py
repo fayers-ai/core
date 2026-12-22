@@ -22,7 +22,13 @@ def test_a_native_tool_maps_to_its_generic_name() -> None:
     assert event.fields["raw_tool_name"] == "exec_command"
 
 
-@pytest.mark.parametrize("raw", ["Bash", "Edit", "Agent", "AskUserQuestion"])
+def test_native_bash_spelling_maps_to_shell() -> None:
+    event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": "Bash"})
+    assert event.fields["tool_name"] == "shell"
+    assert event.fields["raw_tool_name"] == "Bash"
+
+
+@pytest.mark.parametrize("raw", ["Edit", "Agent", "AskUserQuestion"])
 def test_claude_code_tool_names_are_not_mapped(raw: str) -> None:
     event = Codex().parse_event({**ENVELOPE, "hook_event_name": "PreToolUse", "tool_name": raw})
     assert event.fields["tool_name"] == raw
