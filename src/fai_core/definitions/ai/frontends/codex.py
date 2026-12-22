@@ -68,4 +68,6 @@ class Codex(Frontend):
             ValueError: If the payload names a hook this frontend does not register.
         """
         tool_names = {raw: _GENERIC_TOOL_NAMES[role] for role, raw in self.native_tools.items()}
+        # Codex reports native shell hooks as "Bash" even when the model called exec_command.
+        tool_names["Bash"] = _GENERIC_TOOL_NAMES[ToolRole.SHELL]
         return parse_claude_style_event(payload, tool_names)
