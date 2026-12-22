@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.10.0](https://github.com/fayers-ai/core/compare/v0.9.0...v0.10.0) (2026-12-22)
+
+
+### Features
+
+#### frontend
+
+* add a held-issue refusal capability ([#113](https://github.com/fayers-ai/core/issues/113)) ([3ae99f2](https://github.com/fayers-ai/core/commit/3ae99f2e2ca23db159b36cdfe3083b11b23aeb40))
+
+
+### Bug Fixes
+
+#### codex
+
+* parse the Bash hook tool name as shell ([#115](https://github.com/fayers-ai/core/issues/115)) ([fe9dc75](https://github.com/fayers-ai/core/commit/fe9dc753a52f532fb0f0c4c0d329834490fbca2e))
+
+
+### Reverts
+
+#### frontend
+
+* remove the held-issue refusal capability ([#118](https://github.com/fayers-ai/core/issues/118)) ([6421b3d](https://github.com/fayers-ai/core/commit/6421b3d828d25374ab85f50a88ed11d8adf42798))
+
 ## [0.9.0](https://github.com/fayers-ai/core/compare/v0.8.0...v0.9.0) (2026-12-21)
 
 
