@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/fayers-ai/core/compare/v0.10.0...v0.11.0) (2026-12-22)
+
+
+### Features
+
+* remove the fai tool kind, pi's llm-prompts tools and the legacy import shim ([#119](https://github.com/fayers-ai/core/issues/119)) ([70e805b](https://github.com/fayers-ai/core/commit/70e805b830a2148975522ca616c72fc86ec55ab4))
+
 ## [0.10.0](https://github.com/fayers-ai/core/compare/v0.9.0...v0.10.0) (2026-12-22)
 
 
