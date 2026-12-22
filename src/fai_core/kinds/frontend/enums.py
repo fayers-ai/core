@@ -134,8 +134,6 @@ class FrontendCapability(Capability):
     """The frontend has a shared task list that teammates claim from."""
     PLAN_MODE = "plan-mode"
     """The frontend has a read-only planning mode that the user leaves by approving a plan."""
-    CROSS_PROVIDER_DELEGATES = "cross-provider-delegates"
-    """A delegate can run on another provider's model."""
     CLEAR_COMMAND = "clear-command"
     """The frontend resets its context when `/clear` is sent to it as typed input."""
     WORK_REFUSES_HELD_ISSUE = "work-refuses-held-issue"

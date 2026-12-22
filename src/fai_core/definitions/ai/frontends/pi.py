@@ -98,7 +98,6 @@ class Pi(Frontend):
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,
-        FrontendCapability.CROSS_PROVIDER_DELEGATES,
         FrontendCapability.THINKING_CONTROL,
         FrontendCapability.WORK_REFUSES_HELD_ISSUE,
         FrontendCapability.SHELL_NO_DEFAULT_TIMEOUT,

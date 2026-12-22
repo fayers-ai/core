@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
-import warnings
 
 from fai_core.definition import Definition
 from fai_core.kinds.frontend.enums import FrontendCapability, ToolRole
@@ -15,7 +14,6 @@ from fai_core.kinds.frontend.enums import FrontendCapability, ToolRole
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from fai_core.capability import Capability
     from fai_core.hooks.event import HookEvent
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, HookInstall, InstallKind
     from fai_core.kinds.llm.model import Model
@@ -217,18 +215,6 @@ class Frontend(Definition):
             raise ValueError(msg)
         if "install_subdirs" in cls.__dict__:
             cls.install_paths = {kind: str(Path(cls.base_path) / sub) for kind, sub in cls.install_subdirs.items()}
-
-    @classmethod
-    def has(cls, capability: Capability) -> bool:
-        """Return whether this frontend supports `capability`. Asking for CROSS_PROVIDER_DELEGATES is deprecated."""
-        if capability == FrontendCapability.CROSS_PROVIDER_DELEGATES:
-            warnings.warn(
-                "FrontendCapability.CROSS_PROVIDER_DELEGATES is deprecated and is removed in 0.10.0."
-                " Use Frontend.model_authors() instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-        return super().has(capability)
 
     @classmethod
     def reachable_models(cls) -> frozenset[type[Model]]:

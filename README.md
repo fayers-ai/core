@@ -61,7 +61,6 @@ A frontend definition (`fai_core.Frontend`) declares what a frontend is and does
 - `CODE_MODE`: tools run from a script the model writes.
 - `TASK_LIST`: the frontend has a shared task list that teammates claim from.
 - `PLAN_MODE`: the frontend has a read-only planning mode that the user leaves by approving a plan.
-- `CROSS_PROVIDER_DELEGATES`: a delegate can run on another provider's model. Deprecated.
 - `CLEAR_COMMAND`: the frontend resets its context when `/clear` is sent to it as typed input.
 - `WORK_REFUSES_HELD_ISSUE`: the frontend's work tool refuses to link an issue another live session holds.
 - `THINKING_CONTROL`: the frontend can turn a delegate's thinking off per agent definition.
