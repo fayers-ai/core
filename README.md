@@ -37,8 +37,6 @@ A frontend definition (`fai_core.Frontend`) declares what a frontend is and does
 - `rules_layout`: a `RulesLayout` that says how the rule files are laid out.
 - `role_bundle_files`: the rule bundle file per role.
 
-`tools` is deprecated and goes in fai-core 0.10.0.
-
 ### Types
 
 - `AgentDialect`: how the frontend reads agent files, and the spawn tool name inside them.

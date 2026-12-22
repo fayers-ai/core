@@ -2,7 +2,6 @@ from pathlib import Path
 from typing import ClassVar
 
 from fai_core import (
-    FaiTool,
     FileFormat,
     Frontend,
     FrontendCapability,
@@ -11,13 +10,6 @@ from fai_core import (
     discover,
     supporting,
 )
-from fai_core.definitions.ai.fai_tools.asks import Asks
-from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
-from fai_core.definitions.ai.fai_tools.fork import Fork
-from fai_core.definitions.ai.fai_tools.fork_list import ForkList
-from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
-from fai_core.definitions.ai.fai_tools.fork_steer import ForkSteer
-from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.definitions.ai.frontends.antigravity import Antigravity
 from fai_core.definitions.ai.frontends.claude_code import ClaudeCode
 from fai_core.definitions.ai.frontends.codex import Codex
@@ -118,36 +110,10 @@ def test_supporting_keeps_the_frontends_that_support_a_feature() -> None:
     assert supporting([Opencode, Pi, Codex], FrontendCapability.ROLE_BUNDLES) == (Pi,)
 
 
-def test_a_frontend_has_the_fai_tools_it_declares() -> None:
-    assert Pi.has_tool(Work)
-    assert ClaudeCode.has_tool(Work)
-    assert not Codex.has_tool(Work)
-
-
-def test_only_pi_has_the_fork_steer_tool() -> None:
-    assert [f for f in (Opencode, Pi, Codex, ClaudeCode) if f.has_tool(ForkSteer)] == [Pi]
-
-
-def test_only_claude_code_and_pi_have_the_compact_now_tool() -> None:
-    frontends = (Antigravity, ClaudeCode, Codex, Kiro, Opencode, Pi)
-
-    assert [f for f in frontends if f.has_tool(CompactNow)] == [ClaudeCode, Pi]
-
-
 def test_only_claude_code_codex_and_kiro_reset_on_a_typed_clear() -> None:
     frontends = (Antigravity, ClaudeCode, Codex, Kiro, Opencode, Pi)
 
     assert [f for f in frontends if f.supports(FrontendCapability.CLEAR_COMMAND)] == [ClaudeCode, Codex, Kiro]
-
-
-def test_discover_returns_the_fai_tools() -> None:
-    tools = {d for d in discover() if issubclass(d, FaiTool)}
-
-    assert tools == {Asks, CompactNow, Fork, ForkList, ForkResume, ForkSteer, Work}
-
-
-def test_a_fai_tool_is_named_after_its_class_in_snake_case() -> None:
-    assert ForkResume.name == f"{Fork.name}_resume"
 
 
 def test_pi_and_claude_code_support_background_processes() -> None:

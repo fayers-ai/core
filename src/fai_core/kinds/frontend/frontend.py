@@ -11,7 +11,6 @@ import warnings
 
 from fai_core.definition import Definition
 from fai_core.kinds.frontend.enums import FrontendCapability, ToolRole
-from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -19,7 +18,6 @@ if TYPE_CHECKING:
     from fai_core.capability import Capability
     from fai_core.hooks.event import HookEvent
     from fai_core.kinds.frontend.enums import ConditionKind, FileFormat, ForkParam, HookInstall, InstallKind
-    from fai_core.kinds.frontend.fai_tool import FaiTool
     from fai_core.kinds.llm.model import Model
     from fai_core.kinds.llm.model_author import ModelAuthor
     from fai_core.kinds.llm.model_provider import ModelProvider
@@ -179,8 +177,6 @@ class Frontend(Definition):
     """The subagent type names the frontend ships."""
     task_list_env: ClassVar[str | None] = None
     """The environment variable that turns the task list on."""
-    tools: ClassVar[DeprecatedTools] = DeprecatedTools(frozenset())
-    """The fai tools the frontend gives the agent. Deprecated: it goes in fai-core 0.10.0."""
     session_env_keys: ClassVar[tuple[str, ...]] = ()
     """Environment variables holding the session id, in priority order, for hook payloads that omit it."""
     hook_install: ClassVar[HookInstall | None] = None
@@ -250,14 +246,6 @@ class Frontend(Definition):
     def model_authors(cls) -> frozenset[ModelAuthor]:
         """Return the authors of the models the frontend reaches."""
         return frozenset(model.author for model in cls.reachable_models())
-
-    @classmethod
-    def has_tool(cls, tool: type[FaiTool]) -> bool:
-        """Return whether the frontend gives the agent `tool`. Deprecated: it goes in fai-core 0.10.0."""
-        warnings.warn("Frontend.has_tool is deprecated and goes in fai-core 0.10.0", DeprecationWarning, stacklevel=2)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", DeprecationWarning)
-            return tool in cls.tools
 
     @classmethod
     def cli(cls) -> CliFacts:

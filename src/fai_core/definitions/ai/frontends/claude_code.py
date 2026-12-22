@@ -15,18 +15,11 @@ from fai_core import (
     McpConfigBase,
     ToolRole,
 )
-from fai_core.definitions.ai.fai_tools.asks import Asks
-from fai_core.definitions.ai.fai_tools.context.compact_now import CompactNow
-from fai_core.definitions.ai.fai_tools.fork import Fork
-from fai_core.definitions.ai.fai_tools.fork_list import ForkList
-from fai_core.definitions.ai.fai_tools.fork_resume import ForkResume
-from fai_core.definitions.ai.fai_tools.work import Work
 from fai_core.definitions.ai.model_providers.amazon_bedrock import AmazonBedrock
 from fai_core.definitions.ai.model_providers.anthropic import Anthropic
 from fai_core.hooks.event import HookEvent, HookName
 from fai_core.hooks.payload import MCP_TOOL, as_dict, build_event, edit_diff, line_range, mcp_parameters
 from fai_core.kinds.frontend.enums import HookInstall
-from fai_core.kinds.frontend.fai_tool import DeprecatedTools
 from fai_core.kinds.frontend.frontend import AgentDialect, CliFacts, McpToolNaming, RuleFrontmatter, RulesLayout
 
 if TYPE_CHECKING:
@@ -205,9 +198,6 @@ class ClaudeCode(Frontend):
 
     fork_params = frozenset({ForkParam.NAME})
     rule_frontmatter = _ClaudeCodeRuleFrontmatter()
-
-    # The fai mod registers these tools.
-    tools = DeprecatedTools(frozenset({Work, Asks, CompactNow, Fork, ForkResume, ForkList}))
 
     condition_kinds = frozenset({ConditionKind.PATH})
 

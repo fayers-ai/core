@@ -9,7 +9,6 @@ from fai_core.kinds.frontend.enums import (
     InstallKind,
     ToolRole,
 )
-from fai_core.kinds.frontend.fai_tool import FaiTool
 from fai_core.kinds.frontend.frontend import (
     AgentDialect,
     CliFacts,
@@ -26,7 +25,6 @@ __all__ = [
     "AgentDialect",
     "CliFacts",
     "ConditionKind",
-    "FaiTool",
     "FileFormat",
     "ForkParam",
     "Frontend",
