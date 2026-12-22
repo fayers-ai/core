@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from fai_core import (
     ConditionKind,
     FileFormat,
-    ForkParam,
     Frontend,
     FrontendCapability,
     InstallKind,
@@ -94,7 +93,6 @@ class Pi(Frontend):
     }
 
     capabilities = frozenset({
-        FrontendCapability.SUBAGENTS,
         FrontendCapability.BACKGROUND_PROCESSES,
         FrontendCapability.PROCESS_TOOL,
         FrontendCapability.CODE_MODE,
@@ -110,19 +108,8 @@ class Pi(Frontend):
         ToolRole.WRITE: "write",
         ToolRole.SEARCH: "grep",
         ToolRole.FIND: "find",
-        ToolRole.SPAWN_AGENT: "fork",
-        ToolRole.ASK_QUESTION: "ask_user",
         ToolRole.CODE_RUN: "codemode",
     }
-
-    fork_params = frozenset({
-        ForkParam.AGENT,
-        ForkParam.MODEL,
-        ForkParam.BRANCH,
-        ForkParam.BASE,
-        ForkParam.TARGET,
-        ForkParam.FROM,
-    })
 
     model_providers = frozenset({Anthropic, AmazonBedrock, OpenAI, Google})
 

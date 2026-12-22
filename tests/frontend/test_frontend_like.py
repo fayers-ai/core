@@ -27,8 +27,9 @@ def test_frontend_like_keeps_the_native_tool_names_of_the_frontend_it_copies(fro
 def test_frontend_like_with_empty_capabilities_drops_a_capability_the_original_holds(
     frontend_like: FrontendLike,
 ) -> None:
-    assert FrontendCapability.SUBAGENTS in Pi.capabilities
-    assert FrontendCapability.SUBAGENTS not in frontend_like(Pi, capabilities=frozenset()).capabilities
+    assert FrontendCapability.SUBAGENTS in ClaudeCode.capabilities
+    like = frontend_like(ClaudeCode, capabilities=frozenset(), code_mode_env=None)
+    assert FrontendCapability.SUBAGENTS not in like.capabilities
 
 
 def test_frontend_like_without_mcp_config_drops_the_derived_mcp_servers_capability(
