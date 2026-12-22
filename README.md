@@ -7,25 +7,15 @@
 | src/fai\_core/\_\_init\_\_.py                                        |        7 |        0 |    100% |           |
 | src/fai\_core/capability.py                                          |       18 |        0 |    100% |           |
 | src/fai\_core/definition.py                                          |       15 |        0 |    100% |           |
-| src/fai\_core/definitions/\_\_init\_\_.py                            |        1 |        0 |    100% |           |
-| src/fai\_core/definitions/\_moved.py                                 |       35 |        1 |     97% |        66 |
+| src/fai\_core/definitions/\_\_init\_\_.py                            |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/\_\_init\_\_.py                         |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/\_\_init\_\_.py              |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/asks.py                      |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/context/\_\_init\_\_.py      |        0 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/context/compact\_now.py      |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/fork.py                      |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/fork\_list.py                |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/fork\_resume.py              |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/fork\_steer.py               |        2 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/fai\_tools/work.py                      |        2 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/frontends/\_\_init\_\_.py               |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/frontends/antigravity.py                |       55 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/frontends/claude\_code.py               |      104 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/claude\_code.py               |       96 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/frontends/codex.py                      |       27 |        0 |    100% |           |
-| src/fai\_core/definitions/ai/frontends/kiro.py                       |       80 |        1 |     99% |        50 |
+| src/fai\_core/definitions/ai/frontends/kiro.py                       |       81 |        1 |     99% |        51 |
 | src/fai\_core/definitions/ai/frontends/opencode.py                   |      114 |        6 |     95% |55, 59, 67-68, 72, 84 |
-| src/fai\_core/definitions/ai/frontends/pi.py                         |       93 |        0 |    100% |           |
+| src/fai\_core/definitions/ai/frontends/pi.py                         |       83 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/\_\_init\_\_.py        |        0 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/amazon\_bedrock.py     |        3 |        0 |    100% |           |
 | src/fai\_core/definitions/ai/model\_providers/anthropic.py           |        3 |        0 |    100% |           |
@@ -86,11 +76,10 @@
 | src/fai\_core/kinds/dev/code\_review.py                              |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/issue\_tracker.py                            |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/dev/release\_target.py                           |        2 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/\_\_init\_\_.py                         |        4 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/\_\_init\_\_.py                         |        3 |        0 |    100% |           |
 | src/fai\_core/kinds/frontend/conditions.py                           |       31 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/enums.py                                |      114 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/fai\_tool.py                            |       18 |        0 |    100% |           |
-| src/fai\_core/kinds/frontend/frontend.py                             |      210 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/enums.py                                |      112 |        0 |    100% |           |
+| src/fai\_core/kinds/frontend/frontend.py                             |      195 |        0 |    100% |           |
 | src/fai\_core/kinds/host/\_\_init\_\_.py                             |        0 |        0 |    100% |           |
 | src/fai\_core/kinds/host/multiplexer.py                              |        2 |        0 |    100% |           |
 | src/fai\_core/kinds/host/operating\_system.py                        |        4 |        0 |    100% |           |
@@ -114,22 +103,23 @@
 | tests/frontend/install/test\_hook\_install.py                        |       28 |        0 |    100% |           |
 | tests/frontend/install/test\_install\_kinds.py                       |       40 |        0 |    100% |           |
 | tests/frontend/install/test\_session\_facts.py                       |       21 |        0 |    100% |           |
-| tests/frontend/llm/test\_cross\_provider\_deprecated.py              |        6 |        0 |    100% |           |
+| tests/frontend/llm/test\_cross\_provider\_removed.py                 |        5 |        0 |    100% |           |
 | tests/frontend/llm/test\_model\_reach.py                             |       29 |        0 |    100% |           |
 | tests/frontend/llm/test\_thinking.py                                 |       25 |        0 |    100% |           |
 | tests/frontend/rules/test\_agent\_dialect.py                         |       32 |        0 |    100% |           |
-| tests/frontend/rules/test\_rule\_frontmatter.py                      |       31 |        0 |    100% |           |
+| tests/frontend/rules/test\_rule\_frontmatter.py                      |       34 |        0 |    100% |           |
 | tests/frontend/rules/test\_rules\_layout.py                          |       33 |        0 |    100% |           |
 | tests/frontend/rules/test\_rules\_size\_limit.py                     |       10 |        0 |    100% |           |
 | tests/frontend/runtime/test\_runtime\_facts.py                       |       26 |        0 |    100% |           |
 | tests/frontend/runtime/test\_shell\_env.py                           |       14 |        0 |    100% |           |
 | tests/frontend/test\_conditions.py                                   |       20 |        0 |    100% |           |
-| tests/frontend/test\_fork\_name.py                                   |       17 |        0 |    100% |           |
+| tests/frontend/test\_fork\_name.py                                   |       14 |        0 |    100% |           |
 | tests/frontend/test\_frontend\_kinds.py                              |       32 |        0 |    100% |           |
-| tests/frontend/test\_frontend\_like.py                               |       28 |        0 |    100% |           |
+| tests/frontend/test\_frontend\_like.py                               |       29 |        0 |    100% |           |
 | tests/frontend/test\_messaging\_derived.py                           |       16 |        0 |    100% |           |
-| tests/frontend/tools/test\_fai\_tool\_deprecated.py                  |       55 |        0 |    100% |           |
+| tests/frontend/tools/test\_fai\_tools\_removed.py                    |       20 |        0 |    100% |           |
 | tests/frontend/tools/test\_mcp\_tool\_name.py                        |       15 |        0 |    100% |           |
+| tests/frontend/tools/test\_pi\_ask\_question.py                      |       15 |        0 |    100% |           |
 | tests/frontend/tools/test\_tool\_call\_guards.py                     |       17 |        0 |    100% |           |
 | tests/frontend/tools/test\_tool\_roles.py                            |       22 |        0 |    100% |           |
 | tests/hooks/test\_antigravity\_events.py                             |       42 |        0 |    100% |           |
@@ -140,7 +130,7 @@
 | tests/hooks/test\_opencode\_events.py                                |       45 |        0 |    100% |           |
 | tests/hooks/test\_pi\_events.py                                      |       42 |        0 |    100% |           |
 | tests/issue\_trackers/test\_issue\_trackers.py                       |       10 |        0 |    100% |           |
-| tests/legacy/test\_imports.py                                        |        9 |        0 |    100% |           |
+| tests/legacy/test\_no\_moved\_shim.py                                |       23 |        0 |    100% |           |
 | tests/llm/test\_models.py                                            |      143 |        0 |    100% |           |
 | tests/multiplexers/test\_multiplexers.py                             |       10 |        0 |    100% |           |
 | tests/notifiers/test\_herdr.py                                       |       10 |        0 |    100% |           |
@@ -149,13 +139,13 @@
 | tests/terminals/test\_terminals.py                                   |       10 |        0 |    100% |           |
 | tests/test\_capabilities.py                                          |       62 |        1 |     98% |        80 |
 | tests/test\_discovery.py                                             |       74 |        0 |    100% |           |
-| tests/test\_frontends.py                                             |      141 |        0 |    100% |           |
+| tests/test\_frontends.py                                             |      120 |        0 |    100% |           |
 | tests/test\_import.py                                                |        7 |        0 |    100% |           |
 | tests/test\_kinds.py                                                 |       40 |        0 |    100% |           |
 | tests/test\_model\_providers.py                                      |       17 |        0 |    100% |           |
 | tests/test\_shared\_tool\_paths.py                                   |       66 |        0 |    100% |           |
 | tests/text/test\_kebab.py                                            |        5 |        0 |    100% |           |
-| **TOTAL**                                                            | **2999** |   **19** | **99%** |           |
+| **TOTAL**                                                            | **2869** |   **18** | **99%** |           |
 
 
 ## Setup coverage badge
